@@ -15,9 +15,9 @@ export default function BookPickup({
   onReturn,
 }: {
   source: DOMRect;
-  shelf: RefObject<HTMLDivElement>;
+  shelf: RefObject<HTMLDivElement | null>;
   returning: boolean;
-  destination: RefObject<HTMLDivElement>;
+  destination: RefObject<HTMLDivElement | null>;
   faceOut: boolean;
   spine: ReactNode;
   cover: ReactNode;

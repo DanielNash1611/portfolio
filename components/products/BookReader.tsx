@@ -84,7 +84,7 @@ export default function BookReader({
   cover: ReactNode;
   onClose: () => void;
   source: DOMRect;
-  shelf: RefObject<HTMLDivElement>;
+  shelf: RefObject<HTMLDivElement | null>;
   spine: ReactNode;
   faceOut: boolean;
 }) {
