@@ -118,3 +118,18 @@ The Portfolio Guide is a compact inline `Ask about this work` feature for canoni
 - Root cause: the guide already used structured site content instead of DOM scraping, but the prompt also included recent conversation with assistant replies. That let earlier model-written answers influence later ones, especially when the current-page context was condensed and left room for synthesis.
 - What changed: the prompt separates `currentPage.authoredContent`, `currentPage.structuredMetadata`, `siteMemory`, `siteCatalog`, and conversation context. Non-referential turns exclude assistant history; referential follow-ups receive only the immediately previous assistant answer, labeled as untrusted dialogue context. A separate tool can search older user messages but never assistant claims.
 - Tradeoffs: the guide is intentionally more willing to say that a detail is not explicit on the page. That reduces speculative answers, but it also means some follow-up questions now produce a narrower answer unless the current page or broader site context clearly supports the claim.
+
+### Job description role brief
+
+The Portfolio Guide’s optional job-description intake is separate from chat,
+the saved role lens, and the PDF generator. A bounded keyword comparison runs
+in the visitor’s tab against authored summaries of selected public case studies.
+It returns links to relevant proof, explicit limits, and one possible first step.
+It does not make a hiring determination, reuse the JD in chat, reuse private
+résumé evidence, or send, log, or store the original JD. Submitting clears the
+textarea; closing the intake or guide resets it. The tailored PDF link starts a
+separate flow and does not carry over the text.
+
+The optional read-aloud uses an on-device browser voice where available. It reads
+only the authored brief, never the raw job description. There is no microphone,
+voice cloning, remote voice provider, or conversational voice stack.
