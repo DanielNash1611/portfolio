@@ -141,7 +141,7 @@ export default function BookPickup({
   // Reversing the live animations also handles closing during the initial pickup.
   useLayoutEffect(() => {
     if (returning) {
-      for (const motion of motions.current) motion.playbackRate = -1;
+      for (const motion of motions.current) motion.updatePlaybackRate(-1);
     }
   }, [returning]);
 
