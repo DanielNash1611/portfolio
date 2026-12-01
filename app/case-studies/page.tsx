@@ -1,43 +1,93 @@
 import type { Metadata } from "next";
-import CaseStudyCard from "@/components/CaseStudyCard";
-import { CASE_STUDIES } from "@/data/caseStudies";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Container from "@/components/site/Container";
+import LibraryNav from "@/components/products/LibraryNav";
+import ProjectBook from "@/components/products/ProjectBook";
+import { strategyBooks, leadershipBooks } from "./collections";
+import type { StudyBook } from "@/content/book-pages";
+import shelf from "@/app/products/library.module.css";
+import styles from "./index.module.css";
 
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Measured case studies spanning commerce, contact center, AI-enabled product work, and PM operating model improvements.",
+    "Read case studies about product decisions, research, and measured outcomes.",
 };
+
+function Books({
+  books,
+  featured = false,
+}: {
+  books: StudyBook[];
+  featured?: boolean;
+}) {
+  return books.map(({ item, pages, worked }, index) => (
+    <ProjectBook
+      key={item.href}
+      item={item}
+      pages={pages}
+      worked={worked}
+      edition={index + 1}
+      featured={index === 0}
+      showQuestion={featured && index === 0}
+    />
+  ));
+}
 
 export default function CaseStudiesPage() {
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
-      <header className="max-w-3xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
-          Case Studies
-        </p>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-          Measured outcomes across product execution, AI, and operating model
-          work
-        </h1>
-        <p className="text-base text-slate-600">
-          Explore a selection of programs and pilots with quantified impact.
-          These case studies complement the broader hiring-lens structure on the
-          main work page by surfacing the clearest measured proof points.
-        </p>
+    <div className={shelf.library}>
+      <LibraryNav current="case-studies" />
+      <header className={shelf.hero}>
+        <Container className={styles.readingRoom}>
+          <div className={shelf.heading}>
+            <h1>
+              Case <em>studies</em>
+            </h1>
+            <p className={styles.intro}>
+              How I made product decisions, what informed them, and what
+              happened afterward.
+            </p>
+          </div>
+          <div
+            className={`${shelf.shelf} ${styles.caseShelf}`}
+            aria-label="Case study bookshelf"
+          >
+            <Books books={leadershipBooks} featured />
+          </div>
+        </Container>
       </header>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {CASE_STUDIES.map((cs) => (
-          <CaseStudyCard
-            key={cs.slug}
-            slug={cs.slug}
-            title={cs.title}
-            summary={cs.summary}
-            headlineMetrics={cs.headlineMetrics}
-            href={cs.href}
-          />
-        ))}
-      </div>
-    </main>
+      <Container>
+        <div className={shelf.bays}>
+          <section
+            className={shelf.section}
+            aria-label="Strategy and discovery"
+          >
+            <h2>Strategy &amp; discovery</h2>
+            <div className={shelf.shelf}>
+              <Books books={strategyBooks} />
+            </div>
+          </section>
+        </div>
+      </Container>
+      <Container className={styles.catalog}>
+        <h2>Study index</h2>
+        <ul>
+          {[...leadershipBooks, ...strategyBooks].map(({ item, indexText }) => (
+            <li key={item.href}>
+              <Link href={item.href}>
+                <span className={styles.title}>{item.title}</span>
+                <span>{indexText}</span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/products" className={shelf.workLink}>
+          Browse products &amp; experiments <ArrowUpRight size={16} />
+        </Link>
+      </Container>
+    </div>
   );
 }
