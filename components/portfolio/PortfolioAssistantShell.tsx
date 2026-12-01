@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { usePortfolioAssistant } from "./PortfolioAssistantProvider";
 import PortfolioWebMCP from "./PortfolioWebMCP";
 import PortfolioRoleBrief from "./PortfolioRoleBrief";
+import PortfolioRoleAnalysis from "./PortfolioRoleAnalysis";
 import {
   findRelevantWork,
   getPortfolioHref,
@@ -489,6 +490,8 @@ export default function PortfolioAssistantShell() {
               aria-label="Portfolio guide content"
             >
               <PortfolioRoleBrief />
+              {process.env.NEXT_PUBLIC_PORTFOLIO_ROLE_FIT_AI_ENABLED ===
+                "true" && <PortfolioRoleAnalysis />}
               {assistant.lensOpen && (
                 <form
                   className="assistant-lens-form"

@@ -133,3 +133,32 @@ separate flow and does not carry over the text.
 The optional read-aloud uses an on-device browser voice where available. It reads
 only the authored brief, never the raw job description. There is no microphone,
 voice cloning, remote voice provider, or conversational voice stack.
+
+### Optional AI role fit (staged, off by default)
+
+The role-specific agent extracts and prioritizes exact requirements from a JD,
+looks up approved claims through the skills index, and searches the portfolio
+claim blocks and approved résumé records directly when there are no skill
+links or when the first pass finds no direct proof. Recommendations are
+retrieved from the published selection and cited as attributed perspective,
+never as primary qualification evidence. Model output is bounded to exact JD
+excerpts, classifications, and allowlisted IDs. The UI renders approved facts
+and their boundaries, with no fit score. A related portfolio link next to a
+résumé fact is labeled context, not a citation for the claim.
+
+`content/evidence/role-career-public.json` is a pinned public projection from
+ResumeCustomizer's vetted public catalog and skills registry. Keep only current
+approved skill labels and their links to IDs already in the curated public
+catalog; never copy raw bullets, sources, notes, skills without a linked
+public claim, or private project metadata. Strip source paths, retain reviewed
+claim text and scope, and validate related URLs. Refresh and re-review the
+snapshot when published approvals or withdrawals change. Public recommendation
+excerpts come directly from the site's curated recommendation page.
+
+Enable both role-fit flags only after checking provider retention, the shared
+durable paid-request quota, and a bounded live evaluation. This endpoint has
+no chat persistence, traces, raw JD analytics, or provider response storage
+(`store: false`); provider retention policy remains separate. The disclosed
+network path is opt-in, and the on-device brief is still available. At most
+three model requests per analysis, no retries or embeddings. Test fixture
+success does not establish model quality or hosted behavior.

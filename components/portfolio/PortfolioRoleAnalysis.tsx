@@ -1,0 +1,225 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  MAX_ROLE_FIT_LENGTH,
+  type RoleEvidence,
+  type RoleFitReport,
+} from "@/lib/portfolio-guide/role-fit-types";
+
+function Evidence({ item }: { item: RoleEvidence }) {
+  return (
+    <li>
+      <strong>{item.title}</strong>
+      <p className="assistant-muted">
+        {item.kind === "career"
+          ? "Approved résumé evidence"
+          : item.kind === "portfolio"
+            ? "Portfolio evidence"
+            : item.attribution}
+      </p>
+      {item.claims.map((claim, i) =>
+        item.kind === "recommendation" ? (
+          <blockquote key={i}>“{claim}”</blockquote>
+        ) : (
+          <p key={i}>{claim}</p>
+        ),
+      )}
+      {item.boundaries.map((boundary, i) => (
+        <p key={i}>Scope: {boundary}</p>
+      ))}
+      {item.href && (
+        <Link href={item.href}>
+          {item.kind === "career"
+            ? "Related portfolio context"
+            : item.kind === "recommendation"
+              ? "Read their recommendation"
+              : "Read the case study"}
+        </Link>
+      )}
+    </li>
+  );
+}
+const statusText = {
+  direct: "Direct match",
+  transferable: "Transferable evidence; exact scope not established",
+  "not-established": "Not established by the approved evidence",
+};
+const priorityText = {
+  required: "Required",
+  preferred: "Preferred",
+  responsibility: "Responsibility",
+};
+
+export default function PortfolioRoleAnalysis() {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const pending = useRef<AbortController | null>(null);
+  const results = useRef<HTMLElement>(null);
+  const [report, setReport] = useState<RoleFitReport | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    if (report) results.current?.focus();
+  }, [report]);
+
+  function clear() {
+    pending.current?.abort();
+    pending.current = null;
+    if (field.current) field.current.value = "";
+    setBusy(false);
+    setError("");
+    setReport(null);
+  }
+
+  async function analyze(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const jd = field.current?.value.trim();
+    if (!jd || !field.current || pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    field.current.value = "";
+    setError("");
+    setReport(null);
+    setBusy(true);
+    try {
+      const response = await fetch("/api/portfolio-role-fit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        cache: "no-store",
+        signal: controller.signal,
+        body: JSON.stringify({ jd }),
+      });
+      const payload = (await response.json()) as {
+        report?: RoleFitReport;
+        error?: string;
+      };
+      if (controller.signal.aborted) return;
+      if (response.ok && payload.report) setReport(payload.report);
+      else
+        setError(
+          payload.error ??
+            "AI analysis is unavailable. Try the on-device brief.",
+        );
+    } catch {
+      if (!controller.signal.aborted)
+        setError("AI analysis is unavailable. Try the on-device brief.");
+    } finally {
+      if (pending.current === controller) {
+        pending.current = null;
+        setBusy(false);
+      }
+    }
+  }
+
+  return (
+    <details
+      className="assistant-role-brief"
+      onToggle={(event) => {
+        if (!event.currentTarget.open) clear();
+      }}
+    >
+      <summary>
+        <span>
+          <strong>Analyze fit with AI</strong>
+          <small>
+            Compare the role with Daniel’s skills, work and recommendations
+          </small>
+        </span>
+      </summary>
+      <form
+        className="assistant-lens-form"
+        onSubmit={analyze}
+        autoComplete="off"
+      >
+        <label htmlFor="portfolio-role-fit-jd">
+          Public job description or role requirements
+        </label>
+        <textarea
+          ref={field}
+          id="portfolio-role-fit-jd"
+          rows={5}
+          required
+          maxLength={MAX_ROLE_FIT_LENGTH}
+          aria-describedby="portfolio-role-fit-disclosure"
+          autoComplete="off"
+          spellCheck={false}
+          data-private=""
+        />
+        <p id="portfolio-role-fit-disclosure" className="assistant-muted">
+          Analyze sends the job text to OpenAI. It isn’t added to portfolio
+          chat, analytics or saved by this site. Don’t paste confidential or
+          personal details.
+        </p>
+        <div className="assistant-role-actions">
+          <button className="assistant-primary" type="submit" disabled={busy}>
+            {busy ? "Analyzing…" : "Analyze with AI"}
+          </button>
+          <button
+            className="assistant-text-button"
+            type="button"
+            onClick={clear}
+          >
+            {busy ? "Cancel" : "Clear"}
+          </button>
+        </div>
+      </form>
+      {busy && (
+        <p role="status" className="assistant-role-result">
+          Checking role requirements against approved evidence…
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="assistant-role-result">
+          {error}
+        </p>
+      )}
+      {report && (
+        <section
+          className="assistant-role-result"
+          ref={results}
+          tabIndex={-1}
+          aria-label="AI role-fit brief"
+        >
+          <h3>Role-fit brief</h3>
+          {!report.requirements.length && (
+            <p>
+              No clear role requirements found. Try the responsibilities or
+              qualifications section of a posting.
+            </p>
+          )}
+          {report.requirements.map((row) => (
+            <div key={row.quote}>
+              <h4>
+                {priorityText[row.priority]}: “{row.quote}”
+              </h4>
+              <p>{statusText[row.status]}</p>
+              <ul>
+                {row.evidence.map((item) => (
+                  <Evidence key={item.id} item={item} />
+                ))}
+              </ul>
+            </div>
+          ))}
+          {!!report.recommendations.length && (
+            <>
+              <h4>What colleagues say</h4>
+              <p className="assistant-muted">
+                Endorsements are a separate perspective, not proof of job
+                requirements.
+              </p>
+              <ul>
+                {report.recommendations.map((item) => (
+                  <Evidence key={item.id} item={item} />
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+    </details>
+  );
+}
