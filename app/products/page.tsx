@@ -1,42 +1,110 @@
 import type { Metadata } from "next";
-import StudioCollectionPage from "@/components/site/StudioCollectionPage";
-import { productEntries } from "@/content/portfolio";
+import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import Container from "@/components/site/Container";
+import { getBookPages } from "@/content/book-pages";
+import LibraryNav from "@/components/products/LibraryNav";
+import ProjectBook from "@/components/products/ProjectBook";
+import { directorySections, featuredBooks } from "@/content/product-directory";
+import styles from "./library.module.css";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Products & experiments",
   description:
-    "Live products, product concepts, and AI-native prototypes built or shaped by Daniel Nash.",
+    "Explore Daniel Nash’s product studies, from independent builds and creative works to workplace and model-capability experiments.",
 };
 
-export default function ProductsPage(): React.JSX.Element {
+const faceOut = new Set([
+  "/creative/tabletop-symphony",
+  "/products/immunology-scout",
+]);
+const questionCards = new Set([
+  "/creative/gravity",
+  "/creative/tabletop-symphony",
+]);
+
+export default function ProductsPage() {
   return (
-    <StudioCollectionPage
-      eyebrow="Products & prototypes"
-      title="Building is how I think."
-      description="Focused products, live experiments, and production-shaped concepts. Each one turns an emerging capability into something concrete enough to use, test, and improve."
-      collectionEyebrow="The product shelf"
-      collectionTitle="Ideas made tangible."
-      proofItems={[
-        { label: "Surface area", value: "Live alpha + concepts" },
-        { label: "Build stance", value: "Focused, testable MVPs" },
-        { label: "Throughline", value: "Human-centered systems" },
-      ]}
-      entries={productEntries.map((entry) => ({
-        slug: entry.slug,
-        href: entry.href,
-        title: entry.title,
-        eyebrow: entry.eyebrow,
-        meta: entry.status,
-        description: entry.description,
-        image: entry.heroImage,
-        imageAlt: entry.heroImageAlt,
-        imageClassName:
-          entry.heroImageClassName ??
-          (entry.slug === "ai-career-operating-system"
-            ? "object-contain bg-white p-4"
-            : "object-cover"),
-        metrics: entry.featuredMetrics,
-      }))}
-    />
+    <div className={styles.library}>
+      <LibraryNav current="products" />
+      <header className={styles.hero}>
+        <Container className={styles.heroInner}>
+          <div className={styles.heading}>
+            <h1>
+              Products <em>&amp; experiments</em>
+            </h1>
+            <p className={styles.libraryIntro}>
+              Tools, prototypes, and creative projects. Open a book to see how
+              it works.
+            </p>
+            <a href="#browse">
+              Browse the shelves <ArrowDown size={16} />
+            </a>
+          </div>
+          <div className={styles.featured} aria-label="Featured studies">
+            {featuredBooks.map((item, i) => (
+              <ProjectBook
+                item={item}
+                pages={getBookPages(item)}
+                worked=""
+                key={item.href}
+                edition={i + 2}
+                featured={i === 0}
+                showQuestion={questionCards.has(item.href)}
+              />
+            ))}
+          </div>
+        </Container>
+      </header>
+      <Container>
+        <nav
+          id="browse"
+          aria-label="Product collections"
+          className={styles.nav}
+        >
+          {directorySections.map((section) => (
+            <a href={`#${section.id}`} key={section.id}>
+              {section.title}
+            </a>
+          ))}
+        </nav>
+        <div className={styles.bays}>
+          {directorySections.map((section, sectionIndex) => (
+            <section
+              key={section.id}
+              id={section.id}
+              className={styles.section}
+              aria-labelledby={section.id + "-heading"}
+            >
+              <h2 id={section.id + "-heading"}>{section.title}</h2>
+              <div className={styles.shelf}>
+                {section.items.map((item, index) => (
+                  <ProjectBook
+                    item={item}
+                    pages={getBookPages(item)}
+                    worked=""
+                    featured={faceOut.has(item.href)}
+                    showQuestion={questionCards.has(item.href)}
+                    edition={sectionIndex + index}
+                    key={item.href}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <nav
+          aria-label="Related collections"
+          className={styles.relatedCollections}
+        >
+          <Link className={styles.workLink} href="/case-studies">
+            Browse case studies <ArrowRight size={18} />
+          </Link>
+          <Link className={styles.workLink} href="/work">
+            Explore enterprise product leadership <ArrowRight size={18} />
+          </Link>
+        </nav>
+      </Container>
+    </div>
   );
 }
