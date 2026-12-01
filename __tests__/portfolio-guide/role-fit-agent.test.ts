@@ -30,11 +30,13 @@ test("skills first follows only public-approved bullet IDs, with separate author
         x.attribution,
     ),
   );
-  assert.deepEqual(search("Snowflake"), {
-    evidence: [],
-    recommendations: [],
-    canExpand: false,
-  });
+  const snowflake = search("Snowflake semantic layer definition");
+  assert.equal(snowflake.canExpand, true);
+  const approved = snowflake.evidence[0];
+  assert.equal(approved.id, "career:zimmer-biomet-snowflake-semantic-workflows");
+  assert.equal(approved.href, null);
+  assert.match(approved.claims[0], /partnered with a data engineer/);
+  assert.match(approved.boundaries[0], /does not establish sole implementation/);
 });
 
 test("model extracts exact language, can expand a weak skill match, and can't cite invented IDs or promote prototype evidence to paid launch", async () => {
@@ -142,7 +144,7 @@ test("approved projection excludes private paths and preserves an unlinked résu
         skill.evidenceIds.every((id) => ids.has(id)),
     ),
   );
-  assert.doesNotMatch(JSON.stringify(data), /sourceRefs|sources\/|snowflake/i);
+  assert.doesNotMatch(JSON.stringify(data), /sourceRefs|sources\/|resume-only-evidence/i);
 });
 
 test("hosted request is isolated from chat storage and model storage is disabled", () => {

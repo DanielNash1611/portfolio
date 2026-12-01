@@ -152,7 +152,9 @@ approved skill labels and their links to IDs already in the curated public
 catalog; never copy raw bullets, sources, notes, skills without a linked
 public claim, or private project metadata. Strip source paths, retain reviewed
 claim text and scope, and validate related URLs. Refresh and re-review the
-snapshot when published approvals or withdrawals change. Public recommendation
+snapshot when published approvals or withdrawals change. The Zimmer Snowflake
+card is a narrowly approved addition (December 1, 2026), linked to two skills
+and no supporting public case study. Public recommendation
 excerpts come directly from the site's curated recommendation page.
 
 Enable both role-fit flags only after checking provider retention, the shared

@@ -223,6 +223,27 @@
       "evidenceIds": [
         "builder-pm-ai-prototypes"
       ]
+    },
+    {
+      "id": "snowflake",
+      "label": "Snowflake",
+      "aliases": [
+        "Snowflake data platform"
+      ],
+      "evidenceIds": [
+        "zimmer-biomet-snowflake-semantic-workflows"
+      ]
+    },
+    {
+      "id": "semantic-data-definition",
+      "label": "Semantic Data Definition",
+      "aliases": [
+        "Semantic layer definition",
+        "Semantic modeling"
+      ],
+      "evidenceIds": [
+        "zimmer-biomet-snowflake-semantic-workflows"
+      ]
     }
   ],
   "records": [
@@ -501,6 +522,17 @@
         "This record does not establish sole implementation ownership, team size, or additional business impact."
       ],
       "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "zimmer-biomet-snowflake-semantic-workflows",
+      "projectId": null,
+      "title": "Snowflake workflow and semantic definition at Zimmer Biomet",
+      "claim": "Defined agent interactions and workflows at Zimmer Biomet, and partnered with a data engineer to translate discovery findings into decisions about which data to use and how to define it semantically in Snowflake.",
+      "boundaries": [
+        "Product-side contribution and shared semantic definition; does not establish sole implementation, Snowflake administration, a production deployment, or measured outcomes."
+      ],
+      "contextHref": null
     }
-  ]
+  ],
+  "additionalPublicApprovalDate": "2026-12-01"
 }
