@@ -141,3 +141,9 @@ a {
 #main:has(> [data-leadership-home]) {
   padding-top: 65px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-leadership-home]) {
+    scroll-behavior: auto;
+  }
+}

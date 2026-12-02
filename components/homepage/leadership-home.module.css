@@ -266,9 +266,3 @@
     border-top: 0;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :global(html:has([data-leadership-home])) {
-    scroll-behavior: auto;
-  }
-}
