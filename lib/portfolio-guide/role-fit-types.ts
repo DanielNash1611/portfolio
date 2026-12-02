@@ -1,4 +1,8 @@
 export const MAX_ROLE_FIT_LENGTH = 12_000;
+export type ExperienceWindow = {
+  startMonth: string;
+  endMonthExclusive: string;
+};
 export type RoleEvidence = {
   id: string;
   title: string;
@@ -7,6 +11,7 @@ export type RoleEvidence = {
   boundaries: string[];
   href: string | null;
   attribution?: string;
+  experienceWindow?: ExperienceWindow;
 };
 
 export type RoleFitReport = {
@@ -16,6 +21,11 @@ export type RoleFitReport = {
     status: "direct" | "transferable" | "not-established";
     evidence: RoleEvidence[];
     assessment?: string;
+    tenure?: {
+      requiredMonths: number;
+      verifiedMonths: number;
+      evidenceIds: string[];
+    };
   }>;
   recommendations: RoleEvidence[];
 };

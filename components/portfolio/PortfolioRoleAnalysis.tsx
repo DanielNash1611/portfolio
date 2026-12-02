@@ -15,7 +15,18 @@ import {
   unverifiedRequirementNote,
 } from "@/lib/portfolio-guide/role-fit-summary";
 
-function Evidence({ item }: { item: RoleEvidence }) {
+import {
+  experienceDuration,
+  includedThrough,
+} from "@/lib/portfolio-guide/role-fit-tenure";
+
+function Evidence({
+  item,
+  counted,
+}: {
+  item: RoleEvidence;
+  counted?: boolean;
+}) {
   return (
     <li>
       <strong>{item.title}</strong>
@@ -26,6 +37,12 @@ function Evidence({ item }: { item: RoleEvidence }) {
             ? "Portfolio evidence"
             : item.attribution}
       </p>
+      {counted && item.experienceWindow && (
+        <p>
+          Counted period: {item.experienceWindow.startMonth} through{" "}
+          {includedThrough(item.experienceWindow.endMonthExclusive)}
+        </p>
+      )}
       {item.claims.map((claim, i) =>
         item.kind === "recommendation" ? (
           <blockquote key={i}>“{claim}”</blockquote>
@@ -252,7 +269,10 @@ export default function PortfolioRoleAnalysis() {
             </p>
           )}
           {report.requirements.map((row) => {
-            const note = unverifiedRequirementNote(row.quote, row.status);
+            const tenure = row.tenure;
+            const note = tenure
+              ? null
+              : unverifiedRequirementNote(row.quote, row.status);
             return (
               <div className="assistant-fit-row" key={row.quote}>
                 <p className="assistant-muted">{priorityText[row.priority]}</p>
@@ -263,6 +283,13 @@ export default function PortfolioRoleAnalysis() {
                 {row.assessment && (
                   <p className="assistant-fit-note">{row.assessment}</p>
                 )}
+                {tenure && (
+                  <p className="assistant-fit-note">
+                    {tenure.verifiedMonths > 0
+                      ? `${experienceDuration(tenure.verifiedMonths)} verified in this scope, counting overlapping periods once. ${experienceDuration(tenure.requiredMonths)} requested.`
+                      : `The Guide couldn't verify the requested ${experienceDuration(tenure.requiredMonths)} in this scope. That doesn’t mean Daniel lacks the experience.`}
+                  </p>
+                )}
                 {note && <p className="assistant-fit-note">{note}</p>}
                 <PortfolioEvidenceVisuals
                   links={row.evidence.map((item) => item.href)}
@@ -270,7 +297,11 @@ export default function PortfolioRoleAnalysis() {
                 {!!row.evidence.length && (
                   <ul>
                     {row.evidence.map((item) => (
-                      <Evidence key={item.id} item={item} />
+                      <Evidence
+                        key={item.id}
+                        item={item}
+                        counted={tenure?.evidenceIds.includes(item.id)}
+                      />
                     ))}
                   </ul>
                 )}
