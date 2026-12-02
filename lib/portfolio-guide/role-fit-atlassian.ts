@@ -1,3 +1,4 @@
+import publicCareer from "@/content/evidence/role-career-public.json";
 import type { RoleEvidence } from "./role-fit-types";
 
 const jpd = /\b(?:Jira Product Discovery|JPD)\b/gi;
@@ -46,11 +47,51 @@ function tools(text: string) {
   return { productDiscovery, issueTracking, wiki, suite: atlassian.test(text) };
 }
 
+function approvedSkill(
+  id: string,
+  skillDepth: NonNullable<RoleEvidence["skillDepth"]>,
+): RoleEvidence[] {
+  const record = publicCareer.records.find((entry) => entry.id === id);
+  return record
+    ? [
+        {
+          id: `career:${record.id}`,
+          kind: "career",
+          title: record.title,
+          claims: [record.claim],
+          boundaries: record.boundaries,
+          href: record.contextHref,
+          skillDepth,
+        },
+      ]
+    : [];
+}
+
+const admin = approvedSkill("guitar-center-jira-admin-atlassian-licensing", {
+  skill: "Jira",
+  level: "administered",
+});
+const licensing = approvedSkill(
+  "zimmer-jira-product-discovery-licensing-advice",
+  {
+    skill: "Jira Product Discovery",
+    level: "advised-on-licensing",
+  },
+);
+const coaching = approvedSkill("atlassian-permissions-confluence-coaching", {
+  skill: "Confluence",
+  level: "coached",
+});
+
 export function atlassianEvidence(query: string, quote: string) {
-  const { productDiscovery, issueTracking, suite } = tools(`${query} ${quote}`);
+  const { productDiscovery, issueTracking, wiki, suite } = tools(
+    `${query} ${quote}`,
+  );
   return [
+    ...(issueTracking || suite ? admin : []),
+    ...(wiki || suite ? coaching : []),
+    ...(productDiscovery || suite ? [discovery, ...licensing] : []),
     ...(issueTracking || suite ? [delivery] : []),
-    ...(productDiscovery || suite ? [discovery] : []),
   ];
 }
 

@@ -13,7 +13,13 @@ export type RoleEvidence = {
   attribution?: string;
   skillDepth?: {
     skill: string;
-    level: "used" | "configured" | "led-rollout-and-taught";
+    level:
+      | "used"
+      | "configured"
+      | "led-rollout-and-taught"
+      | "administered"
+      | "advised-on-licensing"
+      | "coached";
   };
   experienceWindow?: ExperienceWindow;
 };

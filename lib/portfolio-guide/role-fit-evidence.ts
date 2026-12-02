@@ -101,9 +101,14 @@ function approvedEvidence() {
   return { career, portfolio, recommendations };
 }
 
-const unique = (items: RoleEvidence[]) => [
-  ...new Map(items.map((item) => [item.id, item])).values(),
-];
+const unique = (items: RoleEvidence[]) => {
+  const seen = new Set<string>();
+  return items.filter(({ id }) => {
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+};
 
 function words(text: string): string {
   return tokens(text).join(" ");

@@ -13,7 +13,7 @@ test("exact skill wording in a JD finds configured Jira alongside existing JPD p
     "Hands-on proficiency in Jira and Confluence",
   ).evidence[0];
   assert.equal(jira.skillDepth?.skill, "Jira");
-  assert.equal(jira.skillDepth?.level, "configured");
+  assert.equal(jira.skillDepth?.level, "administered");
   const jpd = search("JPD running product discovery").evidence[0];
   assert.equal(jpd.skillDepth?.skill, "Jira Product Discovery");
   assert.equal(jpd.skillDepth?.level, "led-rollout-and-taught");
@@ -26,6 +26,32 @@ test("exact skill wording in a JD finds configured Jira alongside existing JPD p
       jira,
       jpd,
     ]),
+  );
+});
+
+test("public Confluence and licensing evidence are separately discoverable", () => {
+  const search = makeRoleEvidenceSearch();
+  const rows = search(
+    "Jira and Confluence",
+    false,
+    false,
+    "Must know Jira and Confluence",
+  ).evidence;
+  assert.ok(coversNamedAtlassianTools("Must know Jira and Confluence", rows));
+  assert.equal(
+    rows.find((row) => row.skillDepth?.skill === "Confluence")?.skillDepth
+      ?.level,
+    "coached",
+  );
+  const licensing = search(
+    "Atlassian Jira Product Discovery licensing",
+  ).evidence;
+  assert.ok(
+    licensing.some((row) => row.skillDepth?.level === "advised-on-licensing"),
+  );
+  assert.doesNotMatch(
+    JSON.stringify(licensing),
+    /atlassian-home-skill-focus|600 licenses/,
   );
 });
 

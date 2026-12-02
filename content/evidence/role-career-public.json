@@ -573,6 +573,47 @@
       "evidenceIds": [
         "rolled-out-cresta-ai-coaching-across"
       ]
+    },
+    {
+      "id": "jira",
+      "label": "Jira",
+      "aliases": [
+        "Jira administration"
+      ],
+      "evidenceIds": [
+        "guitar-center-jira-admin-atlassian-licensing"
+      ]
+    },
+    {
+      "id": "jira-product-discovery",
+      "label": "Jira Product Discovery",
+      "aliases": [
+        "JPD"
+      ],
+      "evidenceIds": [
+        "zimmer-jira-product-discovery-licensing-advice"
+      ]
+    },
+    {
+      "id": "confluence",
+      "label": "Confluence",
+      "aliases": [
+        "Atlassian Confluence"
+      ],
+      "evidenceIds": [
+        "atlassian-permissions-confluence-coaching"
+      ]
+    },
+    {
+      "id": "atlassian-licensing",
+      "label": "Atlassian Licensing",
+      "aliases": [
+        "Atlassian license management"
+      ],
+      "evidenceIds": [
+        "guitar-center-jira-admin-atlassian-licensing",
+        "zimmer-jira-product-discovery-licensing-advice"
+      ]
     }
   ],
   "records": [
@@ -1101,6 +1142,33 @@
         "Demonstrates the prototype’s draft-generation workflow, not completion of a release campaign, paid usage, retention, or business impact."
       ],
       "contextHref": "/case-studies/launchmuse"
+    },
+    {
+      "id": "guitar-center-jira-admin-atlassian-licensing",
+      "title": "Jira administration and licensing",
+      "claim": "At Guitar Center, Daniel served as a Jira administrator for a little over a year and helped negotiate expanded Atlassian licensing while staying within budget.",
+      "boundaries": [
+        "Daniel supported negotiations; this does not establish sole purchasing authority, exact dates, or a dollar amount."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "zimmer-jira-product-discovery-licensing-advice",
+      "title": "Jira Product Discovery licensing advice",
+      "claim": "At Zimmer Biomet, Daniel advised the Atlassian administrator on Jira Product Discovery licensing, helping the team avoid buying full licenses for everyone.",
+      "boundaries": [
+        "This was an advisory role, not formal Jira administration at Zimmer. No savings amount or license count is claimed."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "atlassian-permissions-confluence-coaching",
+      "title": "Confluence whiteboard and live doc coaching",
+      "claim": "Daniel helped teammates set up Atlassian permissions and taught them how to use Confluence whiteboards and live docs.",
+      "boundaries": [
+        "This shows hands-on coaching. It does not establish that Daniel formally administered Confluence or assigned permissions for a particular company."
+      ],
+      "contextHref": null
     }
   ],
   "additionalPublicApprovalDate": "2026-12-01"

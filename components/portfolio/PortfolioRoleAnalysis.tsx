@@ -24,6 +24,9 @@ const skillDepthLabels = {
   used: "Hands-on use",
   configured: "Configured workflows",
   "led-rollout-and-taught": "Led rollout and taught others",
+  administered: "Administered",
+  "advised-on-licensing": "Advised on licensing",
+  coached: "Coached teammates",
 } as const;
 
 function Evidence({
