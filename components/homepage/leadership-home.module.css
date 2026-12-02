@@ -191,15 +191,15 @@
 }
 .storyDetail,
 .studio p:not(.kicker),
-.coaching {
+.productPractice {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.5;
 }
-.coaching {
+.productPractice {
   padding-top: 0.72rem;
 }
-.coaching .textLink {
+.productPractice .textLink {
   margin-left: 0.25rem;
 }
 .studio {

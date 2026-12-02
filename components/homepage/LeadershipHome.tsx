@@ -102,13 +102,12 @@ export default function LeadershipHome() {
             </article>
           ))}
         </div>
-        <p className={styles.coaching}>
-          I coached four product managers and product owners at once.{" "}
-          <Link
-            className={styles.textLink}
-            href="/case-studies/jira-product-discovery"
-          >
-            See how we worked <ArrowUpRight size={15} aria-hidden="true" />
+        <p className={styles.productPractice}>
+          I helped establish how product managers across Guitar Center took in
+          ideas, set priorities, and made decisions.{" "}
+          <Link className={styles.textLink} href="/thinking/product-philosophy">
+            See the product practices{" "}
+            <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </p>
       </section>
