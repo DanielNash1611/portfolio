@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import HomePortfolioGuide, { HomeGuideLink } from "./HomePortfolioGuide";
 import styles from "./leadership-home.module.css";
 
 const stories = [
@@ -54,6 +55,7 @@ export default function LeadershipHome() {
               <Link className={styles.secondary} href="/resume">
                 View résumé <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
+              <HomeGuideLink />
             </div>
           </div>
           <figure className={styles.art}>
@@ -110,6 +112,8 @@ export default function LeadershipHome() {
           </Link>
         </p>
       </section>
+
+      <HomePortfolioGuide isPreview={process.env.VERCEL_ENV === "preview"} />
 
       <section className={styles.studio} aria-labelledby="studio-title">
         <div>

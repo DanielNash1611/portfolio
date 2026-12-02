@@ -690,3 +690,8 @@
   margin-block: 6px;
   font-size: 14px;
 }
+
+/* The redesigned homepage gives the same guide its own in-page entry. */
+body:has([data-home-guide]) .assistant-launcher {
+  display: none;
+}
