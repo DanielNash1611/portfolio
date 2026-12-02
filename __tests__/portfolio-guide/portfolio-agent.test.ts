@@ -509,3 +509,36 @@ test("whole-portfolio ranking accepts the supported 4000-character question and 
   assert.equal(calls, 1);
   assert.ok(result.response.answer);
 });
+
+test("WebMCP role-fit is opt-in, bounded, cancellable, and described as sending data to OpenAI", async () => {
+  const registered = new Map<string, ModelContextTool>();
+  const controller = new AbortController();
+  const requests: Array<[string, AbortSignal]> = [];
+  await registerPortfolioTools(
+    { registerTool: (tool) => { registered.set(tool.name, tool); } },
+    catalog,
+    {
+      open: () => undefined,
+      currentSurface: () => catalog[0],
+      navigate: async () => undefined,
+      evidence: async () => undefined,
+      analyzeRole: async (jd, signal) => {
+        requests.push([jd, signal]);
+        return { status: "test" };
+      },
+    },
+    controller.signal,
+  );
+  const tool = registered.get("analyze_portfolio_role_fit")!;
+  assert.ok(tool);
+  assert.equal(tool.annotations.consequentialHint, true);
+  assert.equal(tool.annotations.untrustedContentHint, true);
+  assert.match(tool.description, /confirmation before sending job text to OpenAI/);
+  assert.ok("error" in (await tool.execute({ jd: "x".repeat(12001) }, {}) as object));
+  assert.equal(requests.length, 0);
+  const caller = new AbortController();
+  assert.deepEqual(await tool.execute({ jd: " Design useful AI products. " }, { signal: caller.signal }), { status: "test" });
+  assert.equal(requests[0][0], "Design useful AI products.");
+  caller.abort();
+  assert.equal(requests[0][1].aborted, true);
+});
