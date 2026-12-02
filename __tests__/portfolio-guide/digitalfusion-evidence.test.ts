@@ -6,8 +6,15 @@ import {
   digitalFusionClaim,
 } from "@/content/projects/digitalfusion";
 import { getPublicSurfaceCatalog } from "@/lib/portfolio-agent/catalog";
-import { getPageContextBySlug } from "@/lib/portfolio-guide/context";
-import { pageClaimBlocks } from "@/lib/portfolio-guide/factual-answers";
+import {
+  getPageContextBySlug,
+  getPortfolioContext,
+} from "@/lib/portfolio-guide/context";
+import {
+  buildClaimInventory,
+  pageClaimBlocks,
+  renderClaimSelection,
+} from "@/lib/portfolio-guide/factual-answers";
 import { getNamedProjectIds } from "@/lib/portfolio-guide/project-references";
 import { makeRoleEvidenceSearch } from "@/lib/portfolio-guide/role-fit-evidence";
 import { getPortfolioSearchDocuments } from "@/lib/portfolio-guide/search";
@@ -61,4 +68,53 @@ test("B2B JD retrieval finds the approved DigitalFusion contribution and its pub
     JSON.stringify(record),
     /mail\.google|@digitalfusion|post delivery board/i,
   );
+});
+
+test("DigitalFusion impact and invoicing questions keep the specific proof and its boundary", () => {
+  const cases = [
+    {
+      page: "ai-platform-mcp",
+      scope: "portfolio" as const,
+      message:
+        "What did Daniel build at DigitalFusion for artists, and how did it affect the business?",
+      key: "digitalfusion:ordering",
+      boundary: /not sole causation/,
+    },
+    {
+      page: "digitalfusion",
+      scope: "page" as const,
+      message:
+        "How did work get handed off for invoicing, and did the automation send the invoice?",
+      key: "digitalfusion:handoffs",
+      boundary: /does not establish automated invoice issuance/,
+    },
+  ];
+  for (const { page, scope, message, key, boundary } of cases) {
+    const pageContext = getPageContextBySlug(page);
+    assert.ok(pageContext);
+    const request = {
+      pageContext,
+      scope,
+      message,
+      portfolioContext: getPortfolioContext(),
+      sessionContext: {
+        visitedPages: [],
+        clickedPrompts: [],
+        askedQuestions: [],
+        inferredInterestTags: [],
+      },
+    };
+    const blocks = buildClaimInventory(request, [], undefined, []);
+    assert.deepEqual(
+      blocks.map((block) => block.id),
+      [key],
+    );
+    const result = renderClaimSelection({
+      request,
+      blocks,
+      rawText: "invalid",
+      relatedPages: [],
+    });
+    assert.match(result.response.answer, boundary);
+  }
 });

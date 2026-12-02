@@ -307,6 +307,11 @@ export function buildClaimInventory(
   if (focusedPage) {
     blocks.push(...pageClaimBlocks(focusedPage).filter((b) => b.kind === "ownership"));
   }
+  const digitalFusionBlock = focusedDigitalFusionBlock(request);
+  if (digitalFusionBlock) {
+    const page = getPageContextBySlug("digitalfusion");
+    if (page) blocks.push(...pageClaimBlocks(page).filter((block) => block.id === digitalFusionBlock));
+  }
   blocks.push(...namedPublicProductBlocks(request));
   for (const item of careerEvidence?.evidence ?? []) {
     if (
@@ -417,6 +422,18 @@ function focusedOwnershipPage(
     return request.pageContext;
 }
 
+function focusedDigitalFusionBlock(request: CopilotRequest): string | undefined {
+  const named = getNamedProjectIds(request.message);
+  if (ownershipComparison(request.message) || named.some((id) => id !== "digitalfusion")) return;
+  if (request.pageContext.slug !== "digitalfusion" && !named.includes("digitalfusion")) return;
+  if (/\b(?:profit\w*|turnaround|business (?:impact|outcome|results?)|(?:affect|impact)(?:ed)? the business)\b/i.test(request.message)) {
+    return "digitalfusion:ordering";
+  }
+  if (/\b(?:invoic\w*|billing)\b/i.test(request.message)) {
+    return "digitalfusion:handoffs";
+  }
+}
+
 export function claimSelectionPolicy(
   request: CopilotRequest,
   inventory: ClaimBlock[],
@@ -439,7 +456,16 @@ export function claimSelectionPolicy(
   const namedProducts = inventory.filter((block) =>
     block.id.startsWith("public-product:"),
   );
-  if (namedProducts.length) {
+  const digitalFusionBlock = focusedDigitalFusionBlock(request);
+  const digitalFusionProof = inventory.find((block) => block.id === digitalFusionBlock);
+  if (digitalFusionProof) {
+    // Keep the requested business or billing proof adjacent to its boundary,
+    // even on a question that also asks what Daniel built.
+    blocks = [digitalFusionProof];
+    fallbackIds = [digitalFusionProof.id];
+    purpose = "qualified-digitalfusion-proof";
+    minItems = maxItems = 1;
+  } else if (namedProducts.length) {
     // For a named product without a page, prefer the approved record to
     // unrelated page-level proof, including in the deterministic fallback.
     blocks = namedProducts;
@@ -552,7 +578,7 @@ export function claimSelectionPolicy(
     fallbackIds,
     requiresSupportingPage,
     missingSupportingPage,
-    maxSentences: ["page-evidence", "whole-portfolio-evidence", "named-public-product"].includes(purpose) ? undefined : 4,
+    maxSentences: purpose === "qualified-digitalfusion-proof" ? 6 : ["page-evidence", "whole-portfolio-evidence", "named-public-product"].includes(purpose) ? undefined : 4,
   };
 }
 
