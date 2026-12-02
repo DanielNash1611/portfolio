@@ -55,6 +55,7 @@ export const strategyBooks: StudyBook[] = workEntries
       "contact-center-roadmap",
       "ai-platform-mcp",
       "zimmer-ai-prototypes",
+      "digitalfusion",
     ].includes(slug),
   )
   .map((entry) => ({

@@ -1,3 +1,4 @@
+import { digitalFusionGuide } from "@/content/projects/digitalfusion";
 import { zimmerGuide } from "@/content/projects/zimmer-ai-prototypes";
 import type {
   InterestTag,
@@ -120,6 +121,7 @@ export const portfolioGuideMetadata: Record<string, GuideOverlay> = {
     ],
   },
   "zimmer-ai-prototypes": zimmerGuide,
+  digitalfusion: digitalFusionGuide,
   "ai-career-operating-system": {
     category: "AI product systems",
     oneLiner:

@@ -30,8 +30,9 @@ test('current public adoption copy never assigns a daily timeframe to 800 or 40 
 
 test('released index covers all current claims without stale embeddings',()=>{
  const index=JSON.parse(readFileSync('content/search-index/portfolio.json','utf8'));
- assert.equal(validIndex(index,getPortfolioSearchDocuments()),true);
- assert.equal(index.records.length,79);
+ const currentClaims = getPortfolioSearchDocuments();
+ assert.equal(validIndex(index,currentClaims),true);
+ assert.equal(index.records.length,currentClaims.length);
 });
 
 test("the roadmap release adds six scoped claim blocks and keeps the sequencing rationale together", () => {

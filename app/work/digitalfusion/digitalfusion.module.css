@@ -1,0 +1,348 @@
+.study {
+  --ink: #253d37;
+  --line: #c6c3b4;
+  color: var(--ink);
+  max-width: 74rem;
+  margin-inline: auto;
+}
+.study > section {
+  padding-block: clamp(2rem, 4vw, 4rem) 1rem;
+  scroll-margin-top: 5rem;
+}
+.study h2 {
+  font:
+    500 clamp(2rem, 3.7vw, 3.6rem) / 1.07 var(--font-serif),
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0.4rem 0 0.85rem;
+  text-wrap: balance;
+}
+.intro {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+.eyebrow,
+.workflow figcaption,
+.workflow li > p {
+  font:
+    700 0.74rem/1.5 var(--font-sans),
+    sans-serif;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.workflow,
+.calculator {
+  margin: 1.5rem 0 0.8rem;
+}
+.workflow {
+  background: #193e39;
+  color: #f9f4e7;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.workflow figcaption {
+  color: #e6d5ab;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #81978d;
+  padding-bottom: 0.8rem;
+}
+.workflow figcaption span {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.workflow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.4rem;
+  padding: 1.25rem 0 0.25rem;
+  list-style: none;
+}
+.workflow li {
+  position: relative;
+}
+.workflow li > p {
+  color: #d3c396;
+}
+.workflow h3,
+.controls h3 {
+  font:
+    500 clamp(1.45rem, 2.45vw, 2.1rem) / 1.1 var(--font-serif),
+    Georgia,
+    serif;
+  margin: 0.4rem 0 0.65rem;
+}
+.workflow li > svg {
+  position: absolute;
+  top: 1.3rem;
+  right: -1.8rem;
+  width: 1.2rem;
+  color: #d6b879;
+}
+.workflow li > div {
+  line-height: 1.55;
+}
+.calculator {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.95fr;
+  border: 1px solid var(--line);
+  background: #faf7ef;
+}
+.controls,
+.quote {
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+}
+.controls h3 {
+  margin-top: 0;
+}
+.controls > p,
+.quote small {
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.controls label {
+  display: grid;
+  font-size: 0.82rem;
+  font-weight: 650;
+  gap: 0.22rem;
+  margin-top: 0.65rem;
+}
+.controls input,
+.controls select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #818c7e;
+  background: #fffdf8;
+  color: #243932;
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  min-height: 42px;
+  border-radius: 2px;
+}
+.dimensions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+.studio {
+  min-height: 16rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  background: radial-gradient(ellipse at 30% 5%, #eeece2, #c1bca9);
+  padding: 1.5rem;
+}
+.studio p {
+  font-size: 0.78rem;
+  text-align: center;
+}
+.frame {
+  position: relative;
+  box-shadow:
+    0.4rem 0.55rem 0.85rem #28251a45,
+    inset 0 0 0 1px #46372a75;
+}
+.mat {
+  position: absolute;
+  background: #f8f0df;
+  box-shadow: inset 0 1px 3px #40382a55;
+}
+.print {
+  position: absolute;
+  background:
+    repeating-radial-gradient(
+      ellipse at 16% 110%,
+      transparent 0 9%,
+      #f1f0d6aa 9.4% 10%,
+      transparent 10.5% 13%
+    ),
+    linear-gradient(
+      160deg,
+      #d8cbaf 0 23%,
+      #d79468 23% 31%,
+      #77968d 31% 48%,
+      #335962 48% 72%,
+      #244652 72%
+    );
+}
+.quote output {
+  display: block;
+  font:
+    500 clamp(2rem, 3.6vw, 3.3rem) / 1.15 var(--font-serif),
+    Georgia,
+    serif;
+  margin: 0.45rem 0 1.1rem;
+}
+.quote dl {
+  margin-bottom: 1rem;
+}
+.quote dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0;
+  font-size: 0.88rem;
+}
+.quote dd {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .calculator {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quote {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 600px) {
+  .workflow ol,
+  .calculator {
+    grid-template-columns: 1fr;
+  }
+  .workflow li > svg {
+    top: auto;
+    bottom: -1.9rem;
+    left: 0.2rem;
+    transform: rotate(90deg);
+  }
+  .studio {
+    min-height: 13rem;
+  }
+}
+
+.caseStudy {
+  background: #f7f4eb;
+  color: #263e38;
+}
+.caseStudy p,
+.caseStudy dd {
+  overflow-wrap: anywhere;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  background: #193e39;
+  color: #fbf3e2;
+}
+.heroCopy {
+  padding: clamp(2rem, 5vw, 6rem) clamp(1.25rem, 5vw, 5.4rem);
+  align-self: center;
+}
+.heroCopy h1 {
+  font:
+    500 clamp(3rem, 6.8vw, 7rem) / 0.97 var(--font-serif),
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0.65rem 0 1rem;
+  text-wrap: balance;
+}
+.heroCopy > p:not(.eyebrow) {
+  max-width: 38ch;
+  line-height: 1.6;
+}
+.heroCopy > .eyebrow {
+  margin-top: clamp(1.4rem, 4vw, 3rem);
+  color: #e3c995;
+}
+.heroCopy > a:last-child {
+  margin-top: 0.85rem;
+}
+.heroArt {
+  margin: 0;
+  overflow: hidden;
+  min-height: 100%;
+}
+.heroArt img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.study {
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 1.5rem;
+}
+.study > section {
+  border-bottom: 1px solid #c6c3b4;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+.study .intro + .intro {
+  margin-top: 0.7rem;
+}
+.outcome {
+  margin-top: 1.4rem;
+  border-left: 0.2rem solid #9b6a33;
+  padding: 0.8rem 1.15rem;
+  max-width: 65ch;
+}
+.outcome p:not(.eyebrow) {
+  font:
+    500 clamp(1.35rem, 2.5vw, 2rem) / 1.2 var(--font-serif),
+    Georgia,
+    serif;
+  margin: 0.4rem 0;
+}
+.outcome small {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.handoffs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin-top: 1.35rem;
+}
+.handoffs li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.8rem 0.6rem 0.8rem 0;
+  border-block-start: 1px solid #a2a99a;
+}
+.handoffs span {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.textLink {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 0.55rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.textLink:hover {
+  text-underline-offset: 0.38em;
+}
+.textLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.next {
+  padding-block: 1.1rem;
+}
+@media (max-width: 740px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .heroCopy {
+    padding-block: 4.65rem 1.65rem;
+  }
+  .heroArt img {
+    height: auto;
+  }
+  .handoffs {
+    grid-template-columns: 1fr;
+  }
+  .controls input,
+  .controls select {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+}

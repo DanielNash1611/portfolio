@@ -58,6 +58,12 @@ const bounds = (name: string) => `claimBoundaries.${name}`;
 // These are references into the approved canonical packet, not rewritten claims.
 // High-risk proof points have explicit, indivisible qualification mappings.
 const SPECS: Record<string, BlockSpec[]> = {
+  digitalfusion: [
+    { key: "ordering", claims: ["evidenceHighlights.0.detail"], qualifications: [bounds("implementation.0"), bounds("implementation.1")] },
+    { key: "handoffs", claims: ["evidenceHighlights.1.detail"], qualifications: [bounds("explicitUnknowns.0")] },
+    { key: "quoting", claims: ["evidenceHighlights.2.detail"], qualifications: [] },
+    { key: "ownership", kind: "ownership", claims: [bounds("directOwnership")], qualifications: [] },
+  ],
   "contact-center-roadmap": [
     {
       key: "initiative",

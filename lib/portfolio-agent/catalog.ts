@@ -200,6 +200,7 @@ export function getGuideSurfaceContext(slug: string): PageContext | null {
 }
 
 const aliases: Record<string, string[]> = {
+  digitalfusion: ["DigitalFusion", "Digital Fusion", "artist orders", "print production"],
   "contact-center-roadmap": ["contact center roadmap", "contact center product management"],
   "checkout-redesign": [
     "checkout",
