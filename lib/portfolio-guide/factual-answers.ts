@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import publicCareer from "@/content/evidence/role-career-public.json";
 import authoredBlocks from "@/content/projects/guide-claim-blocks.json";
 import { getPageContextBySlug } from "./context";
 import { getNamedProjectIds } from "./project-references";
@@ -243,6 +244,31 @@ export function pageClaimBlocks(page: SourcePage): ClaimBlock[] {
   ];
 }
 
+// These products have approved public copy, but no published page to cite.
+const namedProductRecords = [
+  ["personal-pm-agent-product-workflow", /\bpersonal pm agent\b/i],
+  ["root-and-record-source-review", /\broot (?:&|and) record\b/i],
+  ["lds-exegesis-fixture-mcp", /\b(?:lds exegesis|exegesis evaluation assistant)\b/i],
+  ["scorethread-composer-edit-review", /\bscore ?thread\b/i],
+] as const;
+
+function namedPublicProductBlocks(request: CopilotRequest): ClaimBlock[] {
+  if (request.scope !== "portfolio") return [];
+  return namedProductRecords.flatMap(([id, pattern]) => {
+    if (!pattern.test(request.message)) return [];
+    const record = publicCareer.records.find((item) => item.id === id);
+    return record ? [{
+      id: `public-product:${id}`,
+      pageSlug: "career-evidence",
+      pageTitle: record.title,
+      kind: "evidence" as const,
+      claims: [record.claim],
+      qualifications: record.boundaries,
+      sourceRefs: [`publicCareer.${id}`],
+    }] : [];
+  });
+}
+
 export function buildClaimInventory(
   request: CopilotRequest,
   supportingPages: SupportingPage[] = [],
@@ -275,6 +301,7 @@ export function buildClaimInventory(
   if (focusedPage) {
     blocks.push(...pageClaimBlocks(focusedPage).filter((b) => b.kind === "ownership"));
   }
+  blocks.push(...namedPublicProductBlocks(request));
   for (const item of careerEvidence?.evidence ?? []) {
     if (
       item.visibility !== "public_safe" ||
@@ -403,7 +430,17 @@ export function claimSelectionPolicy(
     .slice(0, 1)
     .map((block) => block.id);
   const across = ownershipComparison(request.message);
-  if (focused) {
+  const namedProducts = inventory.filter((block) =>
+    block.id.startsWith("public-product:"),
+  );
+  if (namedProducts.length) {
+    // For a named product without a page, prefer the approved record to
+    // unrelated page-level proof, including in the deterministic fallback.
+    blocks = namedProducts;
+    fallbackIds = namedProducts.slice(0, 2).map((block) => block.id);
+    purpose = "named-public-product";
+    minItems = 1;
+  } else if (focused) {
     blocks = inventory.filter(
       (block) => block.pageSlug === focused.slug && block.kind === "ownership",
     );
@@ -509,7 +546,7 @@ export function claimSelectionPolicy(
     fallbackIds,
     requiresSupportingPage,
     missingSupportingPage,
-    maxSentences: ["page-evidence", "whole-portfolio-evidence"].includes(purpose) ? undefined : 4,
+    maxSentences: ["page-evidence", "whole-portfolio-evidence", "named-public-product"].includes(purpose) ? undefined : 4,
   };
 }
 
@@ -649,7 +686,9 @@ export function renderClaimSelection(input: {
         ? policy.purpose === "cross-portfolio-ownership"
           ? `On this page — ${block.pageTitle}:`
           : ""
-        : block.pageSlug === "career-evidence"
+        : block.id.startsWith("public-product:")
+          ? `From approved product evidence — ${block.pageTitle}:`
+          : block.pageSlug === "career-evidence"
           ? `From ResumeCustomizer evidence — ${block.pageTitle}:`
           : `Elsewhere in the portfolio — ${block.pageTitle}:`,
       ...(policy.purpose === "role-relevance" && block.label
@@ -708,7 +747,7 @@ export function renderClaimSelection(input: {
     selected.some((block) =>
       block.coveredStatuses?.includes("career-retrieval-unavailable"),
     );
-  if (input.careerEvidence?.safeFallback && !unavailableStatusAlreadyRendered)
+  if (input.careerEvidence?.safeFallback && !unavailableStatusAlreadyRendered && policy.purpose !== "named-public-product")
     sections.push(input.careerEvidence.safeFallback);
   const usedCareer = selected.filter(
     (block) => block.pageSlug === "career-evidence",

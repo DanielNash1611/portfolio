@@ -244,6 +244,71 @@
       "evidenceIds": [
         "zimmer-biomet-snowflake-semantic-workflows"
       ]
+    },
+    {
+      "id": "pm-workflow-plugins",
+      "label": "PM workflow automation",
+      "aliases": [
+        "Personal PM Agent",
+        "PRD review",
+        "PRD council",
+        "product management plugin",
+        "product management workflows",
+        "idea intake",
+        "internal product-management plugin"
+      ],
+      "evidenceIds": [
+        "personal-pm-agent-product-workflow"
+      ]
+    },
+    {
+      "id": "multilingual-document-review",
+      "label": "Multilingual document review",
+      "aliases": [
+        "Root & Record",
+        "Root and Record",
+        "family history",
+        "genealogy",
+        "document transcription",
+        "Chinese language documents",
+        "translation review",
+        "source document verification"
+      ],
+      "evidenceIds": [
+        "root-and-record-source-review"
+      ]
+    },
+    {
+      "id": "source-grounded-ai-evaluation",
+      "label": "Source-grounded AI evaluation",
+      "aliases": [
+        "LDS Exegesis Evaluation Assistant",
+        "Exegesis",
+        "scripture evaluation",
+        "citation validation",
+        "ChatGPT plugin",
+        "source traceability",
+        "structured evaluations"
+      ],
+      "evidenceIds": [
+        "lds-exegesis-fixture-mcp"
+      ]
+    },
+    {
+      "id": "score-transcription",
+      "label": "Music transcription",
+      "aliases": [
+        "Scorethread",
+        "Score Thread",
+        "music notation",
+        "score annotations",
+        "pitch checker",
+        "pitch checking",
+        "score transcription"
+      ],
+      "evidenceIds": [
+        "scorethread-composer-edit-review"
+      ]
     }
   ],
   "records": [
@@ -530,6 +595,46 @@
       "claim": "Defined agent interactions and workflows at Zimmer Biomet, and partnered with a data engineer to translate discovery findings into decisions about which data to use and how to define it semantically in Snowflake.",
       "boundaries": [
         "Product-side contribution and shared semantic definition; does not establish sole implementation, Snowflake administration, a production deployment, or measured outcomes."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "personal-pm-agent-product-workflow",
+      "projectId": "personal-pm-agent",
+      "title": "Personal PM Agent",
+      "claim": "Built an internal product-management plugin at Zimmer Biomet with multi-perspective PRD review, idea intake, planning workflows with human approval, and narrated demo creation.",
+      "boundaries": [
+        "Describes Daniel’s work and the plugin’s capabilities, not public availability, company-wide rollout, or measured impact. No internal documents, prompts, or data."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "root-and-record-source-review",
+      "projectId": "root-and-record",
+      "title": "Root & Record",
+      "claim": "Built Root & Record to work with Chinese-language family-history records without speaking Chinese. It aligns scans, transcriptions, and translations so he can check interpretations and review candidate relationships before adding people to his family tree.",
+      "boundaries": [
+        "Product description only; no records, images, names, or identifying details. No automatic family-tree edits or claim of verified relationships."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "lds-exegesis-fixture-mcp",
+      "projectId": "lds-exegesis-evaluation-assistant",
+      "title": "LDS Exegesis Evaluation Assistant",
+      "claim": "Started the LDS Exegesis Evaluation Assistant as a custom GPT, sought feedback from a scripture educator, and continued developing it as an MCP service and ChatGPT plugin. It supplies scripture text and sources and checks structured evaluations.",
+      "boundaries": [
+        "Feedback is not an endorsement. No doctrinal authority, measured accuracy, broad coverage, or adoption claimed."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "scorethread-composer-edit-review",
+      "projectId": "music-notation-assistant",
+      "title": "Scorethread",
+      "claim": "Used Scorethread to complete the first finalized score produced with the app. Built out the transcription workflow as he used it, relying especially on score annotations and a pitch checker.",
+      "boundaries": [
+        "Firsthand use on one completed score; not a public release, broader composer adoption, or a quantified productivity or accuracy claim."
       ],
       "contextHref": null
     }

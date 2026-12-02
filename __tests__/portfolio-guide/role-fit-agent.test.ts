@@ -291,3 +291,25 @@ test("independent examples do not crowd out unrelated evidence or substitute for
     assert.deepEqual(report.requirements[0].evidence, []);
   }
 });
+
+test("four approved product records match role skills and carry only reviewed public copy", () => {
+  const search = makeRoleEvidenceSearch();
+  const cases = [
+    ["Lead internal product management plugins and PRD review", "personal-pm-agent-product-workflow", /internal product-management plugin at Zimmer Biomet/, /not public availability/],
+    ["Build multilingual document review and translation review tools", "root-and-record-source-review", /Chinese-language family-history records/, /no records, images, names/],
+    ["Build citation validation and structured evaluations for learning tools", "lds-exegesis-fixture-mcp", /custom GPT.*MCP service and ChatGPT plugin/, /Feedback is not an endorsement/],
+    ["Build music notation features including score annotations and pitch checking", "scorethread-composer-edit-review", /first finalized score.*annotations and a pitch checker/, /not a public release/],
+  ] as const;
+  for (const [query, id, claim, boundary] of cases) {
+    for (const expanded of [false, true]) {
+      const item = search(query, expanded).evidence.find((record) => record.id === `career:${id}`);
+      assert.ok(item, query);
+      assert.equal(item.href, null);
+      assert.match(item.claims.join(" "), claim);
+      assert.match(item.boundaries.join(" "), boundary);
+      assert.doesNotMatch(JSON.stringify(item), /Tyler Griffin|sourceRefs|inputs\/career-notes/);
+    }
+  }
+  const privateQuery = search("DigitalFusion Trello artist Shopify workflow Tyler Griffin", true);
+  assert.ok(privateQuery.evidence.every((record) => !/DigitalFusion|Tyler Griffin/.test(JSON.stringify(record))));
+});
