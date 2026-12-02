@@ -14,6 +14,9 @@ import {
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { usePortfolioAssistant } from "./PortfolioAssistantProvider";
 import PortfolioWebMCP from "./PortfolioWebMCP";
+import PortfolioRoleBrief from "./PortfolioRoleBrief";
+import PortfolioRoleAnalysis from "./PortfolioRoleAnalysis";
+import PortfolioEvidenceVisuals from "./PortfolioEvidenceVisuals";
 import {
   findRelevantWork,
   getPortfolioHref,
@@ -70,6 +73,7 @@ function Turn({
       <p className="assistant-answer">{message.content}</p>
       {message.role === "assistant" && (
         <>
+          <PortfolioEvidenceVisuals links={citations?.map((source) => source.url) ?? []} />
           {!!citations?.length && (
             <div className="assistant-sources" aria-label="Answer sources">
               <span>Sources</span>
@@ -305,7 +309,8 @@ export default function PortfolioAssistantShell() {
   const lensInput = assistant?.state.visitorIntent?.rawInput;
   const pageCatalog = assistant?.catalog;
   const recommendations = useMemo(
-    () => lensInput && pageCatalog ? findRelevantWork(pageCatalog, lensInput) : [],
+    () =>
+      lensInput && pageCatalog ? findRelevantWork(pageCatalog, lensInput) : [],
     [pageCatalog, lensInput],
   );
 
@@ -484,11 +489,11 @@ export default function PortfolioAssistantShell() {
             <div
               ref={log}
               className="assistant-scroll"
-              role="log"
-              aria-label="Portfolio conversation"
-              aria-live="polite"
-              aria-relevant="additions text"
+              aria-label="Portfolio guide content"
             >
+              <PortfolioRoleBrief />
+              {process.env.NEXT_PUBLIC_PORTFOLIO_ROLE_FIT_AI_ENABLED !==
+                "false" && <PortfolioRoleAnalysis />}
               {assistant.lensOpen && (
                 <form
                   className="assistant-lens-form"
@@ -588,21 +593,27 @@ export default function PortfolioAssistantShell() {
                   ))}
                 </details>
               )}
-              {assistant.messages.map((turn) => (
-                <Turn
-                  key={turn.id}
-                  message={turn}
-                  sourceHref={
-                    assistant.catalog.find(
-                      (page) => page.slug === turn.pageSlug,
-                    )?.href
-                  }
-                  disabled={disabled}
-                  onFollowUp={(question) =>
-                    void assistant.submit(question, "follow-up")
-                  }
-                />
-              ))}
+              <div
+                role="log"
+                aria-label="Portfolio conversation"
+                aria-relevant="additions text"
+              >
+                {assistant.messages.map((turn) => (
+                  <Turn
+                    key={turn.id}
+                    message={turn}
+                    sourceHref={
+                      assistant.catalog.find(
+                        (page) => page.slug === turn.pageSlug,
+                      )?.href
+                    }
+                    disabled={disabled}
+                    onFollowUp={(question) =>
+                      void assistant.submit(question, "follow-up")
+                    }
+                  />
+                ))}
+              </div>
               {assistant.answering && (
                 <div className="assistant-status" role="status">
                   <span className="assistant-working" /> Working with the public

@@ -1,0 +1,538 @@
+{
+  "revision": "f5838a0aa76c76c563c16d73eb27910286ff557b",
+  "skills": [
+    {
+      "id": "ai-product-management",
+      "label": "AI Product Management",
+      "aliases": [],
+      "evidenceIds": [
+        "ai-product-leadership-prototype-scale"
+      ]
+    },
+    {
+      "id": "agentic-workflows",
+      "label": "Agentic Workflows",
+      "aliases": [
+        "Agentic AI",
+        "Agent/tool workflows"
+      ],
+      "evidenceIds": [
+        "oms-chatgpt-app-prototype-production-pilot"
+      ]
+    },
+    {
+      "id": "openai-apis",
+      "label": "OpenAI APIs",
+      "aliases": [
+        "OpenAI API",
+        "OpenAI API integration"
+      ],
+      "evidenceIds": [
+        "portfolio-ai-assistant-openai-api-grounding",
+        "oms-api-platform-ai-tooling"
+      ]
+    },
+    {
+      "id": "evals",
+      "label": "Evals",
+      "aliases": [
+        "AI Evals",
+        "Evaluation",
+        "Eval-driven iteration"
+      ],
+      "evidenceIds": [
+        "immunology-scout-prototype-production",
+        "agentic-ai-quality-retrieval-tool-use-skill-cluster",
+        "builder-pm-ai-prototypes"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "label": "Retrieval",
+      "aliases": [
+        "RAG",
+        "Retrieval grounding"
+      ],
+      "evidenceIds": [
+        "immunology-scout-research-assistant",
+        "agentic-ai-quality-retrieval-tool-use-skill-cluster",
+        "builder-pm-ai-prototypes",
+        "portfolio-ai-assistant-openai-api-grounding"
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "MCP",
+      "aliases": [
+        "MCP-style integrations",
+        "MCP-style tools"
+      ],
+      "evidenceIds": [
+        "agentic-ai-quality-retrieval-tool-use-skill-cluster",
+        "builder-pm-ai-prototypes"
+      ]
+    },
+    {
+      "id": "hitl-review",
+      "label": "HITL Review",
+      "aliases": [
+        "Human-in-the-loop Review",
+        "Human-in-the-loop"
+      ],
+      "evidenceIds": [
+        "immunology-scout-hitl-grounding-workflow",
+        "immunology-scout-research-assistant",
+        "oms-chatgpt-app-prototype-production-pilot"
+      ]
+    },
+    {
+      "id": "prompt-engineering",
+      "label": "Prompt Engineering",
+      "aliases": [
+        "Prompt iteration"
+      ],
+      "evidenceIds": [
+        "agentic-ai-quality-retrieval-tool-use-skill-cluster"
+      ]
+    },
+    {
+      "id": "customer-journeys",
+      "label": "Customer Journeys",
+      "aliases": [
+        "Customer Journey"
+      ],
+      "evidenceIds": [
+        "ecommerce-consumer-experience-scale",
+        "checkout-redesign-ux-uxr-partnership"
+      ]
+    },
+    {
+      "id": "oms",
+      "label": "OMS",
+      "aliases": [
+        "Order Management Systems"
+      ],
+      "evidenceIds": [
+        "oms-api-platform-ai-tooling",
+        "oms-chatgpt-app-prototype-production-pilot"
+      ]
+    },
+    {
+      "id": "conversion-thinking",
+      "label": "Conversion Thinking",
+      "aliases": [
+        "Conversion Optimization"
+      ],
+      "evidenceIds": [
+        "checkout-redesign-conversion-impact"
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "aliases": [
+        "Checkout Optimization"
+      ],
+      "evidenceIds": [
+        "checkout-redesign-conversion-impact",
+        "checkout-redesign-ux-uxr-partnership"
+      ]
+    },
+    {
+      "id": "ux-research",
+      "label": "UX Research",
+      "aliases": [
+        "UXR"
+      ],
+      "evidenceIds": [
+        "checkout-redesign-ux-uxr-partnership"
+      ]
+    },
+    {
+      "id": "zero-to-one-product",
+      "label": "0-to-1 Product Development",
+      "aliases": [
+        "0-to-1",
+        "Zero-to-one Product Development"
+      ],
+      "evidenceIds": [
+        "builder-pm-ai-prototypes",
+        "launchmuse-mvp-campaign-planning"
+      ]
+    },
+    {
+      "id": "platform-api-strategy",
+      "label": "Platform/API Strategy",
+      "aliases": [
+        "API Strategy",
+        "Platform Strategy"
+      ],
+      "evidenceIds": [
+        "oms-api-platform-ai-tooling",
+        "ai-platform-prototype-production-strategy"
+      ]
+    },
+    {
+      "id": "product-operating-model",
+      "label": "Product Operating Model",
+      "aliases": [],
+      "evidenceIds": [
+        "product-operating-model-institutionalized"
+      ]
+    },
+    {
+      "id": "org-enablement",
+      "label": "Org Enablement",
+      "aliases": [
+        "Organizational Enablement"
+      ],
+      "evidenceIds": [
+        "chatgpt-champions-train-trainer",
+        "product-operating-model-institutionalized"
+      ]
+    },
+    {
+      "id": "adoption-strategy",
+      "label": "Adoption Strategy",
+      "aliases": [],
+      "evidenceIds": [
+        "chatgpt-champions-train-trainer",
+        "chatgpt-enterprise-platform-adoption"
+      ]
+    },
+    {
+      "id": "chatgpt-enterprise",
+      "label": "ChatGPT Enterprise",
+      "aliases": [],
+      "evidenceIds": [
+        "chatgpt-enterprise-platform-adoption"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Codex",
+      "aliases": [],
+      "evidenceIds": [
+        "builder-pm-ai-prototypes"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "aliases": [],
+      "evidenceIds": [
+        "builder-pm-ai-prototypes"
+      ]
+    },
+    {
+      "id": "snowflake",
+      "label": "Snowflake",
+      "aliases": [
+        "Snowflake data platform"
+      ],
+      "evidenceIds": [
+        "zimmer-biomet-snowflake-semantic-workflows"
+      ]
+    },
+    {
+      "id": "semantic-data-definition",
+      "label": "Semantic Data Definition",
+      "aliases": [
+        "Semantic layer definition",
+        "Semantic modeling"
+      ],
+      "evidenceIds": [
+        "zimmer-biomet-snowflake-semantic-workflows"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "ai-product-leadership-prototype-scale",
+      "projectId": "chatgpt-enterprise",
+      "title": "Guitar Center AI product leadership and portfolio prototypes",
+      "claim": "Guided applied AI prototypes toward enterprise adoption across contact center, product, and merchandising teams, including ChatGPT rollout and agent workflows.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "contact-center-ai-pilot-impact",
+      "projectId": "chatgpt-enterprise",
+      "title": "Contact Center ChatGPT pilot",
+      "claim": "Directed a contact-center ChatGPT pilot whose adoption evidence informed expansion: 90% training completion, 177 weekly users across 289 users, and 30,780 messages over three weeks.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "chatgpt-champions-train-trainer",
+      "projectId": "chatgpt-enterprise",
+      "title": "OpenAI GTM partnership and ChatGPT Champions",
+      "claim": "Worked with OpenAI GTM partners to establish a ChatGPT Champions network and develop a train-the-trainer approach to adoption.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "checkout-redesign-conversion-impact",
+      "projectId": "checkout-redesign",
+      "title": "Checkout redesign",
+      "claim": "Led checkout delivery over 12 weeks, with approximately 3% conversion lift, an estimated $16M annualized revenue impact, and a 30% faster checkout flow.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/checkout-redesign"
+    },
+    {
+      "id": "checkout-redesign-ux-uxr-partnership",
+      "projectId": "checkout-redesign",
+      "title": "Checkout redesign UX/UXR partnership",
+      "claim": "Collaborated with UX and user research on checkout experimentation and customer experience; the redesign supported roughly 3% conversion lift and $16M estimated annualized impact.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/checkout-redesign"
+    },
+    {
+      "id": "chatgpt-enterprise-platform-adoption",
+      "projectId": "chatgpt-enterprise",
+      "title": "ChatGPT Enterprise platform adoption",
+      "claim": "Expanded ChatGPT Enterprise to approximately 1,000 licensed and 800 active users using training, Champions, governance, and reusable rollout practices.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "product-operating-model-institutionalized",
+      "projectId": "jira-product-discovery",
+      "title": "Digital product operating model",
+      "claim": "At Guitar Center, Daniel defined product practices across intake, discovery, prioritization, and decision forums, and built an eight-week onboarding program for product managers and stakeholder groups.",
+      "boundaries": [
+        "No adoption, completion, or business-impact outcome is established."
+      ],
+      "contextHref": "/case-studies/jira-product-discovery"
+    },
+    {
+      "id": "launchmuse-agentic-marketing-campaign-platform",
+      "projectId": "launchmuse",
+      "title": "LaunchMuse founder and product builder",
+      "claim": "Developed an OpenAI API campaign-planning product for artists, orchestrating multiple steps into a structured music marketing campaign.",
+      "boundaries": [
+        "Planning time is a workflow result; no adoption, revenue, or retention metric is established."
+      ],
+      "contextHref": "/products/launchmuse"
+    },
+    {
+      "id": "oms-api-platform-ai-tooling",
+      "projectId": "oms-chatgpt-app",
+      "title": "Custom OMS APIs for AI and internal tooling",
+      "claim": "Helped shape custom order-management APIs and their OpenAI integration for agent tools supporting service, fulfillment, and order workflows.",
+      "boundaries": [
+        "The public demo uses simulated data; later production work is a separate milestone.",
+        "No production adoption or business-impact metrics are established."
+      ],
+      "contextHref": "/products/oms-chatgpt-app"
+    },
+    {
+      "id": "builder-pm-ai-prototypes",
+      "projectId": "cross-project",
+      "title": "Portfolio AI prototypes",
+      "claim": "Created AI prototypes across music marketing, scientific research, education, and portfolio discovery, using OpenAI APIs, local document reading, retrieval, MCP patterns, and evaluation.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "immunology-scout-research-assistant",
+      "projectId": "immunology-scout",
+      "title": "Immunology Scout",
+      "claim": "Developed a research assistant for immunology literature and patent discovery, combining OpenAI APIs with retrieval, evaluation, and human source review.",
+      "boundaries": [
+        "The 100% to 0% result concerns patent-search hallucinations in the measured set, not every possible hallucination.",
+        "No product-wide adoption, revenue, or scientific validation is established."
+      ],
+      "contextHref": "/products/immunology-scout"
+    },
+    {
+      "id": "portfolio-ai-assistant-openai-api-grounding",
+      "projectId": "ai-career-operating-system",
+      "title": "Portfolio site AI assistant",
+      "claim": "Created the OpenAI-connected Portfolio Guide to help hiring teams explore case studies and approved career evidence through grounded questions.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/products/ai-career-operating-system"
+    },
+    {
+      "id": "oms-chatgpt-app-prototype-production-pilot",
+      "projectId": "oms-chatgpt-app",
+      "title": "OMS ChatGPT App",
+      "claim": "Moved an order-management ChatGPT application from prototype through production connection and small-group testing to production. Agentic order lookup and cancellation use custom OMS APIs, PII-safe validation, and deliberate human confirmation.",
+      "boundaries": [
+        "The public demo uses simulated data; later production work is a separate milestone.",
+        "No production adoption or business-impact metrics are established.",
+        "The approximate prototype lookup timing does not establish production performance, adoption or business impact; exact seconds, sample size and percentage reduction remain unknown."
+      ],
+      "contextHref": "/products/oms-chatgpt-app"
+    },
+    {
+      "id": "agentic-ai-quality-retrieval-tool-use-skill-cluster",
+      "projectId": "cross-project",
+      "title": "Cross-project AI product quality and tool-use patterns",
+      "claim": "Applied retrieval grounding, MCP-style tools, agent loops, evaluation, hallucination checks, and human review across AI products. Patent-search quality evidence belongs specifically to Immunology Scout.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "zero-to-one-ai-products-across-domains",
+      "projectId": "cross-project",
+      "title": "Portfolio of 0-to-1 AI products",
+      "claim": "Built early AI products across enterprise operations, scientific research, education, music marketing, and portfolio discovery, with production deployments supported for selected products.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": null
+    },
+    {
+      "id": "immunology-scout-prototype-production",
+      "projectId": "immunology-scout",
+      "title": "Immunology Scout",
+      "claim": "Led product and technical strategy for an immunology research assistant. Scientist feedback informed evaluations and retrieval grounding that reduced patent-search hallucinations from 100% to 0% in the measured set.",
+      "boundaries": [
+        "The 100% to 0% result concerns patent-search hallucinations in the measured set, not every possible hallucination.",
+        "No product-wide adoption, revenue, or scientific validation is established."
+      ],
+      "contextHref": "/products/immunology-scout"
+    },
+    {
+      "id": "immunology-scout-hitl-grounding-workflow",
+      "projectId": "immunology-scout",
+      "title": "Immunology Scout",
+      "claim": "Turned expert research needs into requirements for retrieval, trust, evaluation, source validation, and human approval of scientific evidence.",
+      "boundaries": [
+        "The 100% to 0% result concerns patent-search hallucinations in the measured set, not every possible hallucination.",
+        "No product-wide adoption, revenue, or scientific validation is established."
+      ],
+      "contextHref": "/products/immunology-scout"
+    },
+    {
+      "id": "launchmuse-mvp-campaign-planning",
+      "projectId": "launchmuse",
+      "title": "LaunchMuse",
+      "claim": "Took a music campaign-planning product from independent prototype to its October 2025 MVP launch, reducing planning from hours to approximately five minutes for structured six-week campaigns.",
+      "boundaries": [
+        "Planning time is a workflow result; no adoption, revenue, or retention metric is established."
+      ],
+      "contextHref": "/products/launchmuse"
+    },
+    {
+      "id": "rig-advisor-hackathon-production-concept",
+      "projectId": "ai-platform-mcp",
+      "title": "Rig Advisor / ChatGPT Hackathon",
+      "claim": "Contributed to a winning AI hackathon concept that later informed a customer-facing production experience announced publicly by the CEO.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/ai-platform-mcp"
+    },
+    {
+      "id": "ai-platform-prototype-production-strategy",
+      "projectId": "ai-platform-mcp",
+      "title": "AI Platform strategy and prototype-to-production path",
+      "claim": "Proposed the AI Platform direction in February 2025, developed proofs of concept through October 2025, and helped the capability reach production in February 2026.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/ai-platform-mcp"
+    },
+    {
+      "id": "ecommerce-consumer-experience-scale",
+      "projectId": "checkout-redesign",
+      "title": "Guitar Center ecommerce experience",
+      "claim": "Delivered customer-facing ecommerce changes across homepage, product detail and listing pages, cart, and checkout; checkout provides the clearest measured outcome.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/checkout-redesign"
+    },
+    {
+      "id": "checkout-conversion-impact-half-time",
+      "projectId": "checkout-redesign",
+      "title": "Checkout redesign",
+      "claim": "Approved resume shorthand associates checkout with 3% conversion lift and an estimated $16M annualized impact. Timing wording differs across sources and must retain its original measurement context.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/checkout-redesign"
+    },
+    {
+      "id": "operationalized-an-ml-driven-sales-scoring",
+      "projectId": "contact-center",
+      "title": "Guitar Center — Senior Product Manager - Contact Center & Order Management Systems",
+      "claim": "Brought an ML sales-scoring workflow into Salesforce agent use, balancing lead prioritization with transparency, trust, and long-term customer relationships.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "aligned-contact-center-prioritization-with-the",
+      "projectId": "contact-center",
+      "title": "Guitar Center — Senior Product Manager — Contact Center & Order Management Systems",
+      "claim": "Helped adapt an email-team RFM customer score built from custom ML models into contact-center agent workflows.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "created-the-ecommerce-testing-and-personalization",
+      "projectId": "ecommerce",
+      "title": "Guitar Center — Product Manager — eCommerce Journeys",
+      "claim": "Established a testing and personalization center of excellence after implementing Monetate, supporting A/B testing and personalized page experiences.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/checkout-redesign"
+    },
+    {
+      "id": "optimized-recommendation-engine-experiences-across-the",
+      "projectId": "ecommerce",
+      "title": "Guitar Center — Product Manager — eCommerce Journeys",
+      "claim": "Partnered with the ecommerce data lead to improve recommendation experiences across the customer journey.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/checkout-redesign"
+    },
+    {
+      "id": "rolled-out-cresta-ai-coaching-across",
+      "projectId": "contact-center",
+      "title": "Guitar Center — Senior Product Manager — Contact Center & Order Management Systems",
+      "claim": "Introduced Cresta coaching to a 250-person contact center over two months, combining executive alignment, agent onboarding, manager workflows, and feedback-driven iteration.",
+      "boundaries": [
+        "This record does not establish sole implementation ownership, team size, or additional business impact."
+      ],
+      "contextHref": "/work/chatgpt-enterprise"
+    },
+    {
+      "id": "zimmer-biomet-snowflake-semantic-workflows",
+      "projectId": null,
+      "title": "Snowflake workflow and semantic definition at Zimmer Biomet",
+      "claim": "Defined agent interactions and workflows at Zimmer Biomet, and partnered with a data engineer to translate discovery findings into decisions about which data to use and how to define it semantically in Snowflake.",
+      "boundaries": [
+        "Product-side contribution and shared semantic definition; does not establish sole implementation, Snowflake administration, a production deployment, or measured outcomes."
+      ],
+      "contextHref": null
+    }
+  ],
+  "additionalPublicApprovalDate": "2026-12-01"
+}

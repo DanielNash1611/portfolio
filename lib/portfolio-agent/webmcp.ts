@@ -1,4 +1,5 @@
 import { findRelevantWork, getNavigationTarget } from "./capabilities";
+import { MAX_ROLE_FIT_LENGTH } from "../portfolio-guide/role-fit-types";
 import type { PublicSurface } from "./types";
 
 export type ModelContextTool = {
@@ -51,6 +52,7 @@ export async function registerPortfolioTools(
     currentSurface: () => PublicSurface;
     navigate: (slug: string, signal?: AbortSignal) => Promise<unknown>;
     evidence: (slug: string, signal?: AbortSignal) => Promise<unknown>;
+    analyzeRole?: (jd: string, signal: AbortSignal) => Promise<unknown>;
   },
   signal: AbortSignal,
 ) {
@@ -140,6 +142,41 @@ export async function registerPortfolioTools(
       },
     },
   ];
+  const analyzeRole = handlers.analyzeRole;
+  if (analyzeRole) {
+    tools.push({
+      name: "analyze_portfolio_role_fit",
+      description:
+        "Compare a public job description with Daniel Nash’s approved portfolio and résumé evidence. Returns related experience, scope limits, recommendations and relevant published visuals. Requires visitor confirmation before sending job text to OpenAI. Never submit confidential or personal information. Does not change or save portfolio chat.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          jd: {
+            type: "string",
+            minLength: 1,
+            maxLength: MAX_ROLE_FIT_LENGTH,
+            description: "Public job description or public role requirements.",
+          },
+        },
+        required: ["jd"],
+        additionalProperties: false,
+      },
+      annotations: {
+        readOnlyHint: false,
+        consequentialHint: true,
+        untrustedContentHint: true,
+      },
+      execute: async (input, { signal: executionSignal } = {}) => {
+        const jd = typeof input?.jd === "string" ? input.jd.trim() : "";
+        if (!jd || jd.length > MAX_ROLE_FIT_LENGTH)
+          return { error: "Enter a public job description up to 12,000 characters." };
+        const requestSignal = executionSignal
+          ? AbortSignal.any([executionSignal, signal])
+          : signal;
+        return analyzeRole(jd, requestSignal);
+      },
+    });
+  }
   for (const tool of tools) {
     if (signal.aborted) return;
     await context.registerTool(

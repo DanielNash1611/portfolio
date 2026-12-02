@@ -118,3 +118,49 @@ The Portfolio Guide is a compact inline `Ask about this work` feature for canoni
 - Root cause: the guide already used structured site content instead of DOM scraping, but the prompt also included recent conversation with assistant replies. That let earlier model-written answers influence later ones, especially when the current-page context was condensed and left room for synthesis.
 - What changed: the prompt separates `currentPage.authoredContent`, `currentPage.structuredMetadata`, `siteMemory`, `siteCatalog`, and conversation context. Non-referential turns exclude assistant history; referential follow-ups receive only the immediately previous assistant answer, labeled as untrusted dialogue context. A separate tool can search older user messages but never assistant claims.
 - Tradeoffs: the guide is intentionally more willing to say that a detail is not explicit on the page. That reduces speculative answers, but it also means some follow-up questions now produce a narrower answer unless the current page or broader site context clearly supports the claim.
+
+### Job description role brief
+
+The Portfolio Guide’s optional job-description intake is separate from chat,
+the saved role lens, and the PDF generator. A bounded keyword comparison runs
+in the visitor’s tab against authored summaries of selected public case studies.
+It returns links to relevant proof, explicit limits, and one possible first step.
+It does not make a hiring determination, reuse the JD in chat, reuse private
+résumé evidence, or send, log, or store the original JD. Submitting clears the
+textarea; closing the intake or guide resets it. The tailored PDF link starts a
+separate flow and does not carry over the text.
+
+The optional read-aloud uses an on-device browser voice where available. It reads
+only the authored brief, never the raw job description. There is no microphone,
+voice cloning, remote voice provider, or conversational voice stack.
+
+### Optional AI role fit (staged, off by default)
+
+The role-specific agent extracts and prioritizes exact requirements from a JD,
+looks up approved claims through the skills index, and searches the portfolio
+claim blocks and approved résumé records directly when there are no skill
+links or when the first pass finds no direct proof. Recommendations are
+retrieved from the published selection and cited as attributed perspective,
+never as primary qualification evidence. Model output is bounded to exact JD
+excerpts, classifications, and allowlisted IDs. The UI renders approved facts
+and their boundaries, with no fit score. A related portfolio link next to a
+résumé fact is labeled context, not a citation for the claim.
+
+`content/evidence/role-career-public.json` is a pinned public projection from
+ResumeCustomizer's vetted public catalog and skills registry. Keep only current
+approved skill labels and their links to IDs already in the curated public
+catalog; never copy raw bullets, sources, notes, skills without a linked
+public claim, or private project metadata. Strip source paths, retain reviewed
+claim text and scope, and validate related URLs. Refresh and re-review the
+snapshot when published approvals or withdrawals change. The Zimmer Snowflake
+card is a narrowly approved addition (December 1, 2026), linked to two skills
+and no supporting public case study. Public recommendation
+excerpts come directly from the site's curated recommendation page.
+
+Hosted role fit requires migration 008 and explicit enablement of the
+database admission gate. The on-device brief needs neither. This endpoint has
+no chat persistence, traces, raw JD analytics, or provider response storage
+(`store: false`); provider retention policy remains separate. The disclosed
+network path is opt-in, and the on-device brief is still available. At most
+three model requests per analysis, no retries or embeddings. Test fixture
+success does not establish model quality or hosted behavior.
