@@ -1,3 +1,4 @@
+import { atlassianEvidence } from "./role-fit-atlassian";
 import publicWindows from "@/content/evidence/role-experience-public.json";
 import { isExperienceWindow } from "./role-fit-tenure";
 import publicCareer from "@/content/evidence/role-career-public.json";
@@ -138,7 +139,7 @@ export function makeRoleEvidenceSearch() {
       claims: [record.summary], boundaries: record.boundaries, href: path(record.href), experienceWindow,
     }] : [];
   });
-  return (query: string, forceDirect = false, needsTenure = false) => {
+  return (query: string, forceDirect = false, needsTenure = false, quote = "") => {
     const haystack = ` ${words(query)} `;
     // A specialized consumer example should get a fair hearing even if a
     // generic skill matches an enterprise bullet. The model still picks it or
@@ -171,17 +172,19 @@ export function makeRoleEvidenceSearch() {
           .slice(0, 4)
       : [];
     const preferred = needsTenure ? rank(dated, query, 4) : [];
+    const namedTools = atlassianEvidence(query, quote);
     return {
       evidence:
         forceDirect || viaSkills.length === 0
           ? unique([
-              ...preferred,
+              ...namedTools,
               ...specialized,
               ...viaSkills,
+              ...preferred,
               ...rank(portfolio, query, 3),
               ...rank(career, query, 3),
             ]).slice(0, 8)
-          : unique([...preferred, ...specialized, ...viaSkills]).slice(0, 8),
+          : unique([...namedTools, ...specialized, ...viaSkills, ...preferred]).slice(0, 8),
       recommendations: rank(recommendations, query, 2),
       canExpand: !forceDirect && viaSkills.length > 0,
     };

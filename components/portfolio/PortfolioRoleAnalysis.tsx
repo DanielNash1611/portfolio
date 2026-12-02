@@ -20,6 +20,12 @@ import {
   includedThrough,
 } from "@/lib/portfolio-guide/role-fit-tenure";
 
+const skillDepthLabels = {
+  used: "Hands-on use",
+  configured: "Configured workflows",
+  "led-rollout-and-taught": "Led rollout and taught others",
+} as const;
+
 function Evidence({
   item,
   counted,
@@ -37,6 +43,12 @@ function Evidence({
             ? "Portfolio evidence"
             : item.attribution}
       </p>
+      {item.skillDepth && (
+        <p>
+          <strong>{item.skillDepth.skill}:</strong>{" "}
+          {skillDepthLabels[item.skillDepth.level]}
+        </p>
+      )}
       {counted && item.experienceWindow && (
         <p>
           Counted period: {item.experienceWindow.startMonth} through{" "}

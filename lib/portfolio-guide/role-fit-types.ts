@@ -11,6 +11,10 @@ export type RoleEvidence = {
   boundaries: string[];
   href: string | null;
   attribution?: string;
+  skillDepth?: {
+    skill: string;
+    level: "used" | "configured" | "led-rollout-and-taught";
+  };
   experienceWindow?: ExperienceWindow;
 };
 
