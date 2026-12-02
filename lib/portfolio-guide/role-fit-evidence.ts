@@ -1,3 +1,6 @@
+import { atlassianEvidence } from "./role-fit-atlassian";
+import publicWindows from "@/content/evidence/role-experience-public.json";
+import { isExperienceWindow } from "./role-fit-tenure";
 import publicCareer from "@/content/evidence/role-career-public.json";
 import { selectedRecommendations } from "@/content/recommendations";
 import { getAllCanonicalPageContexts } from "./context";
@@ -98,9 +101,14 @@ function approvedEvidence() {
   return { career, portfolio, recommendations };
 }
 
-const unique = (items: RoleEvidence[]) => [
-  ...new Map(items.map((item) => [item.id, item])).values(),
-];
+const unique = (items: RoleEvidence[]) => {
+  const seen = new Set<string>();
+  return items.filter(({ id }) => {
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+};
 
 function words(text: string): string {
   return tokens(text).join(" ");
@@ -123,7 +131,20 @@ function rank(items: RoleEvidence[], query: string, limit: number) {
 export function makeRoleEvidenceSearch() {
   const { career, portfolio, recommendations } = approvedEvidence();
   const careerById = new Map(career.map((item) => [item.id, item]));
-  return (query: string, forceDirect = false) => {
+  const asOf = new Date().toISOString().slice(0, 7);
+  type PublicWindow = {
+    id: string; summary: string; boundaries: string[];
+    startMonth: string; endMonthExclusive: string; href: string | null;
+  };
+  const dated: RoleEvidence[] = (publicWindows.records as PublicWindow[]).flatMap((record) => {
+    const { startMonth, endMonthExclusive } = record;
+    const experienceWindow = { startMonth, endMonthExclusive };
+    return isExperienceWindow(experienceWindow, asOf) ? [{
+      id: `career:dated:${record.id}`, title: "Dated career evidence", kind: "career",
+      claims: [record.summary], boundaries: record.boundaries, href: path(record.href), experienceWindow,
+    }] : [];
+  });
+  return (query: string, forceDirect = false, needsTenure = false, quote = "") => {
     const haystack = ` ${words(query)} `;
     // A specialized consumer example should get a fair hearing even if a
     // generic skill matches an enterprise bullet. The model still picks it or
@@ -155,16 +176,20 @@ export function makeRoleEvidenceSearch() {
           )
           .slice(0, 4)
       : [];
+    const preferred = needsTenure ? rank(dated, query, 4) : [];
+    const namedTools = atlassianEvidence(query, quote);
     return {
       evidence:
         forceDirect || viaSkills.length === 0
           ? unique([
+              ...namedTools,
               ...specialized,
               ...viaSkills,
+              ...preferred,
               ...rank(portfolio, query, 3),
               ...rank(career, query, 3),
             ]).slice(0, 8)
-          : unique([...specialized, ...viaSkills]),
+          : unique([...namedTools, ...specialized, ...viaSkills, ...preferred]).slice(0, 8),
       recommendations: rank(recommendations, query, 2),
       canExpand: !forceDirect && viaSkills.length > 0,
     };

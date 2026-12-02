@@ -9,7 +9,33 @@ import {
   type RoleFitReport,
 } from "@/lib/portfolio-guide/role-fit-types";
 
-function Evidence({ item }: { item: RoleEvidence }) {
+import {
+  matchLabels,
+  summarizeRoleFit,
+  unverifiedRequirementNote,
+} from "@/lib/portfolio-guide/role-fit-summary";
+
+import {
+  experienceDuration,
+  includedThrough,
+} from "@/lib/portfolio-guide/role-fit-tenure";
+
+const skillDepthLabels = {
+  used: "Hands-on use",
+  configured: "Configured workflows",
+  "led-rollout-and-taught": "Led rollout and taught others",
+  administered: "Administered",
+  "advised-on-licensing": "Advised on licensing",
+  coached: "Coached teammates",
+} as const;
+
+function Evidence({
+  item,
+  counted,
+}: {
+  item: RoleEvidence;
+  counted?: boolean;
+}) {
   return (
     <li>
       <strong>{item.title}</strong>
@@ -20,6 +46,18 @@ function Evidence({ item }: { item: RoleEvidence }) {
             ? "Portfolio evidence"
             : item.attribution}
       </p>
+      {item.skillDepth && (
+        <p>
+          <strong>{item.skillDepth.skill}:</strong>{" "}
+          {skillDepthLabels[item.skillDepth.level]}
+        </p>
+      )}
+      {counted && item.experienceWindow && (
+        <p>
+          Counted period: {item.experienceWindow.startMonth} through{" "}
+          {includedThrough(item.experienceWindow.endMonthExclusive)}
+        </p>
+      )}
       {item.claims.map((claim, i) =>
         item.kind === "recommendation" ? (
           <blockquote key={i}>“{claim}”</blockquote>
@@ -44,16 +82,66 @@ function Evidence({ item }: { item: RoleEvidence }) {
     </li>
   );
 }
-const statusText = {
-  direct: "Direct match",
-  transferable: "Related experience",
-  "not-established": "Not established by the approved evidence",
-};
 const priorityText = {
   required: "Required",
   preferred: "Preferred",
   responsibility: "Responsibility",
 };
+
+function FitSummary({ requirements }: Pick<RoleFitReport, "requirements">) {
+  const { counts, total, percent, required, requiredDirect } =
+    summarizeRoleFit(requirements);
+  if (percent === null) return null;
+
+  return (
+    <div className="assistant-fit-summary">
+      <p className="assistant-fit-headline">
+        <strong>{percent}%</strong> evidence match
+      </p>
+      <p>
+        Based on {total} {total === 1 ? "item" : "items"} reviewed, not the
+        entire job description.
+      </p>
+      <dl className="assistant-fit-breakdown">
+        <div>
+          <dt>Meets requirement</dt>
+          <dd>{counts.direct}</dd>
+        </div>
+        <div>
+          <dt>Partial match</dt>
+          <dd>{counts.transferable}</dd>
+        </div>
+        <div>
+          <dt>Not verified</dt>
+          <dd>{counts["not-established"]}</dd>
+        </div>
+      </dl>
+      {required > 0 && (
+        <p
+          className="assistant-fit-required"
+          data-open={requiredDirect < required}
+        >
+          <strong>
+            {requiredDirect} of {required} required{" "}
+            {required === 1 ? "item" : "items"} verified.
+          </strong>
+          {requiredDirect < required &&
+            " Review the remaining required items below."}
+        </p>
+      )}
+      <details className="assistant-fit-method">
+        <summary>How this is calculated</summary>
+        <p>
+          An item that meets the requirement counts as one point, a partial
+          match counts as half, and an unverified item counts as zero. Points
+          are divided by the number of items reviewed. This reflects what the
+          public sources show, not an eligibility decision or a hiring
+          prediction.
+        </p>
+      </details>
+    </div>
+  );
+}
 
 export default function PortfolioRoleAnalysis() {
   const field = useRef<HTMLTextAreaElement>(null);
@@ -188,27 +276,53 @@ export default function PortfolioRoleAnalysis() {
           aria-label="AI role-fit brief"
         >
           <h3>Role-fit brief</h3>
+          <FitSummary requirements={report.requirements} />
           {!report.requirements.length && (
             <p>
               No clear role requirements found. Try the responsibilities or
               qualifications section of a posting.
             </p>
           )}
-          {report.requirements.map((row) => (
-            <div key={row.quote}>
-              <h4>{statusText[row.status]}</h4>
-              {row.assessment && <p className="assistant-fit-note">{row.assessment}</p>}
-              <p className="assistant-muted">{priorityText[row.priority]}: “{row.quote}”</p>
-              <PortfolioEvidenceVisuals links={row.evidence.map((item) => item.href)} />
-              {!!row.evidence.length && (
-                <ul>
-                  {row.evidence.map((item) => (
-                    <Evidence key={item.id} item={item} />
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+          {report.requirements.map((row) => {
+            const tenure = row.tenure;
+            const note = tenure
+              ? null
+              : unverifiedRequirementNote(row.quote, row.status);
+            return (
+              <div className="assistant-fit-row" key={row.quote}>
+                <p className="assistant-muted">{priorityText[row.priority]}</p>
+                <h4>{row.quote}</h4>
+                <p className="assistant-fit-badge" data-status={row.status}>
+                  {matchLabels[row.status]}
+                </p>
+                {row.assessment && (
+                  <p className="assistant-fit-note">{row.assessment}</p>
+                )}
+                {tenure && (
+                  <p className="assistant-fit-note">
+                    {tenure.verifiedMonths > 0
+                      ? `${experienceDuration(tenure.verifiedMonths)} verified in this scope, counting overlapping periods once. ${experienceDuration(tenure.requiredMonths)} requested.`
+                      : `The Guide couldn't verify the requested ${experienceDuration(tenure.requiredMonths)} in this scope. That doesn’t mean Daniel lacks the experience.`}
+                  </p>
+                )}
+                {note && <p className="assistant-fit-note">{note}</p>}
+                <PortfolioEvidenceVisuals
+                  links={row.evidence.map((item) => item.href)}
+                />
+                {!!row.evidence.length && (
+                  <ul>
+                    {row.evidence.map((item) => (
+                      <Evidence
+                        key={item.id}
+                        item={item}
+                        counted={tenure?.evidenceIds.includes(item.id)}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
           {!!report.recommendations.length && (
             <>
               <h4>What colleagues say</h4>
