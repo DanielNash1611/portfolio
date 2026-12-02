@@ -1,0 +1,49 @@
+<svg width="1120" height="820" viewBox="0 0 1120 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="linen" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d8d0b8"/><stop offset="1" stop-color="#a7aa91"/>
+    </linearGradient>
+    <linearGradient id="print" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e9cf9e"/><stop offset=".56" stop-color="#bdad80"/><stop offset="1" stop-color="#6f8e84"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#8c6440"/><stop offset=".54" stop-color="#62442c"/><stop offset="1" stop-color="#4c3625"/>
+    </linearGradient>
+    <pattern id="grain" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 5h15M0 9h15M0 14h15M3 0v15M10 0v15" fill="none" stroke="#31433b" stroke-opacity=".07" stroke-width=".7"/>
+    </pattern>
+    <filter id="shadow" x="-.5" y="-.5" width="2" height="2">
+      <feDropShadow dx="12" dy="24" stdDeviation="25" flood-color="#1e2d21" flood-opacity=".34"/>
+    </filter>
+    <clipPath id="crop"><rect width="386" height="506"/></clipPath>
+  </defs>
+  <path fill="url(#linen)" d="M0 0h1120v820H0z"/>
+  <path fill="url(#grain)" d="M0 0h1120v820H0z"/>
+  <path fill="none" stroke="#706e57" stroke-opacity=".32" d="M36 36h1048v748H36z"/>
+  <g transform="translate(140 80) rotate(-7 278 320)" filter="url(#shadow)">
+    <rect width="559" height="658" rx="4" fill="url(#wood)"/>
+    <path d="M8 8h543v642H8zM20 20h519v618H20z" fill="none" stroke="#b08255" stroke-opacity=".55"/>
+    <rect x="27" y="27" width="505" height="604" fill="#f0e9d6"/>
+    <path d="M28 29h503v601" fill="none" stroke="#a39778" stroke-width="4" opacity=".4"/>
+    <g transform="translate(86 76)" clip-path="url(#crop)">
+      <path fill="url(#print)" d="M0 0h386v506H0z"/>
+      <circle cx="272" cy="147" r="51" fill="#edb775"/>
+      <path fill="#9a9b73" d="M0 258q86-41 181-5t205-13v266H0z"/>
+      <path fill="#688677" d="M0 281q67 55 164 33t222-8v200H0z"/>
+      <path fill="#355f5c" d="M0 360q102-38 181-6t205-27v179H0z"/>
+      <path fill="#284d51" d="M0 403q108 50 215-5t171 19v89H0z"/>
+      <path fill="none" stroke="#e6ddac" stroke-opacity=".73" stroke-width="3" d="M-12 371q101-45 182-10t228-36M-18 397q95 27 198-6t214-32M-8 446q123 24 204-20t196-17M-14 470q116 37 226-19t196 1"/>
+      <path fill="url(#grain)" d="M0 0h386v506H0z"/>
+    </g>
+    <path d="M72 62h415v534H72z" fill="none" stroke="#b2a787"/>
+  </g>
+  <g transform="translate(696 380) rotate(8 133 155)" filter="url(#shadow)">
+    <path d="M0 0h286v315l-15-8-14 8-14-8-15 8-14-8-15 8-14-8-14 8-14-8-15 8-14-8-15 8-14-8-14 8-15-8-14 8-15-8-14 8-14-8-14 8z" fill="#f7edda"/>
+    <path stroke="#bdab83" d="M24 73h238M24 216h238M24 257h238"/>
+    <text x="24" y="42" fill="#486358" font-family="monospace" font-size="14" letter-spacing="2.8">PRINT PRODUCTION</text>
+    <text x="24" y="126" fill="#213f37" font-family="Georgia,serif" font-size="35">Tide Study</text>
+    <text x="24" y="163" fill="#486358" font-family="monospace" font-size="16">12 × 16 IN · 2 PRINTS</text>
+    <text x="24" y="244" fill="#486358" font-family="monospace" font-size="12" letter-spacing="1.4">ILLUSTRATIVE ORDER</text>
+    <text x="24" y="284" fill="#486358" font-family="monospace" font-size="12" letter-spacing="1.2">DF–014</text>
+  </g>
+</svg>

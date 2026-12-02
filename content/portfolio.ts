@@ -1,5 +1,6 @@
 import { contactCenterRoadmap } from "@/content/projects/contact-center-roadmap";
 import { omsDeliveryMilestones } from "@/content/projects/oms-delivery";
+import { digitalFusion } from "@/content/projects/digitalfusion";
 import { zimmerAiPrototypes } from "@/content/projects/zimmer-ai-prototypes";
 
 export type NavItem = {
@@ -321,6 +322,7 @@ export const homeContent = {
 export const workEntries: WorkEntry[] = [
   contactCenterRoadmap,
   zimmerAiPrototypes,
+  digitalFusion,
   {
     slug: "chatgpt-enterprise",
     href: "/work/chatgpt-enterprise",

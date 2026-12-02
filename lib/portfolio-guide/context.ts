@@ -54,6 +54,12 @@ type CanonicalProject = {
 
 const CANONICAL_PROJECTS: CanonicalProject[] = [
   {
+    slug: "digitalfusion",
+    href: "/work/digitalfusion",
+    title: "From artist order to print production",
+    source: "work",
+  },
+  {
     slug: "zimmer-ai-prototypes",
     href: "/work/zimmer-ai-prototypes",
     title: "From discovery to credible AI prototypes",

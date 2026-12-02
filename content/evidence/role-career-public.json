@@ -309,6 +309,25 @@
       "evidenceIds": [
         "scorethread-composer-edit-review"
       ]
+    },
+    {
+      "id": "b2b-self-service-ordering",
+      "label": "B2B ecommerce",
+      "aliases": [
+        "B2B ordering",
+        "self-service ordering",
+        "self service ordering",
+        "workflow automation with Shopify",
+        "Shopify and Trello",
+        "Shopify Zapier Trello",
+        "DigitalFusion",
+        "Digital Fusion",
+        "artist ordering",
+        "print production"
+      ],
+      "evidenceIds": [
+        "digitalfusion-profitability-contribution"
+      ]
     }
   ],
   "records": [
@@ -637,6 +656,16 @@
         "Firsthand use on one completed score; not a public release, broader composer adoption, or a quantified productivity or accuracy claim."
       ],
       "contextHref": null
+    },
+    {
+      "id": "digitalfusion-profitability-contribution",
+      "title": "DigitalFusion · Fine-art production workflow",
+      "projectId": "digitalfusion",
+      "claim": "Built a self-service ordering workflow connecting Shopify, Zapier, and Trello for DigitalFusion’s fine-art production customers. The workflow was a key contributor to the department’s move from operating at a loss to profitability.",
+      "boundaries": [
+        "Qualitative contribution, not sole causation or a quantified revenue or margin claim."
+      ],
+      "contextHref": "/work/digitalfusion"
     }
   ],
   "additionalPublicApprovalDate": "2026-12-01"

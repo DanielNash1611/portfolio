@@ -1,8 +1,8 @@
 {
   "model": "text-embedding-3-small",
-  "corpusHash": "dd327eefd646cc8f639c913fc9f94f683626ffdce3f082d696e9f169fae2c70e",
-  "documents": 79,
-  "reusable": 79,
+  "corpusHash": "1859d6706038b51ac9d4af020d7ea61b5a59abec0d675a80ff84e6aa0717aee8",
+  "documents": 83,
+  "reusable": 83,
   "pending": [],
   "pendingUtf8Bytes": 0,
   "maxEmbeddingRequests": 0,

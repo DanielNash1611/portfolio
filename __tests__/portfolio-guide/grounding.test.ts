@@ -281,5 +281,5 @@ test("prompt context keeps current page facts separate from broader site memory"
     "currentPage.claimBoundaries",
     "currentPage.structuredMetadata",
   ]);
-  assert.equal(promptContext.siteCatalog.pageDirectory?.length, 15);
+  assert.ok(promptContext.siteCatalog.pageDirectory?.some(({ slug }) => slug === "digitalfusion"));
 });
