@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "records": []
+  "records": [
+    {
+      "id": "guitar-center-contact-center-pilot-dated-scope",
+      "summary": "At Guitar Center, Daniel led the Contact Center ChatGPT pilot from June through November 2024. He defined success measures, worked with supervisors and agents to design workflows, designed the matched-control comparison, and presented the results to senior leadership.",
+      "boundaries": [
+        "This window covers pilot leadership only. It does not establish full-time allocation, formal project-manager tenure, direct reports, or the dates of the wider rollout."
+      ],
+      "startMonth": "2024-06",
+      "endMonthExclusive": "2024-12",
+      "href": "/products/chatgpt-contact-center"
+    }
+  ]
 }
