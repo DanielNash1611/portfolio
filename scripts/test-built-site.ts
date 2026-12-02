@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { once } from "node:events";
+import { crestaCoaching } from "../content/projects/cresta-coaching";
+import { launchMuseScope } from "../content/projects/launchmuse-scope";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { systemChapters, systemHref } from "../content/product-system";
 import { resumeVariants, workEntries } from "../content/portfolio";
@@ -60,6 +62,23 @@ async function main() {
         (await response.text()).includes(entry.title.replaceAll("&", "&amp;")),
         entry.slug,
       );
+    }
+    const shelf = await fetch(`${base}/case-studies`);
+    assert.equal(shelf.status, 200);
+    const shelfHtml = await shelf.text();
+    for (const study of [crestaCoaching, launchMuseScope]) {
+      assert.ok(
+        shelfHtml.includes(`href="${study.item.href}"`),
+        study.item.href,
+      );
+      const response = await fetch(`${base}${study.item.href}`);
+      assert.equal(response.status, 200, study.item.href);
+      const html = await response.text();
+      assert.ok(html.includes(study.item.title), study.item.title);
+      assert.ok(!html.includes('content="noindex'), study.item.href);
+      assert.ok(study.item.art);
+      const artwork = await fetch(`${base}${study.item.art}`);
+      assert.equal(artwork.status, 200, study.item.art);
     }
     for (const entry of workEntries) {
       const response = await fetch(`${base}${entry.href}`);

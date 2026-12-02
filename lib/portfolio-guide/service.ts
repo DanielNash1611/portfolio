@@ -1,3 +1,4 @@
+import { getPublicProductRecord } from "./public-product-evidence";
 import { getGuideSurfaceContext, getPublicSurfaceCatalog } from "@/lib/portfolio-agent/catalog";
 import { findRelevantWork } from "@/lib/portfolio-agent/capabilities";
 import OpenAI from "openai";
@@ -796,7 +797,9 @@ export async function generatePortfolioGuideResponse(
           kind: block.pageSlug === "career-evidence"
             ? ("approved_career" as const)
             : ("portfolio" as const),
-          url: block.id.startsWith("career:")
+          url: block.id.startsWith("public-product:")
+            ? getPublicProductRecord(block.id.slice("public-product:".length))?.contextHref ?? undefined
+            : block.id.startsWith("career:")
             ? prefetchedEvidence?.evidence
                 .find((e) => `career:${e.id}` === block.id)
                 ?.sources?.find((source) => source.url)?.url

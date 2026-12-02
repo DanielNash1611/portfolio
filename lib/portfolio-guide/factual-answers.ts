@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import publicCareer from "@/content/evidence/role-career-public.json";
+import { findNamedPublicProducts } from "./public-product-evidence";
 import authoredBlocks from "@/content/projects/guide-claim-blocks.json";
 import { getPageContextBySlug } from "./context";
 import { getNamedProjectIds } from "./project-references";
@@ -250,29 +250,17 @@ export function pageClaimBlocks(page: SourcePage): ClaimBlock[] {
   ];
 }
 
-// These products have approved public copy, but no published page to cite.
-const namedProductRecords = [
-  ["personal-pm-agent-product-workflow", /\bpersonal pm agent\b/i],
-  ["root-and-record-source-review", /\broot (?:&|and) record\b/i],
-  ["lds-exegesis-fixture-mcp", /\b(?:lds exegesis|exegesis evaluation assistant)\b/i],
-  ["scorethread-composer-edit-review", /\bscore ?thread\b/i],
-] as const;
-
+// Use the reviewed public projection, not private career data or unpublished pages.
 function namedPublicProductBlocks(request: CopilotRequest): ClaimBlock[] {
-  if (request.scope !== "portfolio") return [];
-  return namedProductRecords.flatMap(([id, pattern]) => {
-    if (!pattern.test(request.message)) return [];
-    const record = publicCareer.records.find((item) => item.id === id);
-    return record ? [{
-      id: `public-product:${id}`,
-      pageSlug: "career-evidence",
-      pageTitle: record.title,
-      kind: "evidence" as const,
-      claims: [record.claim],
-      qualifications: record.boundaries,
-      sourceRefs: [`publicCareer.${id}`],
-    }] : [];
-  });
+  return findNamedPublicProducts(request).map(({ record }) => ({
+    id: `public-product:${record.id}`,
+    pageSlug: "career-evidence",
+    pageTitle: record.title,
+    kind: "evidence",
+    claims: [record.claim],
+    qualifications: record.boundaries,
+    sourceRefs: [`publicCareer.${record.id}`],
+  }));
 }
 
 export function buildClaimInventory(

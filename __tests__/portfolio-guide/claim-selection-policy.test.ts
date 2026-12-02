@@ -393,3 +393,25 @@ test("whole-portfolio questions by product name use approved descriptions even w
     assert.ok(buildClaimInventory({ ...req, scope: "page" }).every((block) => !block.id.startsWith("public-product:")));
   }
 });
+
+test("new public product pages answer from matched approved copy without mixing site evidence", () => {
+  const course = {
+    ...request("ai-platform-mcp", "What can FORM/12 do?"),
+    scope: "page" as const,
+    pageContext: {
+      slug: "products-form-12",
+      href: "/products/form-12",
+      title: "FORM/12",
+    },
+  };
+  const blocks = buildClaimInventory(course);
+  assert.equal(blocks.length, 1);
+  assert.match(blocks[0].claims[0], /private exercise planner/);
+  assert.match(blocks[0].qualifications[0], /no health data/);
+  assert.doesNotMatch(JSON.stringify(blocks), /mail\.google|inputs\/career-notes/);
+  const other = buildClaimInventory({
+    ...request("ai-platform-mcp", "Can FORM/12 track workouts?"),
+    scope: "page",
+  });
+  assert.ok(other.every((block) => !block.id.startsWith("public-product:")));
+});

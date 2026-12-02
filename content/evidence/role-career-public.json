@@ -328,6 +328,251 @@
       "evidenceIds": [
         "digitalfusion-profitability-contribution"
       ]
+    },
+    {
+      "id": "study-immiatrics-website-research-communication",
+      "label": "research communication",
+      "aliases": [
+        "research website",
+        "research collaboration inquiry",
+        "Immiatrics website"
+      ],
+      "evidenceIds": [
+        "immiatrics-website-research-communication-public-description"
+      ]
+    },
+    {
+      "id": "study-iep-compass-accommodation-review",
+      "label": "accommodation review",
+      "aliases": [
+        "IEP Compass",
+        "IEP accommodation",
+        "accommodation matching",
+        "on-device education assistance"
+      ],
+      "evidenceIds": [
+        "iep-compass-accommodation-review-public-description"
+      ]
+    },
+    {
+      "id": "study-echosteps-guided-classroom-workflow",
+      "label": "teacher-reviewed instructions",
+      "aliases": [
+        "EchoSteps",
+        "step cards",
+        "classroom instruction design",
+        "student focus view"
+      ],
+      "evidenceIds": [
+        "echosteps-guided-classroom-workflow-public-description"
+      ]
+    },
+    {
+      "id": "study-gravity-browser-spatial-audio",
+      "label": "interactive spatial audio",
+      "aliases": [
+        "Gravity spatial audio",
+        "browser spatial audio",
+        "listener perspective"
+      ],
+      "evidenceIds": [
+        "gravity-browser-spatial-audio-public-description"
+      ]
+    },
+    {
+      "id": "study-gravity-astra-gesture-iteration",
+      "label": "gesture interaction design",
+      "aliases": [
+        "Gravity Astra",
+        "gesture vocabulary",
+        "gesture interaction"
+      ],
+      "evidenceIds": [
+        "gravity-astra-gesture-iteration-public-description"
+      ]
+    },
+    {
+      "id": "study-temple-ride-seat-coordination",
+      "label": "small-group ride coordination",
+      "aliases": [
+        "Temple Ride",
+        "carpool roster",
+        "ride waitlist"
+      ],
+      "evidenceIds": [
+        "temple-ride-seat-coordination-public-description"
+      ]
+    },
+    {
+      "id": "study-form-12-workout-planning",
+      "label": "workout tracking design",
+      "aliases": [
+        "FORM/12",
+        "exercise tracker",
+        "exercise session planning"
+      ],
+      "evidenceIds": [
+        "form-12-workout-planning-public-description"
+      ]
+    },
+    {
+      "id": "study-jumping-on-coals-interactive-album",
+      "label": "playable music experience",
+      "aliases": [
+        "Jumping on Coals",
+        "interactive album",
+        "music as gameplay"
+      ],
+      "evidenceIds": [
+        "jumping-on-coals-interactive-album-public-description"
+      ]
+    },
+    {
+      "id": "study-chompers-together-shared-queue",
+      "label": "shared audio queue",
+      "aliases": [
+        "Chompers Together",
+        "shared listening queue",
+        "audio episode queue"
+      ],
+      "evidenceIds": [
+        "chompers-together-shared-queue-public-description"
+      ]
+    },
+    {
+      "id": "study-original-reader-edition-navigation",
+      "label": "parallel reading views",
+      "aliases": [
+        "Original Reader",
+        "edition comparison",
+        "paragraph and verse navigation"
+      ],
+      "evidenceIds": [
+        "original-reader-edition-navigation-public-description"
+      ]
+    },
+    {
+      "id": "study-temple-stories-interaction",
+      "label": "multidirectional story navigation",
+      "aliases": [
+        "Temple Stories",
+        "photo story navigation",
+        "horizontal and vertical swipes"
+      ],
+      "evidenceIds": [
+        "temple-stories-interaction-public-description"
+      ]
+    },
+    {
+      "id": "study-temple-scavenger-hunt-review",
+      "label": "photo moderation workflow",
+      "aliases": [
+        "Temple Trip Scavenger Hunt",
+        "family group activity",
+        "photo review workflow"
+      ],
+      "evidenceIds": [
+        "temple-scavenger-hunt-review-public-description"
+      ]
+    },
+    {
+      "id": "study-daniel-analytics-event-taxonomy",
+      "label": "first-party analytics taxonomy",
+      "aliases": [
+        "Daniel Analytics",
+        "event taxonomy",
+        "filter test traffic",
+        "first-party analytics"
+      ],
+      "evidenceIds": [
+        "daniel-analytics-event-taxonomy-public-description"
+      ]
+    },
+    {
+      "id": "study-just-because-motion-watercolor",
+      "label": "camera-based movement art",
+      "aliases": [
+        "Just Because I Feel Good",
+        "movement watercolor",
+        "two-person pose interaction"
+      ],
+      "evidenceIds": [
+        "just-because-motion-watercolor-public-description"
+      ]
+    },
+    {
+      "id": "study-shadow-casters-hand-gesture-demo",
+      "label": "hand-puppet interaction",
+      "aliases": [
+        "Shadow Casters",
+        "Lantern Stage",
+        "shadow puppet demo",
+        "hand pose interaction"
+      ],
+      "evidenceIds": [
+        "shadow-casters-hand-gesture-demo-public-description"
+      ]
+    },
+    {
+      "id": "study-music-listening-library",
+      "label": "composer media library",
+      "aliases": [
+        "Music of Daniel Nash",
+        "persistent audio player",
+        "composer catalog"
+      ],
+      "evidenceIds": [
+        "music-listening-library-public-description"
+      ]
+    },
+    {
+      "id": "study-portfolio-guide-role-fit-guardrails",
+      "label": "evidence-backed role fit",
+      "aliases": [
+        "Portfolio Guide",
+        "job-fit analysis",
+        "role fit navigation",
+        "on-device brief"
+      ],
+      "evidenceIds": [
+        "portfolio-guide-role-fit-guardrails-public-description"
+      ]
+    },
+    {
+      "id": "study-eeg-music-interactive-exhibit",
+      "label": "biometric composition experiment",
+      "aliases": [
+        "Farraginous",
+        "EEG composition",
+        "tuning systems composition"
+      ],
+      "evidenceIds": [
+        "eeg-music-interactive-exhibit-public-description"
+      ]
+    },
+    {
+      "id": "study-launchmuse-narrow-mvp-scope",
+      "label": "campaign MVP scoping",
+      "aliases": [
+        "LaunchMuse MVP",
+        "music release campaign",
+        "prototype scope"
+      ],
+      "evidenceIds": [
+        "launchmuse-narrow-mvp-scope-public-description"
+      ]
+    },
+    {
+      "id": "contact-center-coaching-rollout",
+      "label": "contact center coaching",
+      "aliases": [
+        "Cresta",
+        "coaching rollout",
+        "agent quality coaching"
+      ],
+      "evidenceIds": [
+        "rolled-out-cresta-ai-coaching-across"
+      ]
     }
   ],
   "records": [
@@ -605,7 +850,7 @@
       "boundaries": [
         "This record does not establish sole implementation ownership, team size, or additional business impact."
       ],
-      "contextHref": "/work/chatgpt-enterprise"
+      "contextHref": "/experience/cases/cresta-coaching"
     },
     {
       "id": "zimmer-biomet-snowflake-semantic-workflows",
@@ -625,7 +870,7 @@
       "boundaries": [
         "Describes Daniel’s work and the plugin’s capabilities, not public availability, company-wide rollout, or measured impact. No internal documents, prompts, or data."
       ],
-      "contextHref": null
+      "contextHref": "/products/personal-pm-agent"
     },
     {
       "id": "root-and-record-source-review",
@@ -635,7 +880,7 @@
       "boundaries": [
         "Product description only; no records, images, names, or identifying details. No automatic family-tree edits or claim of verified relationships."
       ],
-      "contextHref": null
+      "contextHref": "/products/root-and-record"
     },
     {
       "id": "lds-exegesis-fixture-mcp",
@@ -645,7 +890,7 @@
       "boundaries": [
         "Feedback is not an endorsement. No doctrinal authority, measured accuracy, broad coverage, or adoption claimed."
       ],
-      "contextHref": null
+      "contextHref": "/products/lds-exegesis-evaluation"
     },
     {
       "id": "scorethread-composer-edit-review",
@@ -655,7 +900,7 @@
       "boundaries": [
         "Firsthand use on one completed score; not a public release, broader composer adoption, or a quantified productivity or accuracy claim."
       ],
-      "contextHref": null
+      "contextHref": "/products/music-notation-assistant"
     },
     {
       "id": "digitalfusion-profitability-contribution",
@@ -666,6 +911,196 @@
         "Qualitative contribution, not sole causation or a quantified revenue or margin claim."
       ],
       "contextHref": "/work/digitalfusion"
+    },
+    {
+      "id": "immiatrics-website-research-communication-public-description",
+      "projectId": "immiatrics-website",
+      "title": "Immiatrics Website",
+      "claim": "Built a website to explain Immiatrics’ research direction and give prospective collaborators a contact flow with validation and submission confirmation.",
+      "boundaries": [
+        "Website design and contact flow only. Separate from Immunology Scout; no therapeutic, clinical, or business outcomes claimed."
+      ],
+      "contextHref": "/products/immiatrics-website"
+    },
+    {
+      "id": "iep-compass-accommodation-review-public-description",
+      "projectId": "iep-compass",
+      "title": "IEP Compass",
+      "claim": "Built a phone-first demo that lets users review accommodation and assignment text before it suggests a relevant support from the plan. Explored local Gemma inference on compatible devices.",
+      "boundaries": [
+        "Demonstrates the workflow with fictional materials. No legal or clinical advice, school deployment, measured educational outcome, or actual student data."
+      ],
+      "contextHref": "/products/iep-compass"
+    },
+    {
+      "id": "echosteps-guided-classroom-workflow-public-description",
+      "projectId": "echosteps",
+      "title": "EchoSteps",
+      "claim": "Prototyped a browser workflow that turns classroom instructions into teacher-reviewed step cards, with a student focus view and optional audio. Explored local Gemma inference on compatible WebGPU browsers.",
+      "boundaries": [
+        "Prepared example only; does not establish classroom rollout, measured learning outcomes, or broad device support."
+      ],
+      "contextHref": "/products/echosteps"
+    },
+    {
+      "id": "gravity-browser-spatial-audio-public-description",
+      "projectId": "gravity",
+      "title": "Gravity",
+      "claim": "Adapted an original live composition into a browser spatial-audio experience with selectable listener perspectives and independently moving performers.",
+      "boundaries": [
+        "Interactive composition and browser adaptation; no commercial game launch or paid adoption."
+      ],
+      "contextHref": "/creative/gravity"
+    },
+    {
+      "id": "gravity-astra-gesture-iteration-public-description",
+      "projectId": "gravity",
+      "title": "Gravity × Astra",
+      "claim": "Iterated on a gesture-controlled version of Gravity, narrowing the gesture vocabulary after observing how people used the experience.",
+      "boundaries": [
+        "Qualitative observation only; no measured usability improvement, representative sample, or external customer adoption."
+      ],
+      "contextHref": "/creative/gravity/astra"
+    },
+    {
+      "id": "temple-ride-seat-coordination-public-description",
+      "projectId": "temple-ride",
+      "title": "Temple Ride",
+      "claim": "Designed a mobile carpool roster that opens on the current trip, lets drivers offer seats and riders join or waitlist, and flags possible duplicate names for organizer review.",
+      "boundaries": [
+        "Small-group coordination workflow only. No attendees, schedules, locations, access links, or usage metrics."
+      ],
+      "contextHref": "/products/temple-ride"
+    },
+    {
+      "id": "form-12-workout-planning-public-description",
+      "projectId": "form-12",
+      "title": "FORM/12",
+      "claim": "Built a private exercise planner and session tracker with structured exercises, sets, completion, and progress review.",
+      "boundaries": [
+        "Personal tracking prototype; no health data, progress images, workout logs, efficacy, or clinical claims."
+      ],
+      "contextHref": "/products/form-12"
+    },
+    {
+      "id": "jumping-on-coals-interactive-album-public-description",
+      "projectId": "jumping-on-coals",
+      "title": "Jumping on Coals",
+      "claim": "Built a playable browser experience that lets visitors explore an original album through game interactions.",
+      "boundaries": [
+        "Independent creative work, not evidence of commercial games tenure, adoption, or revenue."
+      ],
+      "contextHref": "/creative/jumping-on-coals"
+    },
+    {
+      "id": "chompers-together-shared-queue-public-description",
+      "projectId": "chompers-together",
+      "title": "Chompers Together",
+      "claim": "Built a private shared audio queue that groups archived episodes by topic, opens playback in Spotify, and lets someone undo a recorded opening.",
+      "boundaries": [
+        "Records opening an episode, not listening or completion. No participant names or listening history."
+      ],
+      "contextHref": "/products/chompers-together"
+    },
+    {
+      "id": "original-reader-edition-navigation-public-description",
+      "projectId": "original-reader",
+      "title": "Book of Mormon Original Reader",
+      "claim": "Built a scripture reader that preserves passage position when switching between paragraph and verse views and lets readers filter which edition differences appear in notes.",
+      "boundaries": [
+        "Private build; no complete corpus, licensing claim, official affiliation, or measured learning outcome."
+      ],
+      "contextHref": "/products/original-reader"
+    },
+    {
+      "id": "temple-stories-interaction-public-description",
+      "projectId": "temple-stories",
+      "title": "Temple Stories",
+      "claim": "Designed a photo-led browsing prototype in which one swipe direction changes places and the other advances stories within a place.",
+      "boundaries": [
+        "Navigation prototype only. No child details, private photos, access links, official affiliation, or release claimed."
+      ],
+      "contextHref": "/products/temple-stories"
+    },
+    {
+      "id": "temple-scavenger-hunt-review-public-description",
+      "projectId": "temple-trip-scavenger-hunt",
+      "title": "Temple Trip Scavenger Hunt",
+      "claim": "Built a small-group photo activity with separate family access and organizer review before approved photos could be selected for collages.",
+      "boundaries": [
+        "Product mechanics only. No names, access credentials, photographs, schedules, launch, or participation claims."
+      ],
+      "contextHref": "/products/temple-trip-scavenger-hunt"
+    },
+    {
+      "id": "daniel-analytics-event-taxonomy-public-description",
+      "projectId": "daniel-analytics",
+      "title": "Daniel Analytics",
+      "claim": "Built a first-party analytics dashboard that distinguishes visitor actions, tests, background jobs, and tool requests so different kinds of activity are not counted as the same kind of engagement.",
+      "boundaries": [
+        "Private dashboard. No visitor identities, raw events, counts, or measured adoption or revenue claims."
+      ],
+      "contextHref": "/products/daniel-analytics"
+    },
+    {
+      "id": "just-because-motion-watercolor-public-description",
+      "projectId": "just-because-i-feel-good",
+      "title": "Just Because I Feel Good",
+      "claim": "Built an interactive music and movement prototype that turns camera-based pose gestures into watercolor trails, with a camera-free view and a two-person mode.",
+      "boundaries": [
+        "Visual interaction prototype; no audience scale, adoption, or commercial outcomes claimed."
+      ],
+      "contextHref": "/products/just-because-i-feel-good"
+    },
+    {
+      "id": "shadow-casters-hand-gesture-demo-public-description",
+      "projectId": "shadow-casters",
+      "title": "Shadow Casters · Lantern Stage",
+      "claim": "Built a browser proof of concept for a fantasy-book collaboration that maps hand-puppet shapes to on-screen creatures, with a camera-free button alternative.",
+      "boundaries": [
+        "Interaction development only; no book authorship, artwork authorship, participant identity, adoption, or revenue claim."
+      ],
+      "contextHref": "/products/shadow-casters"
+    },
+    {
+      "id": "music-listening-library-public-description",
+      "projectId": "music-of-daniel-nash",
+      "title": "Music of Daniel Nash",
+      "claim": "Built a private composer library that organizes recordings, score editions, and composition notes and keeps playback running across internal navigation.",
+      "boundaries": [
+        "Unpublished build; no listening figures, wider publishing, redistribution or streaming rights, or monetization claims."
+      ],
+      "contextHref": "/products/music-of-daniel-nash"
+    },
+    {
+      "id": "portfolio-guide-role-fit-guardrails-public-description",
+      "projectId": "portfolio-ai-assistant",
+      "title": "Portfolio Guide",
+      "claim": "Built a job-fit experience that compares a role with approved evidence and shows supporting examples. It offers an on-device brief and an opt-in hosted analysis with a usage cap.",
+      "boundaries": [
+        "Production functionality only; not a claim about hiring outcomes, recruiter adoption, or revenue."
+      ],
+      "contextHref": "/products/portfolio-ai"
+    },
+    {
+      "id": "eeg-music-interactive-exhibit-public-description",
+      "projectId": "eeg-music",
+      "title": "Farraginous",
+      "claim": "Created Farraginous, an exhibited composition and video that used two tuning approaches and EEG-driven experimentation to explore mixed identity.",
+      "boundaries": [
+        "Creative work, not a medical device or evidence that EEG can infer emotion or identity."
+      ],
+      "contextHref": "/creative/eeg-music"
+    },
+    {
+      "id": "launchmuse-narrow-mvp-scope-public-description",
+      "projectId": "launchmuse",
+      "title": "Scoping the LaunchMuse MVP",
+      "claim": "Scoped the first LaunchMuse prototype around one release date and a six-week campaign, then used a published example to check whether the artist’s story carried through to an individual post.",
+      "boundaries": [
+        "Demonstrates the prototype’s draft-generation workflow, not completion of a release campaign, paid usage, retention, or business impact."
+      ],
+      "contextHref": "/case-studies/launchmuse"
     }
   ],
   "additionalPublicApprovalDate": "2026-12-01"

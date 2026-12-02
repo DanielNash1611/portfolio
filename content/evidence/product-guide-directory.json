@@ -1,0 +1,180 @@
+[
+  {
+    "recordId": "personal-pm-agent-product-workflow",
+    "names": [
+      "Personal PM Agent"
+    ],
+    "surfaceSlug": "products-personal-pm-agent"
+  },
+  {
+    "recordId": "root-and-record-source-review",
+    "names": [
+      "Root & Record",
+      "Root and Record"
+    ],
+    "surfaceSlug": "products-root-and-record"
+  },
+  {
+    "recordId": "lds-exegesis-fixture-mcp",
+    "names": [
+      "LDS Exegesis",
+      "Exegesis Evaluation Assistant"
+    ],
+    "surfaceSlug": "products-lds-exegesis-evaluation"
+  },
+  {
+    "recordId": "scorethread-composer-edit-review",
+    "names": [
+      "Scorethread",
+      "Score Thread"
+    ],
+    "surfaceSlug": "products-music-notation-assistant"
+  },
+  {
+    "recordId": "immiatrics-website-research-communication-public-description",
+    "names": [
+      "Immiatrics Website"
+    ],
+    "surfaceSlug": "products-immiatrics-website"
+  },
+  {
+    "recordId": "iep-compass-accommodation-review-public-description",
+    "names": [
+      "IEP Compass"
+    ],
+    "surfaceSlug": "products-iep-compass"
+  },
+  {
+    "recordId": "echosteps-guided-classroom-workflow-public-description",
+    "names": [
+      "EchoSteps"
+    ],
+    "surfaceSlug": "products-echosteps"
+  },
+  {
+    "recordId": "gravity-browser-spatial-audio-public-description",
+    "names": [
+      "Gravity"
+    ],
+    "surfaceSlug": "creative-gravity"
+  },
+  {
+    "recordId": "gravity-astra-gesture-iteration-public-description",
+    "names": [
+      "Gravity × Astra",
+      "Gravity x Astra"
+    ],
+    "surfaceSlug": "creative-gravity-astra"
+  },
+  {
+    "recordId": "temple-ride-seat-coordination-public-description",
+    "names": [
+      "Temple Ride"
+    ],
+    "surfaceSlug": "products-temple-ride"
+  },
+  {
+    "recordId": "form-12-workout-planning-public-description",
+    "names": [
+      "FORM/12",
+      "FORM 12"
+    ],
+    "surfaceSlug": "products-form-12"
+  },
+  {
+    "recordId": "jumping-on-coals-interactive-album-public-description",
+    "names": [
+      "Jumping on Coals"
+    ],
+    "surfaceSlug": "creative-jumping-on-coals"
+  },
+  {
+    "recordId": "chompers-together-shared-queue-public-description",
+    "names": [
+      "Chompers Together"
+    ],
+    "surfaceSlug": "products-chompers-together"
+  },
+  {
+    "recordId": "original-reader-edition-navigation-public-description",
+    "names": [
+      "Book of Mormon Original Reader",
+      "Original Reader"
+    ],
+    "surfaceSlug": "products-original-reader"
+  },
+  {
+    "recordId": "temple-stories-interaction-public-description",
+    "names": [
+      "Temple Stories"
+    ],
+    "surfaceSlug": "products-temple-stories"
+  },
+  {
+    "recordId": "temple-scavenger-hunt-review-public-description",
+    "names": [
+      "Temple Trip Scavenger Hunt"
+    ],
+    "surfaceSlug": "products-temple-trip-scavenger-hunt"
+  },
+  {
+    "recordId": "daniel-analytics-event-taxonomy-public-description",
+    "names": [
+      "Daniel Analytics"
+    ],
+    "surfaceSlug": "products-daniel-analytics"
+  },
+  {
+    "recordId": "just-because-motion-watercolor-public-description",
+    "names": [
+      "Just Because I Feel Good"
+    ],
+    "surfaceSlug": "products-just-because-i-feel-good"
+  },
+  {
+    "recordId": "shadow-casters-hand-gesture-demo-public-description",
+    "names": [
+      "Shadow Casters",
+      "Lantern Stage"
+    ],
+    "surfaceSlug": "products-shadow-casters"
+  },
+  {
+    "recordId": "music-listening-library-public-description",
+    "names": [
+      "Music of Daniel Nash"
+    ],
+    "surfaceSlug": "products-music-of-daniel-nash"
+  },
+  {
+    "recordId": "portfolio-guide-role-fit-guardrails-public-description",
+    "names": [
+      "Portfolio Guide"
+    ],
+    "surfaceSlug": "products-portfolio-ai"
+  },
+  {
+    "recordId": "eeg-music-interactive-exhibit-public-description",
+    "names": [
+      "Farraginous",
+      "EEG music"
+    ],
+    "surfaceSlug": "creative-eeg-music"
+  },
+  {
+    "recordId": "launchmuse-narrow-mvp-scope-public-description",
+    "names": [
+      "LaunchMuse MVP",
+      "Scoping the LaunchMuse MVP"
+    ],
+    "surfaceSlug": "case-studies-launchmuse"
+  },
+  {
+    "recordId": "rolled-out-cresta-ai-coaching-across",
+    "names": [
+      "Cresta",
+      "Cresta Coaching"
+    ],
+    "surfaceSlug": "case-cresta-coaching"
+  }
+]

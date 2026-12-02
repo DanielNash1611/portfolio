@@ -1,3 +1,4 @@
+import { getPublicProductSurfaceContexts } from "@/lib/portfolio-guide/public-product-evidence";
 // Server-owned authored content. Import only the public projection into client components.
 import {
   aboutContent,
@@ -175,6 +176,8 @@ function siteContexts(): PageContext[] {
 export function getGuideSurfaceContext(slug: string): PageContext | null {
   const canonical = getPageContextBySlug(slug);
   if (canonical) return canonical;
+  const product = getPublicProductSurfaceContexts().find((page) => page.slug === slug);
+  if (product) return product;
   const site = siteContexts().find((page) => page.slug === slug);
   if (site) return site;
   const legacy = CASE_STUDIES.find((page) => `case-${page.slug}` === slug);
@@ -232,7 +235,8 @@ export function getPublicSurfaceCatalog(): PublicSurface[] {
     (page) =>
       !canonical.some((entry) => entry.href === `/case-studies/${page.slug}`),
   ).flatMap((page) => getGuideSurfaceContext(`case-${page.slug}`) ?? []);
-  return [...canonical, ...siteContexts(), ...legacy].map((page) => ({
+  const products = getPublicProductSurfaceContexts().filter((page) => !canonical.some(({ href }) => href === page.href));
+  return [...canonical, ...products, ...siteContexts(), ...legacy].map((page) => ({
     slug: page.slug,
     href: page.href,
     title: page.title,

@@ -34,7 +34,7 @@ test("the shelves preserve the existing product and case-study links", () => {
     for (const { href } of group)
       assert.match(
         href,
-        /^\/(?:work|products|creative|case-studies)\/[a-z0-9/-]+$/,
+        /^\/(?:work|products|creative|case-studies|experience\/cases)\/[a-z0-9/-]+$/,
       );
   }
 });

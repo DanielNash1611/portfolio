@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="640" viewBox="0 0 1024 640">
+  <title>Illustrative coaching workflow, not a Cresta screenshot</title>
+  <defs><pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 7.5h8" stroke="#d7c9aa" stroke-opacity=".12"/></pattern></defs>
+  <path fill="#183b38" d="M0 0h1024v640H0z"/>
+  <path fill="url(#paper)" d="M0 0h1024v640H0z"/>
+  <path fill="none" stroke="#c6af76" stroke-opacity=".45" d="M36 36h952v568H36z"/>
+  <text x="78" y="106" fill="#e2cb90" font-family="sans-serif" font-size="20" font-weight="bold" letter-spacing="4">ILLUSTRATED WORKFLOW</text>
+  <text x="78" y="175" fill="#f5edd7" font-family="Georgia,serif" font-size="48">Start with the call.</text>
+  <path d="M88 264h16l12-16 12 28 12-18 12 9h16l12-27 12 49 12-31h16l12-13 12 29 12-17h14" fill="none" stroke="#e3b86a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M309 265h71m-15-12 15 12-15 12" fill="none" stroke="#c6af76" stroke-width="2"/>
+  <path d="M426 240h194m-194 25h166m-166 25h194" fill="none" stroke="#f0e1bd" stroke-width="3"/>
+  <path d="M662 265h64m-15-12 15 12-15 12" fill="none" stroke="#c6af76" stroke-width="2"/>
+  <circle cx="833" cy="265" r="31" fill="none" stroke="#e3b86a" stroke-width="3"/>
+  <circle cx="869" cy="265" r="31" fill="none" stroke="#f0e1bd" stroke-width="3"/>
+  <g fill="#f5edd7" font-family="Georgia,serif" font-size="34">
+    <text x="78" y="361">Find the call</text>
+    <text x="416" y="361">Check the details</text>
+    <text x="746" y="361">Coach together</text>
+  </g>
+  <g fill="#e2cb90" font-family="sans-serif" font-size="19">
+    <text x="78" y="407">By team or behavior</text>
+    <text x="416" y="407">Summary, transcript, recording</text>
+    <text x="746" y="407">One shared example</text>
+  </g>
+  <path stroke="#c6af76" stroke-opacity=".55" d="M78 492h868"/>
+  <text x="78" y="544" fill="#e2cb90" font-family="sans-serif" font-size="20">Concept diagram · No real calls, names, or workplace records</text>
+</svg>
