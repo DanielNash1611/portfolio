@@ -14,11 +14,11 @@
   <circle cx="869" cy="265" r="31" fill="none" stroke="#f0e1bd" stroke-width="3"/>
   <g fill="#f5edd7" font-family="Georgia,serif" font-size="34">
     <text x="78" y="361">Find the call</text>
-    <text x="416" y="361">Check what happened</text>
+    <text x="416" y="361">Check the details</text>
     <text x="746" y="361">Coach together</text>
   </g>
   <g fill="#e2cb90" font-family="sans-serif" font-size="19">
-    <text x="78" y="407">By team or behaviour</text>
+    <text x="78" y="407">By team or behavior</text>
     <text x="416" y="407">Summary, transcript, recording</text>
     <text x="746" y="407">One shared example</text>
   </g>
