@@ -1,4 +1,8 @@
 import type { MetadataRoute } from "next";
+import {
+  independentStudies,
+  independentStudyHref,
+} from "@/content/independent-product-studies";
 import { systemChapters, systemHref } from "@/content/product-system";
 import {
   creativeEntries,
@@ -33,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...systemChapters.map((chapter) => systemHref(chapter.slug)),
     ...workEntries.map((entry) => entry.href),
     ...productEntries.map((entry) => entry.href),
+    ...independentStudies.map(({ slug }) => independentStudyHref(slug)),
     ...thinkingEntries.map((entry) => entry.href),
     ...creativeEntries.map((entry) => entry.href),
   ].map((route) => ({

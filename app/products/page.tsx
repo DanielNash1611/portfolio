@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 const faceOut = new Set([
   "/creative/tabletop-symphony",
   "/products/immunology-scout",
+  "/products/music-notation-assistant",
 ]);
 const questionCards = new Set([
   "/creative/gravity",

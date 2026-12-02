@@ -1,4 +1,8 @@
 import type { DirectoryItem } from "./product-directory";
+import {
+  independentStudies,
+  independentStudyHref,
+} from "./independent-product-studies";
 import { creativeEntries, productEntries, type ActionLink } from "./portfolio";
 
 export type StudyImage = {
@@ -33,6 +37,24 @@ export function getBookPages(item: DirectoryItem): BookPage[] {
       paragraphs: [item.description],
     },
   ];
+  const study = independentStudies.find(
+    ({ slug }) => independentStudyHref(slug) === item.href,
+  );
+  if (study) {
+    if (study.image) pages[0].image = study.image;
+    for (const section of study.sections) {
+      pages.push({ title: section.title, paragraphs: [section.body] });
+    }
+    pages.push(
+      {
+        title: study.example.title,
+        steps: [...study.example.steps],
+        imprint: "Illustrative workflow",
+      },
+      { title: "What this study shows", paragraphs: [study.boundary] },
+    );
+    return pages;
+  }
   const image = product?.heroImage ?? creative?.heroImage;
   if (image)
     pages[0].image = {

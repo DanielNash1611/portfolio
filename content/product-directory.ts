@@ -1,4 +1,13 @@
-import { creativeEntries, productEntries, type ActionLink } from "./portfolio";
+import {
+  creativeEntries,
+  productEntries,
+  workEntries,
+  type ActionLink,
+} from "./portfolio";
+import {
+  independentShelves,
+  independentStudyHref,
+} from "./independent-product-studies";
 
 export type DirectoryItem = {
   title: string;
@@ -60,12 +69,45 @@ export const featuredBooks = [
   ...creative.filter((item) => item.href === "/creative/gravity"),
   ...products.filter((item) => item.href === "/products/launchmuse"),
 ];
+const digitalFusion = workEntries.find(({ slug }) => slug === "digitalfusion");
+const workplace: DirectoryItem[] = digitalFusion
+  ? [
+      {
+        title: "DigitalFusion",
+        href: digitalFusion.href,
+        field: "B2B workflow design",
+        description: digitalFusion.summary,
+        status: "Workplace case study",
+        question: "How can print orders reach the team that produces them?",
+        art: digitalFusion.heroImage,
+      },
+    ]
+  : [];
+
 export const directorySections = [
   {
     id: "built-products",
     title: "Products & prototypes",
     items: products.filter((item) => !featuredBooks.includes(item)),
   },
+  ...independentShelves.map((shelf) => ({
+    id: shelf.id,
+    title: shelf.title,
+    items: [
+      ...shelf.studies.map(
+        (study): DirectoryItem => ({
+          title: study.title,
+          href: independentStudyHref(study.slug),
+          field: study.field,
+          description: study.summary,
+          status: study.status,
+          question: study.question,
+          art: study.image?.src,
+        }),
+      ),
+      ...(shelf.id === "product-practice" ? workplace : []),
+    ],
+  })),
   {
     id: "creative-experiments",
     title: "Creative experiments",
