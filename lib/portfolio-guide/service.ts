@@ -793,7 +793,7 @@ export async function generatePortfolioGuideResponse(
           sourceId: block.id,
           title: block.pageTitle,
           excerpt: blockExcerpt(block),
-          kind: block.id.startsWith("career:")
+          kind: block.pageSlug === "career-evidence"
             ? ("approved_career" as const)
             : ("portfolio" as const),
           url: block.id.startsWith("career:")

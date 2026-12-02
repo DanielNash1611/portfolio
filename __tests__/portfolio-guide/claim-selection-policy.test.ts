@@ -368,3 +368,28 @@ test("career seniority keeps responsibility and operating limits without unrelat
   assert.match(rendered.response.answer, /do not establish external customer adoption/);
   assert.doesNotMatch(rendered.response.answer, /5\/12/);
 });
+
+test("whole-portfolio questions by product name use approved descriptions even without external retrieval", () => {
+  const cases = [
+    ["What did Daniel build in Personal PM Agent?", /internal product-management plugin at Zimmer Biomet/],
+    ["How does Root & Record work?", /Chinese-language family-history records/],
+    ["How did the LDS Exegesis Evaluation Assistant evolve?", /custom GPT.*MCP service and ChatGPT plugin/],
+    ["What did Daniel build with Scorethread?", /score annotations and a pitch checker/],
+  ] as const;
+  for (const [question, content] of cases) {
+    const req = { ...request("ai-platform-mcp", question), scope: "portfolio" as const };
+    const blocks = buildClaimInventory(req);
+    assert.equal(blocks.length, 1);
+    assert.equal(claimSelectionConstraints(req, blocks).purpose, "named-public-product");
+    const answer = renderClaimSelection({
+      request: req, blocks, rawText: "invalid selection", relatedPages: [],
+      careerEvidence: {
+        query: question, answerability: "none", confidence: "low", evidence: [],
+        safeFallback: EVIDENCE_FALLBACK_MESSAGES.not_configured,
+      },
+    }).response.answer;
+    assert.match(answer, content);
+    assert.doesNotMatch(answer, /Tyler Griffin|\/products\/|weren't available/);
+    assert.ok(buildClaimInventory({ ...req, scope: "page" }).every((block) => !block.id.startsWith("public-product:")));
+  }
+});
