@@ -77,9 +77,6 @@ export default function LeadershipHome() {
       >
         <div className={styles.sectionHead}>
           <h2 id="selected-title">Selected work</h2>
-          <Link className={styles.textLink} href="/work">
-            All work <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
         </div>
         <div className={styles.stories}>
           {stories.map((story) => (
