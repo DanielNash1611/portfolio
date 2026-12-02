@@ -304,7 +304,12 @@ test("four approved product records match role skills and carry only reviewed pu
     for (const expanded of [false, true]) {
       const item = search(query, expanded).evidence.find((record) => record.id === `career:${id}`);
       assert.ok(item, query);
-      assert.equal(item.href, null);
+      assert.equal(item.href, {
+        "personal-pm-agent-product-workflow": "/products/personal-pm-agent",
+        "root-and-record-source-review": "/products/root-and-record",
+        "lds-exegesis-fixture-mcp": "/products/lds-exegesis-evaluation",
+        "scorethread-composer-edit-review": "/products/music-notation-assistant",
+      }[id]);
       assert.match(item.claims.join(" "), claim);
       assert.match(item.boundaries.join(" "), boundary);
       assert.doesNotMatch(JSON.stringify(item), /Tyler Griffin|sourceRefs|inputs\/career-notes/);
