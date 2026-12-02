@@ -1,0 +1,113 @@
+.page {
+  background: #f6f1e5;
+  color: #203c37;
+}
+.hero {
+  background: #163a35;
+  color: #f6f1e5;
+}
+.shell {
+  padding-top: clamp(5.75rem, 9vw, 8rem);
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(1.4rem, 6vw, 6rem);
+  margin-top: clamp(1rem, 5vw, 3rem);
+}
+.hero h1 {
+  margin: 0.45rem 0 1.1rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero .kicker,
+.hero .status {
+  color: #e4cc90;
+}
+.summary,
+.chapterText p {
+  max-width: 59ch;
+  font-size: clamp(1rem, 1.6vw, 1.22rem);
+  line-height: 1.62;
+}
+.status {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.87rem;
+}
+.back,
+.inline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.55rem;
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.back:hover,
+.inline:hover {
+  text-underline-offset: 0.36em;
+}
+.exhibit {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+.exhibit img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.exhibit figcaption {
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.body {
+  padding-block: clamp(1.2rem, 4vw, 3.7rem);
+}
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(1rem, 5vw, 5rem);
+  padding-block: clamp(1.7rem, 5vw, 3.5rem);
+}
+.chapter + .chapter {
+  border-top: 1px solid #b6bca9;
+}
+.chapter h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 0.4rem 0 0;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.chapterText > * + * {
+  margin-top: 1rem;
+}
+@media (max-width: 760px) {
+  .heroGrid,
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heroGrid {
+    margin-top: 0.8rem;
+  }
+  .hero h1 {
+    max-width: 12ch;
+  }
+}

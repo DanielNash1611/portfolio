@@ -1,3 +1,5 @@
+import { crestaCoaching } from "@/content/projects/cresta-coaching";
+import { launchMuseScope } from "@/content/projects/launchmuse-scope";
 import type { StudyBook } from "@/content/book-pages";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { productEntries, workEntries } from "@/content/portfolio";
@@ -49,7 +51,7 @@ export const leadershipBooks: StudyBook[] = CASE_STUDIES.map((study) => {
   };
 });
 
-export const strategyBooks: StudyBook[] = workEntries
+const workBooks: StudyBook[] = workEntries
   .filter(({ slug }) =>
     [
       "contact-center-roadmap",
@@ -76,3 +78,9 @@ export const strategyBooks: StudyBook[] = workEntries
     ],
     indexText: entry.summary,
   }));
+
+export const strategyBooks: StudyBook[] = [
+  ...workBooks,
+  crestaCoaching,
+  launchMuseScope,
+];
