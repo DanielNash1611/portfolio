@@ -31,6 +31,7 @@ test("exact skill wording in a JD finds configured Jira alongside existing JPD p
 
 test("combined skills requirement shows related Jira proof without substituting it for Confluence", async () => {
   const quote = "Hands-on proficiency in Jira and Confluence";
+  const alteredPunctuation = quote.replace("-", "\u2011");
   const report = await buildRoleFit(
     quote,
     async (name, _instructions, input) => {
@@ -38,7 +39,7 @@ test("combined skills requirement shows related Jira proof without substituting 
         return {
           requirements: [
             {
-              quote,
+              quote: alteredPunctuation,
               search: "team collaboration and sprint delivery",
               priority: "required",
             },
@@ -63,6 +64,7 @@ test("combined skills requirement shows related Jira proof without substituting 
       };
     },
   );
+  assert.equal(report.requirements[0].quote, quote);
   assert.equal(report.requirements[0].evidence[0].skillDepth?.skill, "Jira");
   assert.equal(report.requirements[0].status, "transferable");
 });
