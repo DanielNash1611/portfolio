@@ -5,26 +5,26 @@ import styles from "./leadership-home.module.css";
 
 const stories = [
   {
-    label: "01 / Set direction",
-    title: "A clearer path for the contact center",
-    detail:
-      "I started with how agents actually worked, then brought business and technology leaders together around a three-year roadmap.",
+    label: "Set direction",
+    result: "3-year",
+    title: "Contact center roadmap",
+    detail: "I aligned business and tech leaders on what to fix first.",
     href: "/work/contact-center-roadmap",
     link: "Read the roadmap case",
   },
   {
-    label: "02 / Grow the business",
-    title: "A faster checkout",
-    detail:
-      "I led product for the checkout redesign. A post-launch A/B test showed about 3% higher conversion, translating to an estimated $16M in annualized revenue impact.",
+    label: "Grow the business",
+    result: "~3%",
+    title: "Higher checkout conversion",
+    detail: "Measured in an A/B test after the redesign.",
     href: "/work/checkout-redesign",
     link: "Read the checkout case",
   },
   {
-    label: "03 / Change how teams work",
-    title: "AI people actually used",
-    detail:
-      "I led the pilot and helped scale ChatGPT Enterprise to about 1,000 licensed employees, with training, governance, and a network of AI champions.",
+    label: "Change how teams work",
+    result: "~1,000",
+    title: "ChatGPT Enterprise licenses",
+    detail: "From a frontline pilot to company-wide adoption.",
     href: "/work/chatgpt-enterprise",
     link: "Read the adoption case",
   },
@@ -57,7 +57,6 @@ export default function LeadershipHome() {
             </div>
           </div>
           <figure className={styles.art}>
-            <span className={styles.arc} aria-hidden="true" />
             <Image
               src="/portraits/hero_square_photo-512.webp"
               alt="Daniel Nash"
@@ -82,17 +81,27 @@ export default function LeadershipHome() {
           {stories.map((story) => (
             <article key={story.href} className={styles.story}>
               <p className={styles.kicker}>{story.label}</p>
-              <h3>{story.title}</h3>
-              <p>{story.detail}</p>
-              <Link className={styles.textLink} href={story.href}>
-                {story.link} <ArrowRight size={15} aria-hidden="true" />
-              </Link>
+              <h3>
+                <Link
+                  className={styles.storyLink}
+                  href={story.href}
+                  aria-label={`${story.link}: ${story.result} ${story.title}`}
+                >
+                  <span className={styles.result}>{story.result}</span>
+                  <span className={styles.measure}>{story.title}</span>
+                  <ArrowUpRight
+                    className={styles.storyArrow}
+                    size={19}
+                    aria-hidden="true"
+                  />
+                </Link>
+              </h3>
+              <p className={styles.storyDetail}>{story.detail}</p>
             </article>
           ))}
         </div>
         <p className={styles.coaching}>
-          I also coached four product managers and product owners at once on
-          prioritization, backlogs, and delivery.{" "}
+          I coached four product managers and product owners at once.{" "}
           <Link
             className={styles.textLink}
             href="/case-studies/jira-product-discovery"

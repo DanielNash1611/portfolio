@@ -58,6 +58,12 @@ async function main() {
     const home = await (await fetch(base)).text();
     assert.match(home, /I help teams see what’s possible and make it happen/);
     assert.match(home, /data-leadership-home/);
+    for (const proof of ["3-year", "Higher checkout conversion", "ChatGPT Enterprise licenses"]) {
+      assert.ok(home.includes(proof), `Homepage shows ${proof}`);
+    }
+    const artwork = await fetch(`${base}/images/experience/clarity-break.svg`);
+    assert.equal(artwork.status, 200);
+    assert.match(artwork.headers.get("content-type") ?? "", /image\/svg\+xml/);
     assert.doesNotMatch(home, /data-home-pacing=/);
     for (const path of ["/work", "/resume", "/work/contact-center-roadmap", "/experience"]) {
       assert.ok(home.includes(`href="${path}"`), `Homepage links to ${path}`);

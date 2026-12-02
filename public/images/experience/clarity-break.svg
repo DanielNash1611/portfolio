@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2=".4" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#45596e"/>
+      <stop offset=".54" stop-color="#8e9caa"/>
+      <stop offset="1" stop-color="#c9b7a3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".66" cy=".46" r=".55">
+      <stop stop-color="#fff8dd"/>
+      <stop offset=".23" stop-color="#f8ddaa" stop-opacity=".88"/>
+      <stop offset=".63" stop-color="#efcfa7" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e2c2a2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="high" x1=".36" y1="0" x2=".64" y2="1">
+      <stop stop-color="#33475c"/>
+      <stop offset=".72" stop-color="#697c8e"/>
+      <stop offset="1" stop-color="#b3a6a1"/>
+    </linearGradient>
+    <linearGradient id="west" x1=".08" y1=".95" x2=".8" y2=".05">
+      <stop stop-color="#34495b"/>
+      <stop offset=".66" stop-color="#74889c"/>
+      <stop offset=".93" stop-color="#b5b8bb"/>
+      <stop offset="1" stop-color="#efcf9e"/>
+    </linearGradient>
+    <linearGradient id="east" x1=".72" y1=".9" x2=".2" y2=".06">
+      <stop stop-color="#273f53"/>
+      <stop offset=".65" stop-color="#586f84"/>
+      <stop offset="1" stop-color="#d9c6b4"/>
+    </linearGradient>
+    <linearGradient id="rays" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff7db" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#fff4d4" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-.22" y="-.25" width="1.44" height="1.5">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="haze" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <radialGradient id="vignette" r=".73">
+      <stop offset=".43" stop-color="#142538" stop-opacity="0"/>
+      <stop offset="1" stop-color="#142538" stop-opacity=".37"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v480H0z"/>
+  <path fill="url(#glow)" d="M0 0h640v480H0z"/>
+  <ellipse cx="430" cy="218" rx="100" ry="66" fill="#fff2cb" opacity=".49" filter="url(#haze)"/>
+  <g fill="url(#rays)" filter="url(#soft)">
+    <path d="m410 204 48 4 179 296H527z"/>
+    <path d="m401 217 34 5-27 306H287z"/>
+    <path d="m445 213 13-20 202 129-4 73z"/>
+  </g>
+  <circle cx="431" cy="216" r="38" fill="#fff7df" opacity=".42" filter="url(#soft)"/>
+  <circle cx="431" cy="216" r="29" fill="#fff9e7"/>
+  <path d="M-25-24h690v170c-42-11-60 1-99-3-38-4-46-24-87-20-33 3-45 24-81 25-44 0-48-25-80-26-26-1-40 17-68 13-25-4-41-24-67-22-20 1-31 12-52 7C89 111 71 93 44 100 18 108 0 102-25 88Z" fill="url(#high)" filter="url(#soft)"/>
+  <path d="M-40 276c30-38 54-38 74-34 19-42 67-55 98-41 23-35 73-53 113-26 23-21 64-20 90 7 15-3 37 1 49 13 22 3 33 13 37 27-29 18-59 9-75 21-19 14-31 24-60 21-25-2-43 17-70 19-41 3-63 24-118 35-53 10-86 15-138 1Z" fill="#d8bf9f" opacity=".65" filter="url(#soft)"/>
+  <path d="M-42 285c27-40 56-44 78-37 15-42 65-58 97-42 30-37 76-49 114-21 31-23 63-14 86 9 25-7 37 3 49 11 16-2 31 4 35 16-18 6-37 10-61 15-21 4-34 21-59 20-35-1-48 22-87 25-37 3-70 29-130 41-43 9-79 5-122-4Z" fill="url(#west)"/>
+  <path d="M674 267c-43-37-75-32-98-16-20-17-44-18-66-8-22-9-39-2-56 7-26-7-48-1-63 12-22 2-36 18-41 31 31 7 58 14 89 14 32-1 48 16 80 18 61 3 96 36 155 37Z" fill="#e5c19c" opacity=".61" filter="url(#soft)"/>
+  <path d="M680 282c-42-46-77-42-107-21-20-16-44-22-67-11-19-9-37 1-57 9-22-7-44-3-62 11-17 2-29 12-36 24 27 17 57 9 87 19 37 12 55 9 86 21 62 21 90 27 155 33Z" fill="url(#east)"/>
+  <path d="M-30 391c62-61 111-42 152-25 52-21 80-18 119 5 47-7 90 17 129 32 59-22 100-2 153 14 53-34 100-26 147-8v101H-30Z" fill="#344d61" opacity=".72" filter="url(#haze)"/>
+  <path fill="url(#vignette)" d="M0 0h640v480H0z"/>
+</svg>
