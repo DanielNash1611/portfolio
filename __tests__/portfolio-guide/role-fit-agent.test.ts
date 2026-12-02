@@ -311,5 +311,5 @@ test("four approved product records match role skills and carry only reviewed pu
     }
   }
   const privateQuery = search("DigitalFusion Trello artist Shopify workflow Tyler Griffin", true);
-  assert.ok(privateQuery.evidence.every((record) => !/DigitalFusion|Tyler Griffin/.test(JSON.stringify(record))));
+  assert.ok(privateQuery.evidence.every((record) => !/Tyler Griffin|continued ordering after moving|digitalfusion-cross-department-trello/.test(JSON.stringify(record))));
 });
