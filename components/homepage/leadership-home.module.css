@@ -349,11 +349,11 @@
   font-weight: 750;
 }
 
-.guideForm button:disabled {
+.guideForm button[aria-disabled="true"] {
   opacity: 0.72;
 }
 
-.guideForm button:not(:disabled):hover {
+.guideForm button:not([aria-disabled="true"]):hover {
   background: #425b6e;
 }
 
@@ -374,12 +374,12 @@
   text-align: left;
 }
 
-.guideChips button:not(:disabled):hover {
+.guideChips button:not([aria-disabled="true"]):hover {
   background: #f6ecd025;
   border-color: #f2d9b1;
 }
 
-.guideChips button:disabled {
+.guideChips button[aria-disabled="true"] {
   opacity: 0.65;
 }
 

@@ -120,7 +120,7 @@ export default function HomePortfolioGuide({
               placeholder="What would you like to know?"
               required
             />
-            <button type="submit" disabled={!ready || !question.trim()}>
+            <button type="submit" aria-disabled={!ready || !question.trim()}>
               Ask <ArrowRight aria-hidden="true" size={17} />
             </button>
           </form>
@@ -129,7 +129,7 @@ export default function HomePortfolioGuide({
               <li key={text}>
                 <button
                   type="button"
-                  disabled={!ready}
+                  aria-disabled={!ready}
                   onClick={(event) => {
                     event.currentTarget.focus({ preventScroll: true });
                     ask(text, "chip");
