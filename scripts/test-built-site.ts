@@ -55,6 +55,18 @@ async function main() {
       await new Promise((resolve) => setTimeout(resolve, 100));
     }
     assert.ok(ready, output);
+    const home = await (await fetch(base)).text();
+    assert.match(home, /I help teams see what’s possible and make it happen/);
+    assert.match(home, /data-leadership-home/);
+    assert.doesNotMatch(home, /data-home-pacing=/);
+    for (const path of ["/work", "/resume", "/work/contact-center-roadmap", "/experience"]) {
+      assert.ok(home.includes(`href="${path}"`), `Homepage links to ${path}`);
+    }
+    const immersive = await fetch(`${base}/experience`);
+    assert.equal(immersive.status, 200);
+    assert.match(await immersive.text(), /data-home-pacing="true"/);
+    const resume = await (await fetch(`${base}/resume`)).text();
+    assert.match(resume, /Senior AI Product Manager<\/strong>, Zimmer Biomet/);
     for (const entry of CASE_STUDIES) {
       const response = await fetch(`${base}/case-studies/${entry.slug}`);
       assert.equal(response.status, 200, entry.slug);

@@ -136,3 +136,8 @@ a {
     animation: none;
   }
 }
+
+/* The homepage header has a known height before hydration. */
+#main:has(> [data-leadership-home]) {
+  padding-top: 65px;
+}

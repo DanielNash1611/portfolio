@@ -77,6 +77,10 @@ export default function ResumePage(): React.JSX.Element {
         ]}
       />
 
+      <p className="text-sm text-[color:var(--color-slate)]">
+        <strong>Senior AI Product Manager</strong>, Zimmer Biomet (contract through Spectraforce).
+      </p>
+
       {/* Primary downloads — kept obvious and high on the page. */}
       <section aria-labelledby="resume-downloads" className="space-y-6">
         <SectionHeader

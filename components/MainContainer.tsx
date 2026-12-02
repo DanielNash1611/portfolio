@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 type MainContainerProps = {
   children: ReactNode;
@@ -10,6 +11,7 @@ type MainContainerProps = {
 const HEADER_SELECTOR = '[data-site-header="true"]';
 
 const MainContainer = ({ children }: MainContainerProps): React.JSX.Element => {
+  const pathname = usePathname();
   const [headerHeight, setHeaderHeight] = useState<number | null>(null);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ const MainContainer = ({ children }: MainContainerProps): React.JSX.Element => {
       window.removeEventListener("resize", updateHeight);
       resizeObserver?.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <main

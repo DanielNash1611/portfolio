@@ -25,6 +25,24 @@ export default function SiteHeader(): React.JSX.Element {
     setMobileOpen(false);
   }, [pathname]);
 
+  if (pathname === "/") {
+    return (
+      <header data-site-header="true" className="fixed inset-x-0 top-0 z-50 border-b border-[#d7d7d5] bg-[#faf8f4]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-[calc(100%-2.5rem)] max-w-[73rem] items-center justify-between gap-2 sm:gap-4">
+          <a href="#main" className="skip-link">Skip to content</a>
+          <Link href="/" aria-current="page" className="flex min-h-11 items-center whitespace-nowrap font-serif text-xl font-medium tracking-tight text-[#1d2936]">
+            Daniel Nash
+          </Link>
+          <nav aria-label="Primary navigation" className="flex items-center rounded-full border border-[#d7d7d5] bg-white/60 px-1 text-[13px] font-bold text-[#283442] shadow-sm">
+            <Link href="/work" className="inline-flex min-h-11 items-center rounded-full px-2.5 hover:bg-[#e9edef] sm:px-4">Work</Link>
+            <Link href="/about" className="hidden min-h-11 items-center rounded-full px-4 hover:bg-[#e9edef] min-[410px]:inline-flex">About</Link>
+            <Link href="/resume" className="inline-flex min-h-11 items-center rounded-full px-2.5 hover:bg-[#e9edef] sm:px-4">Résumé</Link>
+          </nav>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header
       data-site-header="true"

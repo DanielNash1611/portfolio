@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
-import ExperiencePreview from "@/components/experience/ExperiencePreview";
-import { homeContent } from "@/content/portfolio";
-import { getExperienceHomeContent } from "@/content/experience-home";
+import LeadershipHome from "@/components/homepage/LeadershipHome";
+
+const title = "Daniel Nash | Product Leadership, Strategy & Transformation";
+const description =
+  "Daniel Nash sets direction, brings people together, and builds products that grow businesses and change how teams work.";
 
 export const metadata: Metadata = {
-  title: { absolute: homeContent.metadata.title },
-  description: homeContent.metadata.description,
+  title: { absolute: title },
+  description,
   openGraph: {
-    ...homeContent.metadata,
+    title,
+    description,
     url: "https://www.danielnash.co",
     siteName: "Daniel Nash",
     type: "website",
     images: [{ url: "/og-default.svg", width: 1200, height: 630 }],
   },
   twitter: {
-    ...homeContent.metadata,
+    title,
+    description,
     card: "summary_large_image",
     images: ["/og-default.svg"],
   },
 };
 
 export default function HomePage(): React.JSX.Element {
-  return (
-    <ExperiencePreview
-      home={getExperienceHomeContent("home")}
-      personalVideo={false}
-      presentation="home"
-    />
-  );
+  return <LeadershipHome />;
 }
