@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, FileText, Volume2 } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   makeRoleBrief,
   MAX_ROLE_BRIEF_LENGTH,
@@ -11,7 +11,12 @@ import {
   type RoleBrief,
 } from "@/lib/portfolio-guide/role-brief";
 
-export default function PortfolioRoleBrief() {
+export default function PortfolioRoleBrief({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  const id = useId();
   const input = useRef<HTMLTextAreaElement>(null);
   const result = useRef<HTMLElement>(null);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
@@ -111,8 +116,10 @@ export default function PortfolioRoleBrief() {
       <summary>
         <FileText size={16} aria-hidden="true" />
         <span>
-          <strong>Paste a job description</strong>
-          <small>Get a quick, evidence-backed role brief</small>
+          <strong>
+            {compact ? "Compare a job description" : "Paste a job description"}
+          </strong>
+          {!compact && <small>Get a quick, evidence-backed role brief</small>}
         </span>
       </summary>
       <form
@@ -120,11 +127,11 @@ export default function PortfolioRoleBrief() {
         onSubmit={handleSubmit}
         autoComplete="off"
       >
-        <label htmlFor="assistant-role-description">
+        <label htmlFor={`assistant-role-description-${id}`}>
           Job description or key requirements
         </label>
         <textarea
-          id="assistant-role-description"
+          id={`assistant-role-description-${id}`}
           ref={input}
           rows={5}
           required
@@ -132,10 +139,10 @@ export default function PortfolioRoleBrief() {
           spellCheck={false}
           autoComplete="off"
           data-private=""
-          aria-describedby="assistant-role-privacy"
+          aria-describedby={`assistant-role-privacy-${id}`}
           placeholder="Paste the public posting or a few responsibilities…"
         />
-        <p id="assistant-role-privacy" className="assistant-muted">
+        <p id={`assistant-role-privacy-${id}`} className="assistant-muted">
           This brief runs in this tab. The pasted text is not sent, saved, or
           added to chat.
         </p>
@@ -158,9 +165,9 @@ export default function PortfolioRoleBrief() {
           ref={result}
           tabIndex={-1}
           className="assistant-role-result"
-          aria-labelledby="assistant-role-result-title"
+          aria-labelledby={`assistant-role-result-title-${id}`}
         >
-          <h3 id="assistant-role-result-title">Your role brief</h3>
+          <h3 id={`assistant-role-result-title-${id}`}>Your role brief</h3>
           {brief.matches.length ? (
             <>
               <button

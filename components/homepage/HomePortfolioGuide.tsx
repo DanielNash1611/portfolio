@@ -1,24 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass } from "lucide-react";
+import { ArrowDown, ArrowRight, Compass } from "lucide-react";
+import { useState, type FormEvent } from "react";
 import { usePortfolioAssistant } from "@/components/portfolio/PortfolioAssistantProvider";
+import PortfolioRoleAnalysis from "@/components/portfolio/PortfolioRoleAnalysis";
+import PortfolioRoleBrief from "@/components/portfolio/PortfolioRoleBrief";
+import { findRelevantWork } from "@/lib/portfolio-agent/capabilities";
 import styles from "./leadership-home.module.css";
 
 const questions = [
   {
-    text: "How did Daniel get teams to adopt AI?",
+    text: "How did Daniel scale AI?",
+    title: "ChatGPT Enterprise",
     href: "/work/chatgpt-enterprise",
+    answer:
+      "Daniel led a controlled pilot with frontline agents and helped expand ChatGPT Enterprise to more than 1,000 licensed employees.",
   },
   {
-    text: "How does Daniel lead across teams?",
+    text: "How does Daniel lead teams?",
+    title: "Contact center roadmap",
     href: "/work/contact-center-roadmap",
+    answer:
+      "Daniel turned contact-center discovery into a three-year roadmap and aligned business and technology leaders on what to tackle first.",
   },
   {
     text: "What has Daniel built on his own?",
+    title: "Explore independent products",
     href: "/products",
+    answer:
+      "His independent projects include Tabletop Symphony, which brings responsive music to game night, and ScoreThread, which he used to finish a real transcription.",
   },
 ] as const;
+
+type PreviewResult = {
+  answer: string;
+  links: { title: string; href: string }[];
+};
 
 export function HomeGuideLink() {
   return (
@@ -35,15 +53,44 @@ export default function HomePortfolioGuide({
 }) {
   const assistant = usePortfolioAssistant();
   const enabled = assistant?.enabled ?? false;
+  const preview = isPreview && !enabled;
+  const ready = enabled ? !assistant?.busy && !assistant?.hydrating : preview;
+  const [question, setQuestion] = useState("");
+  const [sample, setSample] = useState<PreviewResult | null>(null);
 
-  function openQuestion(question?: string) {
-    if (!assistant) return;
-    assistant.setScope("portfolio");
-    if (question) {
+  function ask(input: string, source: "input" | "chip") {
+    const text = input.trim();
+    if (!text || !ready || !assistant) return;
+    if (enabled) {
+      assistant.setScope("portfolio");
       assistant.setLensOpen(false);
-      assistant.setDraft(question);
+      assistant.setDraft(text);
+      void assistant.submit(text, source, "ui", "portfolio");
+    } else {
+      const example = questions.find(
+        ({ text: q }) => q.toLowerCase() === text.toLowerCase(),
+      );
+      if (example) {
+        setSample({ answer: example.answer, links: [example] });
+      } else {
+        const links = findRelevantWork(
+          assistant.catalog,
+          text.slice(0, 1000),
+        ).slice(0, 2);
+        setSample({
+          answer: links.length
+            ? "Related work from the portfolio:"
+            : "No close match in this preview.",
+          links,
+        });
+      }
     }
-    assistant.open();
+    setQuestion("");
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    ask(question, "input");
   }
 
   return (
@@ -53,72 +100,79 @@ export default function HomePortfolioGuide({
       aria-labelledby="home-guide-title"
       className={styles.guide}
     >
-      <div className={styles.guideIntro}>
-        <p className={styles.guideKicker}>
-          <Compass size={16} aria-hidden="true" /> Portfolio Guide · AI
-        </p>
-        <h2 id="home-guide-title">Ask about the work.</h2>
-        <p>
-          Explore what I owned, how I led, or how my experience maps to a role.
-          The guide points you to the published work behind its answers.
-        </p>
-        {enabled ? (
-          <button
-            type="button"
-            className={styles.guideOpen}
-            aria-controls="portfolio-assistant-panel"
-            aria-expanded={assistant?.isOpen}
-            onClick={(event) => {
-              event.currentTarget.focus({ preventScroll: true });
-              openQuestion();
-            }}
-          >
-            Open the guide <ArrowUpRight size={16} aria-hidden="true" />
-          </button>
-        ) : (
-          <>
-            <Link
-              className={styles.guideOpen}
-              href={isPreview ? "https://www.danielnash.co/work" : "/work"}
-            >
-              {isPreview ? "Try the live guide" : "Browse case studies"}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-            {isPreview && (
-              <p className={styles.guideNote}>
-                Live chat is off in this preview. Find it under Explore with AI
-                on the live site.
-              </p>
-            )}
-          </>
-        )}
-      </div>
-      <div className={styles.guidePrompts}>
-        <p>{enabled ? "Start with a question" : "Read the related work"}</p>
-        <ul>
-          {questions.map(({ text, href }) => (
-            <li key={text}>
-              {enabled ? (
+      <p className={styles.guideKicker}>
+        <Compass size={16} aria-hidden="true" /> Portfolio Guide · AI
+      </p>
+      <h2 id="home-guide-title">Ask about my work.</h2>
+      {enabled || preview ? (
+        <>
+          <form className={styles.guideForm} onSubmit={handleSubmit}>
+            <label className="sr-only" htmlFor="home-guide-question">
+              Ask a question about Daniel’s work
+            </label>
+            <input
+              id="home-guide-question"
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              autoComplete="off"
+              data-private=""
+              maxLength={4000}
+              placeholder="What would you like to know?"
+              required
+            />
+            <button type="submit" disabled={!ready || !question.trim()}>
+              Ask <ArrowRight aria-hidden="true" size={17} />
+            </button>
+          </form>
+          <ul className={styles.guideChips} aria-label="Example questions">
+            {questions.map(({ text }) => (
+              <li key={text}>
                 <button
                   type="button"
-                  aria-controls="portfolio-assistant-panel"
-                  aria-expanded={assistant?.isOpen}
+                  disabled={!ready}
                   onClick={(event) => {
                     event.currentTarget.focus({ preventScroll: true });
-                    openQuestion(text);
+                    ask(text, "chip");
                   }}
                 >
-                  {text} <ArrowRight size={16} aria-hidden="true" />
+                  {text}
                 </button>
-              ) : (
-                <Link href={href}>
-                  {text} <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
+              </li>
+            ))}
+          </ul>
+          {preview && (
+            <>
+              <p className={styles.guideNotice}>
+                Preview: examples and local suggestions.{" "}
+                <Link href="https://www.danielnash.co/work">Try live AI</Link>
+              </p>
+              {sample && (
+                <div className={styles.guideSample} role="status">
+                  <p>{sample.answer}</p>
+                  {sample.links.map(({ title, href }) => (
+                    <Link key={href} href={href}>
+                      {title} <ArrowRight aria-hidden="true" size={14} />
+                    </Link>
+                  ))}
+                </div>
               )}
-            </li>
-          ))}
-        </ul>
-      </div>
+            </>
+          )}
+          <div className={styles.guideRole}>
+            {enabled &&
+            process.env.NEXT_PUBLIC_PORTFOLIO_ROLE_FIT_AI_ENABLED !==
+              "false" ? (
+              <PortfolioRoleAnalysis compact />
+            ) : (
+              <PortfolioRoleBrief compact />
+            )}
+          </div>
+        </>
+      ) : (
+        <Link href="/work">
+          Browse case studies <ArrowRight aria-hidden="true" size={16} />
+        </Link>
+      )}
     </section>
   );
 }

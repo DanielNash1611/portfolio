@@ -87,6 +87,7 @@ type AssistantContext = {
     message: string,
     source?: GuideInteractionSource,
     entryPoint?: GuideEntryPoint,
+    scopeOverride?: GuideScope,
   ) => Promise<AssistantResult>;
   retry: () => Promise<AssistantResult>;
   cancel: () => void;
@@ -372,6 +373,7 @@ export default function PortfolioAssistantProvider({
     input: string,
     source: GuideInteractionSource = "input",
     entryPoint: GuideEntryPoint = "ui",
+    scopeOverride?: GuideScope,
   ) {
     const question = input.trim();
     if (!question || question.length > 4000)
@@ -396,7 +398,7 @@ export default function PortfolioAssistantProvider({
         pageSlug: surface.slug,
         message: question,
         source,
-        scope,
+        scope: scopeOverride ?? scope,
         entryPoint,
         sessionSignals: {
           visitedPages: next.visitedPages,
