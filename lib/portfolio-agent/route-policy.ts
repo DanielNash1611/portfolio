@@ -1,4 +1,4 @@
-import type { GuideScope, PublicSurface } from "./types";
+import type { PublicSurface } from "./types";
 
 /** Human visitors can open the shared assistant on every site page. */
 export function portfolioAssistantAvailable(pathname: string) {
@@ -25,8 +25,6 @@ export function resolveAssistantSurface(
     surface,
     pageKnown: Boolean(current),
     viewTitle: path === "/experience" ? "Portfolio in motion" : surface.title,
-    defaultScope: (surface.kind === "collection" || !current
-      ? "portfolio"
-      : "page") as GuideScope,
+    defaultScope: "auto" as const,
   };
 }

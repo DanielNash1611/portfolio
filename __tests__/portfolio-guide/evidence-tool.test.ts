@@ -394,6 +394,7 @@ test("handler passes evidence config after opt-in when both vars are set", async
   assert.deepEqual(capturedEvidenceConfig, {
     apiUrl: "https://resume-customizer.example.com",
     apiKey: "test-evidence-key",
+    timeoutMs: 4_000,
   });
 });
 

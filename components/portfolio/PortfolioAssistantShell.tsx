@@ -462,7 +462,7 @@ export default function PortfolioAssistantShell() {
               </div>
               <div className="assistant-context">
                 <p title={assistant.surface.title}>
-                  {assistant.scope === "page"
+                  {assistant.scope !== "portfolio"
                     ? assistant.surface.title
                     : "Daniel Nash’s work"}
                 </p>
@@ -472,10 +472,11 @@ export default function PortfolioAssistantShell() {
                     value={assistant.scope}
                     onChange={(event) =>
                       assistant.setScope(
-                        event.target.value as "page" | "portfolio",
+                        event.target.value as "auto" | "page" | "portfolio",
                       )
                     }
                   >
+                    <option value="auto">Automatic</option>
                     <option
                       value="page"
                       disabled={
@@ -877,9 +878,11 @@ export default function PortfolioAssistantShell() {
                       }
                     }}
                     placeholder={
-                      assistant.scope === "page"
-                        ? "Ask about this page…"
-                        : "Ask about the portfolio…"
+                      assistant.scope === "auto"
+                        ? "Ask about Daniel’s work…"
+                        : assistant.scope === "page"
+                          ? "Ask about this page…"
+                          : "Ask about the portfolio…"
                     }
                     disabled={formFieldDisabled}
                   />

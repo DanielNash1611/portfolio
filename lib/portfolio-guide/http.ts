@@ -339,7 +339,7 @@ export async function handlePortfolioGuideRequest(
     const evidenceApiKey = dependencies.getEvidenceApiKey?.();
     const evidenceConfig =
       dependencies.getEvidenceEnabled?.() && evidenceApiUrl && evidenceApiKey
-        ? { apiUrl: evidenceApiUrl, apiKey: evidenceApiKey }
+        ? { apiUrl: evidenceApiUrl, apiKey: evidenceApiKey, timeoutMs: 4_000 }
         : undefined;
     const evidenceMock = dependencies.getEvidenceMockEnabled?.() ?? false;
 

@@ -4,7 +4,7 @@ import type {
   PageEvidenceHighlight,
 } from "@/lib/portfolio-guide/types";
 
-export type GuideScope = "page" | "portfolio";
+export type GuideScope = "auto" | "page" | "portfolio";
 export type GuideEntryPoint = "ui" | "webmcp";
 export type NavigationAction = { kind: "navigate"; slug: string };
 export type PublicSurface = Pick<

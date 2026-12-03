@@ -106,6 +106,7 @@ export type EvidenceToolInput = {
 export type EvidenceConfig = {
   apiUrl: string;
   apiKey: string;
+  timeoutMs?: number;
 };
 
 /**
@@ -450,7 +451,7 @@ export async function callEvidenceTool(
     signal: fetchSignal,
     timeoutSignal,
     cleanup,
-  } = withTimeoutSignal(EVIDENCE_FETCH_TIMEOUT_MS, signal);
+  } = withTimeoutSignal(config.timeoutMs ?? EVIDENCE_FETCH_TIMEOUT_MS, signal);
 
   let readingBody = false;
   try {

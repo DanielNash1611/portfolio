@@ -263,6 +263,26 @@ function namedPublicProductBlocks(request: CopilotRequest): ClaimBlock[] {
   }));
 }
 
+// Turn-specific proof blocks, not changes to the frozen embedding/JD corpora.
+function productPracticesProof(page: SourcePage): ClaimBlock[] {
+  if (page.slug !== "product-philosophy") return [];
+  const specs: Array<[string, string[]]> = [
+    ["prioritization", ["actions.0", "authoredSections.3.snippets.1"]],
+    ["practice-leadership", ["actions.0", "actions.1"]],
+    ["operating-value", ["outcomes.1"]],
+    ["framework-adoption", ["evidenceHighlights.2.detail"]],
+  ];
+  return specs.map<ClaimBlock>(([key, fields]) => ({
+      id: `product-philosophy:${key}`,
+      pageSlug: page.slug,
+      pageTitle: page.title,
+      kind: "evidence",
+      claims: fields.flatMap((ref) => field(page, ref)),
+      qualifications: [],
+      sourceRefs: fields.map((ref) => `${page.slug}.${ref}`),
+  })).filter((block) => block.claims.length > 0);
+}
+
 export function buildClaimInventory(
   request: CopilotRequest,
   supportingPages: SupportingPage[] = [],
@@ -300,7 +320,7 @@ export function buildClaimInventory(
     const page = getPageContextBySlug("digitalfusion");
     if (page) blocks.push(...pageClaimBlocks(page).filter((block) => block.id === digitalFusionBlock));
   }
-  blocks.push(...namedPublicProductBlocks(request));
+  blocks.push(...productPracticesProof(request.pageContext), ...namedPublicProductBlocks(request));
   for (const item of careerEvidence?.evidence ?? []) {
     if (
       item.visibility !== "public_safe" ||
@@ -446,7 +466,33 @@ export function claimSelectionPolicy(
   );
   const digitalFusionBlock = focusedDigitalFusionBlock(request);
   const digitalFusionProof = inventory.find((block) => block.id === digitalFusionBlock);
-  if (digitalFusionProof) {
+  // The adoption caveat belongs to one framework, not the rest of Daniel's work.
+  const philosophyQuestion = slug === "product-philosophy" && !ownershipComparison(request.message);
+  const philosophyKeys = philosophyQuestion
+    ? /\b(?:adopt\w*|executive (?:buy.in|approval|support))\b/i.test(request.message)
+      ? ["framework-adoption"]
+      : /\b(?:prioriti[sz]\w*|rice)\b/i.test(request.message)
+        ? ["prioritization", "operating-value"]
+        : !/\b(?:not proven|org chart|metrics|not establish|direct reports)\b/i.test(request.message) &&
+            /\b(?:leadership|how senior|what did daniel (?:do|own)|standardiz\w*|impact|value)\b/i.test(request.message)
+          ? ["practice-leadership", "operating-value"]
+          : []
+    : [];
+  if (philosophyKeys.length) {
+    blocks = philosophyKeys.flatMap((key) =>
+      current.filter((block) => block.id === `product-philosophy:${key}`));
+    // Supplemental enterprise/rollout evidence must never answer for the specific framework.
+    if (philosophyKeys[0] === "framework-adoption" || request.scope !== "portfolio") {
+      fallbackIds = blocks.map((block) => block.id);
+      minItems = maxItems = blocks.length;
+    } else {
+      const primaryIds = blocks.map((block) => block.id);
+      blocks = [...blocks, ...inventory.filter((block) => block.pageSlug !== slug && block.kind === "evidence")];
+      fallbackIds = primaryIds;
+      minItems = 2;
+    }
+    purpose = "product-practices-proof";
+  } else if (digitalFusionProof) {
     // Keep the requested business or billing proof adjacent to its boundary,
     // even on a question that also asks what Daniel built.
     blocks = [digitalFusionProof];

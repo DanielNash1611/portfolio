@@ -3,6 +3,7 @@ import { getGuideSurfaceContext, getPublicSurfaceCatalog } from "@/lib/portfolio
 import { findRelevantWork } from "@/lib/portfolio-agent/capabilities";
 import OpenAI from "openai";
 import { retrieveGuideSources } from "./retrieval";
+import { resolveQuestionScope } from "./search";
 import { getPortfolioGuideModel } from "@/lib/portfolio-guide/model";
 import { selectRecommendationsForPage } from "@/lib/portfolio-guide/context";
 import { getRelatedPages } from "@/lib/portfolio-guide/related";
@@ -222,11 +223,18 @@ export async function generatePortfolioGuideResponse(
   // precedence so localhost testing never hits a (possibly down) real endpoint.
   const evidenceEnabled = Boolean(evidenceConfig) || evidenceMock;
 
-  const routing = await routePortfolioQuestion(
-    request,
-    config.decisions,
-    signal,
-  );
+  const autoScope = request.scope === "auto" ? resolveQuestionScope(request) : undefined;
+  const autoPage = autoScope?.kind === "project" && autoScope.projectId
+    ? getGuideSurfaceContext(autoScope.projectId)
+    : undefined;
+  if (autoScope) request = {
+    ...request,
+    scope: autoScope.kind === "broad" ? "portfolio" : "page",
+    ...(autoPage ? { pageContext: autoPage } : {}),
+  };
+  const routing = autoScope
+    ? { status: "bypassed" as const, reason: "page_aware_scope", durationMs: 0, plan: undefined }
+    : await routePortfolioQuestion(request, config.decisions, signal);
   const fallbackPages = getRelatedPages(
     request.pageContext,
     request.portfolioContext,
@@ -258,7 +266,8 @@ export async function generatePortfolioGuideResponse(
       : await retrieveGuideSources(enrichedRequest, {
           apiKey,
           signal,
-          semantic: config.semanticSearch !== false,
+          semantic: config.semanticSearch !== false && !autoScope,
+          ...(autoScope ? { resolvedScope: autoScope } : {}),
           evidenceConfig,
         });
     enrichedRequest = {
@@ -273,11 +282,12 @@ export async function generatePortfolioGuideResponse(
     prefetchedEvidence = retrieval.careerEvidence;
     evidenceUnavailableReason = retrieval.evidenceUnavailableReason;
   }
-  if (!retrieval && routing.plan?.searchCareerEvidence) {
+  if (!retrieval && (routing.plan?.searchCareerEvidence || (autoScope && autoScope.kind !== "page" && evidenceEnabled))) {
     const payload = {
       query: request.message,
       currentPortfolioPage: request.pageContext.slug,
-      maxResults: routing.plan.depth === "deep" ? 5 : 3,
+      maxResults: routing.plan?.depth === "deep" ? 5 : 3,
+      ...(autoScope ? { questionScope: autoScope.kind, targetProjectId: autoScope.projectId } : {}),
     };
     const result = evidenceMock
       ? await runMockEvidence(payload)
@@ -395,7 +405,7 @@ export async function generatePortfolioGuideResponse(
   // First call: include only the allowlisted tools available for this request.
   type ResponsesCreateParams = Parameters<typeof client.responses.create>[0];
   const availableTools: NonNullable<ResponsesCreateParams["tools"]> = [];
-  if (!retrieval && evidenceEnabled && !prefetchedEvidence) {
+  if (!autoScope && !retrieval && evidenceEnabled && !prefetchedEvidence) {
     availableTools.push(SEARCH_CAREER_EVIDENCE_TOOL_DEFINITION);
   }
   if (conversationHistorySearch) {
@@ -773,17 +783,18 @@ export async function generatePortfolioGuideResponse(
           scope: retrieval.scope.kind,
         }
       : {}),
+    ...(autoScope && !retrieval ? { scope: autoScope.kind } : {}),
     resumeCustomizerEvidenceUsed,
     ...(evidenceUnavailableReason ? { evidenceUnavailableReason } : {}),
     ...(warnings.length > 0 ? { warnings } : {}),
   };
 
-  const citations = retrieval
+  const citations = retrieval || autoScope
     ? buildClaimInventory(
         enrichedRequest,
         supportingPages,
         prefetchedEvidence,
-        retrieval.blocks,
+        retrieval?.blocks,
       )
         .filter(
           (block) =>

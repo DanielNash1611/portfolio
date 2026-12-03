@@ -115,6 +115,7 @@ test("explicit endpoint opt-in passes the existing connection configuration", as
       assert.deepEqual(config.evidenceConfig, {
         apiUrl: "https://resume.test",
         apiKey: "synthetic-token",
+        timeoutMs: 4_000,
       });
       received = true;
       return {

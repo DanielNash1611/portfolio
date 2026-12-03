@@ -10,6 +10,7 @@ import {
   validIndex,
 } from "../search/hybrid";
 import type { CopilotRequest } from "./types";
+import { findNamedPublicProducts } from "./public-product-evidence";
 import { getNamedProjectIds } from "./project-references";
 export type QuestionScope = {
   kind: "page" | "project" | "broad";
@@ -23,6 +24,24 @@ export const PORTFOLIO_INDEX_PATH = resolve(
 export function resolveQuestionScope(request: CopilotRequest): QuestionScope {
   let query = request.message;
   if (request.scope === "portfolio") return { kind: "broad", query };
+  if (request.scope === "auto") {
+    const slug = request.pageContext.slug;
+    const page = { kind: "page", projectId: slug, query } as const;
+    const broad = { kind: "broad", query } as const;
+    if (/\b(?:whole portfolio|across (?:the|his|your) portfolio|elsewhere|other (?:projects?|examples?|work)|compare|career|background|job description)\b/i.test(query))
+      return broad;
+    if (/\b(?:this page|this work|this (?:essay|case|project)|here)\b/i.test(query))
+      return page;
+    const named = getNamedProjectIds(query);
+    if (named.length > 1) return broad;
+    if (named.length === 1 && named[0] !== slug)
+      return { kind: "project", projectId: named[0], query };
+    if (findNamedPublicProducts({ ...request, scope: "portfolio" }).some(({ surfaceSlug }) => surfaceSlug !== slug))
+      return broad;
+    if (["/", "/work", "/products", "/case-studies", "/thinking", "/creative"].includes(request.pageContext.href))
+      return broad;
+    return page;
+  }
   // Navigation and generator actions use the current page's authored path.
   // A role name or the words "AI platform" are not a request to change scope.
   if (

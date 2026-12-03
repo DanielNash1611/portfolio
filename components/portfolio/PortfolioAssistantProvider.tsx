@@ -32,6 +32,7 @@ import {
   findRelevantWork,
   getNavigationTarget,
 } from "@/lib/portfolio-agent/capabilities";
+import { resolveAssistantSurface } from "@/lib/portfolio-agent/route-policy";
 import { previewGuideAnswer } from "@/lib/portfolio-agent/preview-guide";
 import type {
   GuideEntryPoint,
@@ -141,14 +142,7 @@ export default function PortfolioAssistantProvider({
 }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const surface =
-    catalog.find(
-      (page) =>
-        page.href === pathname.replace(/\/$/, "") ||
-        (pathname === "/" && page.href === "/"),
-    ) ?? catalog.find((page) => page.slug === "site-home")!;
-  const pageKnown =
-    surface.href === pathname || surface.href === pathname.replace(/\/$/, "");
+  const { surface, pageKnown, defaultScope } = resolveAssistantSurface(pathname, catalog);
   const [isOpen, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [lensOpen, setLensOpen] = useState(false);
@@ -159,9 +153,7 @@ export default function PortfolioAssistantProvider({
   const scope =
     scopeChoice?.path === pathname
       ? scopeChoice.value
-      : surface.kind === "collection" || !pageKnown
-        ? "portfolio"
-        : "page";
+      : defaultScope;
   const [state, setState] = useState(createEmptyGuideSessionState);
   const stateRef = useRef(state);
   const [busy, setBusy] = useState(false);
