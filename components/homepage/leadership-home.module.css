@@ -34,14 +34,8 @@
   height: calc(var(--hero-depth) + 16rem);
   pointer-events: none;
   background:
-    linear-gradient(
-      90deg,
-      #f8f7f3 0%,
-      #f8f7f3e8 20%,
-      #f8f7f352 58%,
-      transparent 80%
-    ),
-    url("/images/experience/clarity-break.svg") center 51% / cover no-repeat;
+    linear-gradient(90deg, rgb(var(--studio-paper-rgb) / 0.3), transparent 62%),
+    url("/images/home/sunlight.png") center 51% / cover no-repeat;
 }
 
 .inset {
@@ -281,7 +275,7 @@
         #f8f7f32b 50%,
         transparent 82%
       ),
-      url("/images/experience/clarity-break.svg") 84% center / cover no-repeat;
+      url("/images/home/sunlight.png") 88% center / cover no-repeat;
   }
   .intro h1 {
     font-size: clamp(2.55rem, 10vw, 4.2rem);

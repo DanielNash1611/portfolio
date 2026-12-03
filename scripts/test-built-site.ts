@@ -62,9 +62,9 @@ async function main() {
     for (const proof of ["3-year", "Higher checkout conversion", "ChatGPT Enterprise licenses"]) {
       assert.ok(home.includes(proof), `Homepage shows ${proof}`);
     }
-    const artwork = await fetch(`${base}/images/experience/clarity-break.svg`);
+    const artwork = await fetch(`${base}/images/home/sunlight.png`);
     assert.equal(artwork.status, 200);
-    assert.match(artwork.headers.get("content-type") ?? "", /image\/svg\+xml/);
+    assert.match(artwork.headers.get("content-type") ?? "", /image\/png/);
     assert.doesNotMatch(home, /data-home-pacing=/);
     for (const path of ["/work", "/resume", "/work/contact-center-roadmap", "/experience"]) {
       assert.ok(home.includes(`href="${path}"`), `Homepage links to ${path}`);
