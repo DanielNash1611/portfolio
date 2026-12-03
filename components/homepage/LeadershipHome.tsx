@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import HomePortfolioGuide, { HomeGuideLink } from "./HomePortfolioGuide";
 import styles from "./leadership-home.module.css";
 
@@ -58,16 +58,6 @@ export default function LeadershipHome() {
               <HomeGuideLink />
             </div>
           </div>
-          <figure className={styles.art}>
-            <Image
-              src="/portraits/hero_square_photo-512.webp"
-              alt="Daniel Nash"
-              width={512}
-              height={512}
-              preload
-              className={styles.portrait}
-            />
-          </figure>
         </div>
       </section>
 
@@ -89,8 +79,8 @@ export default function LeadershipHome() {
                   href={story.href}
                   aria-label={`${story.link}: ${story.result} ${story.title}`}
                 >
-                  <span className={styles.result}>{story.result}</span>
                   <span className={styles.measure}>{story.title}</span>
+                  <span className={styles.result}>{story.result}</span>
                   <ArrowUpRight
                     className={styles.storyArrow}
                     size={19}
@@ -115,8 +105,18 @@ export default function LeadershipHome() {
       <HomePortfolioGuide isPreview={process.env.VERCEL_ENV === "preview"} />
 
       <section className={styles.studio} aria-labelledby="studio-title">
+        <figure className={styles.portraitFrame}>
+          <Image
+            src="/portraits/hero_square_photo-512.webp"
+            alt="Daniel Nash"
+            width={512}
+            height={512}
+            sizes="(max-width: 680px) 90vw, 320px"
+            className={styles.portrait}
+          />
+        </figure>
         <div>
-          <p className={styles.kicker}>Independent work</p>
+          <p className={styles.kicker}>About Daniel · Independent work</p>
           <h2 id="studio-title">I build outside of work, too.</h2>
           <p>
             I’m a composer and a builder. Tabletop Symphony brings live,
@@ -131,16 +131,18 @@ export default function LeadershipHome() {
               Explore Tabletop Symphony{" "}
               <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
+            <Link className={styles.textLink} href="/about">
+              About me <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
             <Link className={styles.textLink} href="/products">
               Browse products <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
+          <Link className={styles.textLink} href="/experience" prefetch={false}>
+            See the portfolio in motion{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-        <Link className={styles.motion} href="/experience" prefetch={false}>
-          <span className={styles.kicker}>Optional interactive tour</span>
-          <span>See the portfolio in motion</span>
-          <ArrowUpRight size={21} aria-hidden="true" />
-        </Link>
       </section>
     </div>
   );
