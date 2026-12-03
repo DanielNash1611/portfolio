@@ -10,13 +10,14 @@
   padding-block: 24px 20px;
 }
 .story-intro h1 {
+  font-family: var(--studio-display-font);
   font-size: clamp(42px, 4.5vw, 60px);
   line-height: 1.04;
   letter-spacing: -0.045em;
   margin-block: 12px 15px;
 }
 .story-intro h1 em {
-  color: #92503a;
+  color: var(--studio-accent);
   font-weight: 400;
 }
 .story-intro > div > p:last-child {
@@ -61,9 +62,9 @@
 }
 .story-note {
   text-align: left;
-  border: 1px solid #cfcbbb;
-  background: #eeeade;
-  color: #243e39;
+  border: 1px solid var(--studio-rule);
+  background: var(--studio-paper);
+  color: var(--studio-ink);
   padding: 16px 22px;
   transition:
     background 180ms,
@@ -71,13 +72,13 @@
     transform 180ms;
 }
 .story-note:hover {
-  border-color: #9a573c;
+  border-color: var(--studio-focus);
   transform: translateX(3px);
 }
 .story-note[aria-pressed="true"] {
-  background: #e8cfa0;
-  border-color: #9f704b;
-  box-shadow: inset 4px 0 #98513a;
+  background: var(--studio-mist);
+  border-color: var(--studio-focus);
+  box-shadow: inset 4px 0 var(--studio-accent);
 }
 .story-note > span {
   display: flex;

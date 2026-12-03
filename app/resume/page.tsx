@@ -57,7 +57,7 @@ const productSignals = [
 
 export default function ResumePage(): React.JSX.Element {
   return (
-    <Container className="space-y-12 pb-20 pt-8 md:space-y-16 md:pb-28">
+    <Container className="space-y-7 pb-20 pt-8 md:space-y-10 md:pb-28">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -69,23 +69,22 @@ export default function ResumePage(): React.JSX.Element {
       <PageHero
         eyebrow="Resume"
         title="Resume"
-        description="Two portfolio-ready resume variants, generated from a source-grounded AI resume system I built to map real experience to role-specific evidence."
-        metrics={[
-          { label: "Variants", value: "2 portfolio-ready" },
-          { label: "Built with", value: "ResumeCustomizer" },
-          { label: "Delivery", value: "Open or download PDF" },
-        ]}
+        description="Choose the Senior AI Product Manager or AI Product Leader résumé. Both are finalized PDFs built from the same source-grounded career evidence."
+        compact
       />
+
+      <p className="text-sm text-[color:var(--color-slate)]">
+        <strong>Senior AI Product Manager</strong>, Zimmer Biomet (contract
+        through Spectraforce).
+      </p>
 
       {/* Primary downloads — kept obvious and high on the page. */}
       <section aria-labelledby="resume-downloads" className="space-y-6">
-        <SectionHeader
-          eyebrow="Pick the right read"
-          title="Two resumes for evaluating Daniel"
-          description="Each is a finalized resume rendered from canonical structured content — not a template preview and not tailored to any single company."
-        />
-        <h2 id="resume-downloads" className="sr-only">
-          Resume downloads
+        <h2
+          id="resume-downloads"
+          className="studio-display text-2xl font-medium tracking-tight"
+        >
+          Résumé downloads
         </h2>
         <div className="grid gap-6 md:grid-cols-2">
           {resumeVariants.map((variant) => (
@@ -108,7 +107,7 @@ export default function ResumePage(): React.JSX.Element {
                   <FileText aria-hidden="true" className="h-3.5 w-3.5" />
                   Resume variant
                 </p>
-                <h3 className="font-serif text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-[color:var(--color-slate)]">
+                <h3 className="studio-display text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-[color:var(--color-slate)]">
                   {variant.title}
                 </h3>
                 <p className="text-base font-medium leading-7 text-[color:var(--color-teal)]">
@@ -123,23 +122,11 @@ export default function ResumePage(): React.JSX.Element {
                 {variant.bestFor}
               </p>
 
-              <ul className="mt-5 space-y-2 border-l-2 border-[color:var(--color-orange)] bg-[color:var(--color-background-soft)]/58 px-4 py-4 text-sm leading-6 text-[color:var(--color-slate)]/76">
-                {variant.focusAreas.map((area) => (
-                  <li key={area} className="flex gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[color:var(--color-orange)]"
-                    />
-                    <span>{area}</span>
-                  </li>
-                ))}
-              </ul>
-
               <div className="mt-auto flex flex-wrap gap-3 pt-6">
                 <a
                   href={`/resumes/${variant.filename}`}
                   download
-                  className="inline-flex items-center gap-2 border border-[color:var(--color-teal)] bg-[color:var(--color-teal)] px-5 py-3 text-sm font-bold text-[color:var(--color-cream)] transition hover:bg-[color:var(--color-orange)]"
+                  className="studio-button inline-flex items-center gap-2 border border-[color:var(--color-teal)] bg-[color:var(--color-teal)] px-5 py-3 text-sm font-bold text-[color:var(--color-cream)] transition hover:bg-[color:var(--color-orange)]"
                 >
                   <Download aria-hidden="true" className="h-4 w-4" />
                   {variant.ctaLabel}
@@ -153,94 +140,125 @@ export default function ResumePage(): React.JSX.Element {
                   Open PDF
                 </a>
               </div>
+              <details className="group/focus mt-4 border-t border-[color:var(--studio-line)]">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-[color:var(--studio-accent)] [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true">
+                    <span className="group-open/focus:hidden">+</span>
+                    <span className="hidden group-open/focus:inline">−</span>
+                  </span>
+                  What this résumé emphasizes
+                </summary>
+                <ul className="mb-2 space-y-2 border-l-2 border-[color:var(--color-orange)] bg-[color:var(--color-background-soft)]/58 px-4 py-4 text-sm leading-6 text-[color:var(--color-slate)]/76">
+                  {variant.focusAreas.map((area) => (
+                    <li key={area} className="flex gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[color:var(--color-orange)]"
+                      />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </article>
           ))}
         </div>
       </section>
 
-      {/* The product behind the resumes — prominent, not buried. */}
-      <section
-        aria-labelledby="resume-system"
-        className="relative overflow-hidden border-y border-white/8 bg-[color:var(--color-slate)] px-6 py-10 text-[color:var(--color-cream)] md:px-10 md:py-12"
+      {/* Optional detail keeps the résumé downloads primary. */}
+      <details
+        className="studio-disclosure scroll-mt-24"
+        suppressHydrationWarning
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(219,191,150,0.18),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(209,122,95,0.2),_transparent_44%)]"
-        />
-        <div className="relative space-y-8">
-          <SectionHeader
-            eyebrow="Built with ResumeCustomizer"
-            title="The AI product behind these resumes"
-            description="These resumes were generated with ResumeCustomizer, a product I built to solve my own job-search workflow: turning a large, source-audited career evidence base into role-specific, truthful, ATS-readable resumes."
-            invert
-          />
+        <summary>
+          <span>How I built ResumeCustomizer</span>
+        </summary>
+        <div className="studio-disclosure-content space-y-8">
+          <section
+            id="resume-system"
+            className="relative scroll-mt-24 overflow-hidden border-y border-white/8 bg-[color:var(--color-slate)] px-6 py-10 text-[color:var(--color-cream)] md:px-10 md:py-12"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(157,183,217,0.21),_transparent_38%)]"
+            />
+            <div className="relative space-y-8">
+              <SectionHeader
+                eyebrow="Built with ResumeCustomizer"
+                title="The AI product behind these resumes"
+                description="These resumes were generated with ResumeCustomizer, a product I built to solve my own job-search workflow: turning a large, source-audited career evidence base into role-specific, truthful, ATS-readable resumes."
+                invert
+              />
 
-          <p className="max-w-3xl text-base leading-7 text-[color:var(--color-cream)]/78">
-            ResumeCustomizer is an AI product system I built to make resume
-            tailoring evidence-based instead of vibes-based. It evaluates a
-            target role, selects the right positioning lane, maps source-backed
-            proof points to the job&apos;s hiring thesis, runs specialized
-            review agents, and renders a finalized PDF from canonical structured
-            resume JSON. The system is designed to prevent unsupported claims,
-            reduce overfitting to a single job description, and make the
-            strongest truthful evidence obvious within a 10-second skim.
-          </p>
+              <p className="max-w-3xl text-base leading-7 text-[color:var(--color-cream)]/78">
+                ResumeCustomizer is an AI product system I built to make resume
+                tailoring evidence-based instead of vibes-based. It evaluates a
+                target role, selects the right positioning lane, maps
+                source-backed proof points to the job&apos;s hiring thesis, runs
+                specialized review agents, and renders a finalized PDF from
+                canonical structured resume JSON. The system is designed to
+                prevent unsupported claims, reduce overfitting to a single job
+                description, and make the strongest truthful evidence obvious
+                within a 10-second skim.
+              </p>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-            <div className="space-y-4">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--color-cream)]/66">
-                What the system does
-              </h3>
-              <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                {resumeSystemCapabilities.map((capability) => (
-                  <li
-                    key={capability}
-                    className="flex gap-2 text-sm leading-6 text-[color:var(--color-cream)]/82"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[color:var(--color-orange)]"
-                    />
-                    <span>{capability}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+                <div className="space-y-4">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--color-cream)]/66">
+                    What the system does
+                  </h3>
+                  <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                    {resumeSystemCapabilities.map((capability) => (
+                      <li
+                        key={capability}
+                        className="flex gap-2 text-sm leading-6 text-[color:var(--color-cream)]/82"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[color:var(--color-orange)]"
+                        />
+                        <span>{capability}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-4 rounded-[1.5rem] border border-white/10 bg-white/5 p-6">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--color-cream)]/66">
+                    Product signals demonstrated
+                  </h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {productSignals.map((signal) => (
+                      <li
+                        key={signal}
+                        className="rounded-full border border-white/14 bg-white/8 px-3 py-1.5 text-xs font-medium text-[color:var(--color-cream)]/86"
+                      >
+                        {signal}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/products/ai-career-operating-system"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[color:var(--color-cream)] bg-[color:var(--color-cream)] px-5 py-3 text-sm font-semibold text-[color:var(--color-slate)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]"
+                >
+                  See the product case study
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/resume/generate"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-[color:var(--color-cream)] transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]"
+                >
+                  Try the live generator
+                </Link>
+              </div>
             </div>
-
-            <div className="space-y-4 rounded-[1.5rem] border border-white/10 bg-white/5 p-6">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--color-cream)]/66">
-                Product signals demonstrated
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {productSignals.map((signal) => (
-                  <li
-                    key={signal}
-                    className="rounded-full border border-white/14 bg-white/8 px-3 py-1.5 text-xs font-medium text-[color:var(--color-cream)]/86"
-                  >
-                    {signal}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link
-              href="/products/ai-career-operating-system"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[color:var(--color-cream)] bg-[color:var(--color-cream)] px-5 py-3 text-sm font-semibold text-[color:var(--color-slate)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]"
-            >
-              See the product case study
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/resume/generate"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-[color:var(--color-cream)] transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]"
-            >
-              Try the live generator
-            </Link>
-          </div>
+          </section>
         </div>
-      </section>
+      </details>
 
       <CTASection
         title="Need a specific version for a role?"

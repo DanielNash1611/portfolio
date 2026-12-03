@@ -4,14 +4,15 @@
 
 :root {
   color-scheme: light;
-  --color-teal: #173f3d;
-  --color-orange: #db6048;
-  --color-tan: #dfc495;
-  --color-cream: #f3eee4;
-  --color-background: #f3eee4;
-  --color-background-soft: #ebe3d6;
-  --color-slate: #142733;
-  --color-line: rgba(20, 39, 51, 0.17);
+  /* Compatibility names used by the existing articles and templates. */
+  --color-teal: var(--studio-accent);
+  --color-orange: var(--studio-focus);
+  --color-tan: var(--studio-sand);
+  --color-cream: var(--studio-paper);
+  --color-background: var(--studio-paper);
+  --color-background-soft: var(--studio-mist);
+  --color-slate: var(--studio-ink);
+  --color-line: var(--studio-line);
 }
 
 html {
@@ -22,10 +23,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-sans), system-ui, sans-serif;
   color: var(--color-slate);
-  background:
-    radial-gradient(rgba(20, 39, 51, 0.045) 0.65px, transparent 0.65px),
-    var(--color-background);
-  background-size: 8px 8px;
+  background: var(--studio-paper);
 }
 
 * {
@@ -38,7 +36,7 @@ a {
 }
 
 ::selection {
-  background: rgba(219, 96, 72, 0.24);
+  background: rgb(var(--studio-accent-rgb) / 0.2);
   color: var(--color-slate);
 }
 
@@ -102,7 +100,7 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0;
+    border-radius: var(--studio-control);
     background: var(--color-teal);
     color: var(--color-cream);
     padding: 0.8rem 1.2rem;
@@ -134,5 +132,16 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .motion-reveal {
     animation: none;
+  }
+}
+
+/* The glass header has a known height before hydration. */
+body:has([data-studio-navigation]) #main {
+  padding-top: var(--studio-home-header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-leadership-home]) {
+    scroll-behavior: auto;
   }
 }

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
+import "./studio-theme.css";
 import MainContainer from "@/components/MainContainer";
+import PageEndPortfolioGuide from "@/components/homepage/PageEndPortfolioGuide";
 import SEOReviews from "@/components/SEOReviews";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -91,15 +93,20 @@ export default function RootLayout({
         <PortfolioAssistantProvider
           catalog={getPublicSurfaceCatalog()}
           enabled={
+            process.env.VERCEL_ENV !== "preview" &&
             process.env.NEXT_PUBLIC_PORTFOLIO_ASSISTANT_ENABLED === "true"
           }
+          preview={process.env.VERCEL_ENV === "preview"}
           webmcpEnabled={
             process.env.NEXT_PUBLIC_PORTFOLIO_WEBMCP_ENABLED === "true"
           }
         >
           <div id="portfolio-site-content">
             <SiteHeader />
-            <MainContainer>{children}</MainContainer>
+            <MainContainer>
+              {children}
+              <PageEndPortfolioGuide />
+            </MainContainer>
             <SiteFooter />
             <FeedbackButton />
           </div>

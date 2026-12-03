@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useSystemHref } from "./SystemExperience";
 import { ArrowDown, Check, MessageSquare } from "lucide-react";
 import { BuildConversationDemo } from "./BuildConversationDemo";
@@ -26,8 +27,21 @@ export function SystemOverview() {
           </p>
         </div>
       </header>
-      <div className="system-wrap">
-        <BuildConversationDemo onTryIdea={() => router.push(workspaceHref)} />
+      <div className="system-wrap pb-16">
+        <Link
+          href={workspaceHref}
+          className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-[color:var(--studio-accent)] underline underline-offset-4"
+        >
+          Try it with your own idea
+        </Link>
+        <details className="studio-disclosure">
+          <summary>Watch the Gravity build, from idea to first MVP</summary>
+          <div className="studio-disclosure-content">
+            <BuildConversationDemo
+              onTryIdea={() => router.push(workspaceHref)}
+            />
+          </div>
+        </details>
       </div>
     </div>
   );

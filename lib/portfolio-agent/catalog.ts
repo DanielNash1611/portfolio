@@ -9,6 +9,7 @@ import {
   thinkingEntries,
   creativeEntries,
 } from "@/content/portfolio";
+import { selectedRecommendations } from "@/content/recommendations";
 import { systemChapters } from "@/content/product-system";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import {
@@ -163,6 +164,33 @@ function siteContexts(): PageContext[] {
           snippets: [section.body, ...(section.items ?? [])],
         })),
       ),
+    ),
+    sitePage(
+      "recommendations",
+      "/recommendations",
+      "Recommendations",
+      "Selected public recommendations from leaders, managers, and peers who worked directly with Daniel. Their accounts corroborate the work from a collaborator’s perspective.",
+      selectedRecommendations.map(({ topic, relationship, testimonial }) => ({
+        label: topic,
+        snippets: [
+          `${testimonial.name} (${relationship}): “${testimonial.short}”`,
+        ],
+      })),
+    ),
+    sitePage(
+      "compositions",
+      "/creative/compositions",
+      "Selected compositions",
+      creativeEntries.find(({ slug }) => slug === "compositions")?.summary ??
+        "Selected music and performance work by Daniel Nash.",
+      [
+        {
+          label: "Listen and read",
+          snippets: [
+            "The compositions page links to Daniel’s music site and selected written context.",
+          ],
+        },
+      ],
     ),
     sitePage(
       "sound-seeker",

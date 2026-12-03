@@ -1,0 +1,519 @@
+.home {
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  --paper: var(--studio-paper);
+  --rule: var(--studio-rule);
+  --gutter: clamp(1.15rem, 5vw, 4rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.inset,
+.work,
+.studio,
+.guide {
+  width: min(100% - 2 * var(--gutter), 73rem);
+  margin-inline: auto;
+}
+
+.sunlightScene {
+  position: relative;
+  isolation: isolate;
+  --hero-depth: clamp(30rem, 63svh, 42rem);
+  background: #f4f2ef;
+}
+
+.hero {
+  position: relative;
+}
+
+.heroArt {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(var(--hero-depth) + 16rem);
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(var(--studio-paper-rgb) / 0.3), transparent 62%),
+    url("/images/home/sunlight.webp") center 51% / cover no-repeat;
+}
+
+.inset {
+  min-height: var(--hero-depth);
+  display: grid;
+  align-content: center;
+  padding-block: 3.5rem 4.85rem;
+}
+
+.intro {
+  max-width: 43rem;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  font-family: var(--studio-display-font);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+.kicker {
+  color: #4a505a;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.55;
+}
+
+.kicker span {
+  margin-inline: 0.13em;
+}
+
+.intro h1 {
+  font-size: clamp(3.45rem, 5.6vw, 5.6rem);
+  line-height: 0.98;
+  text-wrap: balance;
+  margin-block: 0.85rem 1.2rem;
+}
+
+.lede {
+  max-width: 33rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.55vw, 1.17rem);
+  line-height: 1.52;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 1rem;
+  margin-top: 1.2rem;
+}
+
+.primary,
+.secondary,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.primary {
+  padding-inline: 0.93rem;
+  border-radius: var(--studio-control);
+  background: #212429;
+  color: #fff;
+}
+
+.primary:hover {
+  background: #3e4857;
+}
+.secondary:hover,
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.actions svg,
+.textLink svg {
+  flex: none;
+}
+
+.workSurface {
+  border-top: 1px solid rgb(var(--studio-paper-rgb) / 0.78);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--studio-paper-rgb) / 0.64),
+    rgb(var(--studio-paper-rgb) / 0.79) 74%,
+    var(--studio-paper)
+  );
+}
+
+.work {
+  padding-block: clamp(1.65rem, 4.4vw, 3.3rem) clamp(1.5rem, 3vw, 2.7rem);
+  scroll-margin-top: calc(var(--portfolio-header-height, 64px) + 16px);
+}
+
+.sectionHead h2,
+.studio h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.06;
+}
+
+.sectionHead {
+  margin-bottom: 1.1rem;
+}
+.stories {
+  border-top: 1px solid var(--rule);
+}
+
+.story {
+  position: relative;
+  display: grid;
+  gap: 0.36rem;
+  padding: 1.05rem 3.1rem 1.12rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.story:hover,
+.story:focus-within {
+  background: #fff7;
+}
+
+.storyLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.storyLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.storyLink:focus-visible::after {
+  outline: 2px solid #6c788e;
+  outline-offset: -2px;
+}
+
+.storyArrow {
+  color: var(--ink);
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  box-sizing: content-box;
+  padding: 0.41rem;
+  border: 1px solid #b9bcc3;
+  border-radius: 50%;
+}
+
+.story:hover .storyArrow,
+.story:focus-within .storyArrow {
+  background: #22262e;
+  color: white;
+  border-color: #22262e;
+}
+
+.result {
+  color: #3d475a;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.measure {
+  font-size: clamp(1.36rem, 2.55vw, 2.1rem);
+  line-height: 1.08;
+}
+
+.storyDetail,
+.productPractice,
+.studio p:not(.kicker) {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.52;
+}
+
+.productPractice {
+  padding-top: 0.82rem;
+}
+.productPractice .textLink {
+  margin-left: 0.1rem;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(1.15rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: 0.65rem clamp(3rem, 6vw, 5rem);
+}
+
+.portraitFrame {
+  width: min(100%, 20rem);
+  margin: 0;
+}
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.studio h2 {
+  margin: 0.48rem 0 0.7rem;
+}
+.studio p:not(.kicker) {
+  max-width: 34rem;
+}
+.studio .actions {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 680px) {
+  .sunlightScene {
+    --hero-depth: clamp(30rem, 72svh, 37rem);
+  }
+  .inset {
+    align-content: start;
+    padding-block: clamp(2.15rem, 6svh, 3.2rem) 4rem;
+  }
+  .heroArt {
+    background:
+      linear-gradient(
+        180deg,
+        #f8f7f3 1%,
+        #f8f7f3c2 22%,
+        #f8f7f32b 50%,
+        transparent 82%
+      ),
+      url("/images/home/sunlight.webp") 88% center / cover no-repeat;
+  }
+  .intro h1 {
+    font-size: clamp(2.55rem, 10vw, 4.2rem);
+    text-wrap: initial;
+  }
+  .intro .kicker {
+    font-size: 0.63rem;
+    letter-spacing: 0.09em;
+  }
+  .actions {
+    gap: 0.16rem 0.85rem;
+  }
+  .story {
+    padding-right: 2.7rem;
+  }
+  .storyLink {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.23rem;
+  }
+  .result {
+    font-size: 1.02rem;
+  }
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portraitFrame {
+    width: 100%;
+    max-width: none;
+  }
+  .portrait {
+    aspect-ratio: 1.28;
+    object-position: center 38%;
+  }
+}
+
+/* A viewport-pinned paint layer without scroll listeners or mobile
+   background-attachment quirks. The moving hero clips the artwork. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (clip-path: inset(0)) {
+    .sunlightScene {
+      clip-path: inset(0);
+    }
+
+    .heroArt {
+      position: fixed;
+      inset: var(--studio-home-header-height) 0 0;
+      height: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .workSurface {
+    background: var(--studio-paper);
+  }
+}
+
+@media (forced-colors: active) {
+  .workSurface {
+    border-color: CanvasText;
+  }
+}
+
+.guide {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  margin-block: 0.45rem clamp(2.4rem, 5vw, 4.25rem);
+  padding: clamp(1.05rem, 3.5vw, 2.7rem);
+  scroll-margin-top: calc(var(--portfolio-header-height, 64px) + 16px);
+  border: 1px solid #d4d6dd;
+  border-radius: clamp(0.95rem, 2.2vw, 1.55rem);
+  background: var(--studio-glass-surface);
+  box-shadow:
+    var(--studio-glint),
+    inset 0 0 0 3px #ffffff50,
+    var(--studio-soft-shadow);
+  color: var(--ink);
+}
+
+.articleGuide {
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  width: 100%;
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .guide {
+    background: #f3f4f6;
+  }
+}
+
+@media (forced-colors: active) {
+  .guide {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+.guideKicker {
+  display: flex;
+  align-items: center;
+  gap: 0.53rem;
+  color: #505966;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+
+.guide h2 {
+  margin-block: 0.42rem 0.83rem;
+  font-size: clamp(1.9rem, 3.8vw, 3.05rem);
+  line-height: 1.03;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.guideForm {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  width: min(100%, 47rem);
+  padding: 0.3rem;
+  border-radius: 0.82rem;
+  border: 1px solid #bfc3c8;
+  background: #fff;
+  color: #233443;
+}
+
+.guideForm input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 0.55rem;
+  border-radius: 0.45rem;
+  font-size: 1rem;
+}
+
+.guideForm input::placeholder {
+  color: #4e5c69;
+}
+
+.guideForm button {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+  border-radius: 0.58rem;
+  background: #263745;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.guideForm button[aria-disabled="true"] {
+  opacity: 0.72;
+}
+
+.guideForm button:not([aria-disabled="true"]):hover {
+  background: #425b6e;
+}
+
+.guideChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.33rem 0.55rem;
+  margin-block: 0.54rem;
+}
+
+.guideChips button {
+  min-height: 44px;
+  padding: 0.52rem 0.68rem;
+  border: 1px solid #c2c5c7;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.guideChips button:not([aria-disabled="true"]):hover {
+  background: #e5e8ee;
+  border-color: #505966;
+}
+
+.guideChips button[aria-disabled="true"] {
+  opacity: 0.65;
+}
+
+.guideNotice {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.guideNotice a,
+.guideSample a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.guideSample {
+  display: grid;
+  gap: 0.44rem;
+  max-width: 47rem;
+  padding: 0.8rem 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.guideSample :is(a, svg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.guideRole {
+  width: min(100%, 47rem);
+  color: #1d2936;
+}
+
+.guideRole > :global(.assistant-role-brief) {
+  margin-block: 0.62rem 0;
+}
+
+.guideRole > :global(.assistant-role-brief:not([open])) {
+  width: fit-content;
+  border-color: #c2c5c7;
+  background: transparent;
+  color: var(--ink);
+}
+
+.guide :is(button, a, input, summary):focus-visible {
+  outline: 2px solid #b88746;
+  outline-offset: 2px;
+}

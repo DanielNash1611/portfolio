@@ -50,7 +50,7 @@ function RecommendationQuote({
       id={id}
       aria-labelledby={`${id}-topic`}
     >
-      <h2 className={styles.topic} id={`${id}-topic`}>
+      <h2 className={featured ? styles.topic : "sr-only"} id={`${id}-topic`}>
         {topic}
       </h2>
       <figure>
@@ -128,10 +128,22 @@ export default function RecommendationsPage() {
         </nav>
         <div className={styles.recommendations}>
           {otherRecommendations.map((recommendation) => (
-            <RecommendationQuote
+            <details
               key={recommendation.testimonial.id}
-              recommendation={recommendation}
-            />
+              className="studio-disclosure"
+            >
+              <summary>
+                <span className={styles.summaryText}>
+                  <span>{recommendation.topic}</span>
+                  <span className={styles.summaryByline}>
+                    {recommendation.testimonial.name}
+                  </span>
+                </span>
+              </summary>
+              <div className="studio-disclosure-content">
+                <RecommendationQuote recommendation={recommendation} />
+              </div>
+            </details>
           ))}
         </div>
       </Container>

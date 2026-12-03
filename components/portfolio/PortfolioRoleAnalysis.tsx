@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { FileText } from "lucide-react";
 import PortfolioEvidenceVisuals from "./PortfolioEvidenceVisuals";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   MAX_ROLE_FIT_LENGTH,
   type RoleEvidence,
@@ -55,7 +56,12 @@ const priorityText = {
   responsibility: "Responsibility",
 };
 
-export default function PortfolioRoleAnalysis() {
+export default function PortfolioRoleAnalysis({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  const id = useId();
   const field = useRef<HTMLTextAreaElement>(null);
   const pending = useRef<AbortController | null>(null);
   const results = useRef<HTMLElement>(null);
@@ -126,11 +132,16 @@ export default function PortfolioRoleAnalysis() {
       }}
     >
       <summary>
+        {compact && <FileText size={16} aria-hidden="true" />}
         <span>
-          <strong>Analyze fit with AI</strong>
-          <small>
-            Compare the role with Daniel’s skills, work and recommendations
-          </small>
+          <strong>
+            {compact ? "Compare a job description" : "Analyze fit with AI"}
+          </strong>
+          {!compact && (
+            <small>
+              Compare the role with Daniel’s skills, work and recommendations
+            </small>
+          )}
         </span>
       </summary>
       <form
@@ -138,21 +149,24 @@ export default function PortfolioRoleAnalysis() {
         onSubmit={analyze}
         autoComplete="off"
       >
-        <label htmlFor="portfolio-role-fit-jd">
+        <label htmlFor={`portfolio-role-fit-jd-${id}`}>
           Public job description or role requirements
         </label>
         <textarea
           ref={field}
-          id="portfolio-role-fit-jd"
+          id={`portfolio-role-fit-jd-${id}`}
           rows={5}
           required
           maxLength={MAX_ROLE_FIT_LENGTH}
-          aria-describedby="portfolio-role-fit-disclosure"
+          aria-describedby={`portfolio-role-fit-disclosure-${id}`}
           autoComplete="off"
           spellCheck={false}
           data-private=""
         />
-        <p id="portfolio-role-fit-disclosure" className="assistant-muted">
+        <p
+          id={`portfolio-role-fit-disclosure-${id}`}
+          className="assistant-muted"
+        >
           Analyze sends the job text to OpenAI. It isn’t added to portfolio
           chat, analytics or saved by this site. Don’t paste confidential or
           personal details.
@@ -197,9 +211,15 @@ export default function PortfolioRoleAnalysis() {
           {report.requirements.map((row) => (
             <div key={row.quote}>
               <h4>{statusText[row.status]}</h4>
-              {row.assessment && <p className="assistant-fit-note">{row.assessment}</p>}
-              <p className="assistant-muted">{priorityText[row.priority]}: “{row.quote}”</p>
-              <PortfolioEvidenceVisuals links={row.evidence.map((item) => item.href)} />
+              {row.assessment && (
+                <p className="assistant-fit-note">{row.assessment}</p>
+              )}
+              <p className="assistant-muted">
+                {priorityText[row.priority]}: “{row.quote}”
+              </p>
+              <PortfolioEvidenceVisuals
+                links={row.evidence.map((item) => item.href)}
+              />
               {!!row.evidence.length && (
                 <ul>
                   {row.evidence.map((item) => (

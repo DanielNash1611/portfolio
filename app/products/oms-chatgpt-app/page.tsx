@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import OmsFlagship from "@/components/overnight-enterprise/OmsFlagship";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import { getProductEntry } from "@/content/portfolio";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 const entry = getProductEntry("oms-chatgpt-app");
-const pageContext = getPageContextByPath("/products/oms-chatgpt-app");
-const portfolioContext = getPortfolioContext();
 
 const whatItDoes = [
   "Retrieve order details through natural language",
@@ -75,14 +68,6 @@ export default function OmsChatGptAppPage(): React.JSX.Element {
     <OmsFlagship
       screens={prototypeScreens}
       prototypeHref={primaryAction?.href ?? "https://omschatgptapp.vercel.app/"}
-      assistant={
-        pageContext ? (
-          <PortfolioGuide
-            pageContext={pageContext}
-            portfolioContext={portfolioContext}
-          />
-        ) : undefined
-      }
     >
       <details open>
         <summary>My role and the product boundary</summary>

@@ -1,9 +1,9 @@
 .roadmap {
-  --ink: #1b302e;
-  --pine: #142f2c;
-  --paper: #f8f5ec;
-  --rust: #8c3529;
-  --line: #867f6b52;
+  --ink: var(--studio-ink);
+  --pine: var(--studio-ink);
+  --paper: var(--studio-paper);
+  --rust: var(--studio-accent);
+  --line: var(--studio-line);
   background: var(--paper);
   color: var(--ink);
   font-size: 1.04rem;
@@ -20,8 +20,8 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(2rem, 5vw, 5rem) 0 clamp(3rem, 7vw, 7rem);
-  background: var(--pine);
-  color: var(--paper);
+  background: var(--studio-glass-surface);
+  color: var(--studio-ink);
 }
 
 .hero::before {
@@ -29,10 +29,11 @@
   z-index: -1;
   inset: 0 0 0 37%;
   background:
-    linear-gradient(90deg, var(--pine), transparent 68%),
+    linear-gradient(90deg, var(--studio-paper), transparent 68%),
     url("/images/contact-center-roadmap/roadmap-rings.svg") center right / cover
       no-repeat;
-  opacity: 0.6;
+  filter: grayscale(1);
+  opacity: 0.12;
   content: "";
 }
 
@@ -50,11 +51,11 @@
 }
 
 .back {
-  color: #e4ddcd;
+  color: var(--studio-muted);
 }
 .heroLink {
   margin-top: 1rem;
-  color: #f1cb90;
+  color: var(--studio-accent);
 }
 .textLink {
   color: var(--rust);
@@ -70,7 +71,7 @@
 
 .hero .eyebrow {
   margin-top: clamp(2rem, 5vw, 4rem);
-  color: #f1cb90;
+  color: var(--studio-accent);
 }
 
 .roadmap h1,
@@ -78,7 +79,7 @@
 .roadmap h3,
 .roadmap h4,
 .turningPoint blockquote {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-weight: 500;
   line-height: 1.08;
   text-wrap: balance;
@@ -93,7 +94,7 @@
 
 .opening {
   max-width: 58ch;
-  color: #f5ecdc;
+  color: var(--studio-muted);
   font-size: clamp(1.02rem, 1.65vw, 1.24rem);
 }
 
@@ -213,14 +214,14 @@
 }
 
 .evidence dt {
-  color: #485951;
+  color: var(--studio-muted);
   font-size: 0.88rem;
   font-weight: 650;
 }
 .evidence dd {
   margin: 0;
   color: var(--rust);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(2.4rem, 5.2vw, 4.6rem);
   line-height: 1.15;
 }
@@ -244,7 +245,7 @@
 }
 .recommendation blockquote {
   margin: 0;
-  color: #46534c;
+  color: var(--studio-muted);
   font-style: italic;
 }
 .recommendation figcaption {
@@ -265,7 +266,7 @@
   scroll-margin-top: calc(var(--portfolio-header-height, 61px) + 1rem);
   margin: 2rem 0;
   padding: clamp(0.8rem, 3vw, 2.1rem);
-  background: #eee9db;
+  background: var(--studio-mist);
   border: 1px solid #d4cebc;
 }
 
@@ -324,7 +325,7 @@
 }
 
 .exhibitTab:hover {
-  background: #dfe5d9;
+  background: var(--studio-mist);
 }
 .exhibitTab:has(input:checked) {
   background: var(--pine);
@@ -345,12 +346,12 @@
 .exhibitSticky {
   position: sticky;
   top: calc(var(--portfolio-header-height, 61px) + 0.6rem);
-  background: #eee9db;
+  background: var(--studio-mist);
 }
 
 .scrollHint {
   margin-bottom: 0.6rem;
-  color: #45534b;
+  color: var(--studio-muted);
   font-size: 0.79rem;
 }
 
@@ -408,15 +409,15 @@
   min-height: 1.5rem;
 }
 .map :global(.experience-system-node[data-new="true"]) {
-  background: #dfc495;
+  background: var(--studio-sand);
 }
 
 .featureTimeline {
   margin: 1.6rem 0 0;
   padding: clamp(0.75rem, 3.25vw, 2rem);
   border: 1px solid #b8bfbb;
-  background: #e9ece9;
-  color: #31433f;
+  background: var(--studio-mist);
+  color: var(--studio-ink);
 }
 
 .timeline {
@@ -455,7 +456,7 @@
 .timeline small {
   display: block;
   margin-top: 0.15rem;
-  color: #4c5d57;
+  color: var(--studio-muted);
   font-size: 0.85em;
   font-weight: 400;
 }
@@ -469,7 +470,7 @@
   display: block;
   height: 0.7rem;
   border-radius: 2px;
-  background: #4b6b60;
+  background: var(--studio-accent);
   transform-origin: left;
 }
 
@@ -491,7 +492,7 @@
 }
 
 .caption {
-  color: #49554d;
+  color: var(--studio-muted);
   font-size: 0.8rem;
   line-height: 1.5;
 }
@@ -527,7 +528,7 @@
   }
   .hero::before {
     left: 22%;
-    opacity: 0.28;
+    opacity: 0.11;
   }
   .exhibitPanel {
     grid-template-columns: minmax(0, 1fr);
@@ -550,4 +551,31 @@
   .evidence {
     gap: 0.9rem;
   }
+}
+
+.quickProof {
+  margin-top: 1.4rem;
+  color: var(--studio-muted);
+}
+
+.quickProof > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+}
+
+.quickProof dt {
+  order: 1;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.quickProof dd {
+  color: var(--studio-ink);
+  font-family: var(--studio-display-font);
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }

@@ -7,9 +7,10 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/content/portfolio";
 import Container from "@/components/site/Container";
+import homeNav from "./home-nav.module.css";
 
 export default function SiteHeader(): React.JSX.Element {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -25,13 +26,90 @@ export default function SiteHeader(): React.JSX.Element {
     setMobileOpen(false);
   }, [pathname]);
 
+  const studioNavigation =
+    pathname === "/" ||
+    [
+      "/about",
+      "/contact",
+      "/recommendations",
+      "/product-system",
+      "/thinking",
+      "/creative",
+    ].includes(pathname) ||
+    /^\/(?:work|products|case-studies|resume)(?:\/|$)/.test(pathname) ||
+    pathname === "/thinking/product-philosophy" ||
+    pathname === "/creative/tabletop-symphony";
+
+  if (studioNavigation) {
+    return (
+      <header
+        data-site-header="true"
+        data-studio-navigation
+        className={homeNav.header}
+        data-scrolled={scrolled ? "true" : "false"}
+      >
+        <div className="mx-auto flex h-16 w-[calc(100%-2rem)] max-w-[73rem] items-center justify-between gap-2 sm:w-[calc(100%-3rem)] sm:gap-4">
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={homeNav.brand}
+          >
+            Daniel Nash
+          </Link>
+          <nav
+            aria-label="Primary navigation"
+            className={homeNav.lens}
+            data-home-glass
+          >
+            <Link
+              href="/work"
+              className={homeNav.item}
+              aria-current={
+                pathname === "/work"
+                  ? "page"
+                  : /^\/(?:work|case-studies)(?:\/|$)/.test(pathname)
+                    ? "location"
+                    : undefined
+              }
+            >
+              Work
+            </Link>
+            <Link
+              href="/about"
+              className={homeNav.item}
+              aria-current={pathname === "/about" ? "page" : undefined}
+            >
+              About
+            </Link>
+            <Link
+              href="/resume"
+              className={homeNav.item}
+              aria-current={
+                pathname === "/resume"
+                  ? "page"
+                  : pathname.startsWith("/resume/")
+                    ? "location"
+                    : undefined
+              }
+            >
+              Résumé
+            </Link>
+          </nav>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header
       data-site-header="true"
       className={clsx(
         "fixed inset-x-0 top-0 z-50 border-b border-[color:var(--color-slate)]/14 transition duration-300",
         scrolled
-          ? "bg-[rgba(247,245,242,0.94)] backdrop-blur-md"
+          ? "bg-[rgb(var(--studio-paper-rgb)/0.94)] backdrop-blur-md"
           : "bg-[color:var(--color-background)]",
       )}
     >
@@ -45,7 +123,7 @@ export default function SiteHeader(): React.JSX.Element {
             href="/"
             className="flex shrink-0 items-center border-r border-[color:var(--color-slate)]/14 py-4 pr-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--color-orange)] md:pr-8"
           >
-            <span className="font-serif text-xl font-medium tracking-[-0.035em] text-[color:var(--color-slate)]">
+            <span className="studio-display text-xl font-medium tracking-[-0.035em] text-[color:var(--color-slate)]">
               Daniel Nash
             </span>
             <span className="ml-3 hidden text-[9px] font-bold uppercase tracking-[0.2em] text-[color:var(--color-teal)]/62 sm:inline">

@@ -40,7 +40,7 @@ export default function SectionHeader({
       ) : null}
       <h2
         className={clsx(
-          "max-w-[18ch] text-balance font-serif text-3xl font-medium leading-[1.02] tracking-[-0.04em] md:text-5xl",
+          "max-w-[18ch] text-balance studio-display text-3xl font-medium leading-[1.02] tracking-[-0.04em] md:text-5xl",
           invert
             ? "text-[color:var(--color-cream)]"
             : "text-[color:var(--color-slate)]",

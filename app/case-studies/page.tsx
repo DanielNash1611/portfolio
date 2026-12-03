@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Container from "@/components/site/Container";
-import LibraryNav from "@/components/products/LibraryNav";
-import ProjectBook from "@/components/products/ProjectBook";
+import DisclosureHashScope from "@/components/site/DisclosureHashScope";
+import { CatalogCards, CatalogFrame } from "@/components/products/Catalog";
 import { strategyBooks, leadershipBooks } from "./collections";
-import type { StudyBook } from "@/content/book-pages";
-import shelf from "@/app/products/library.module.css";
-import styles from "./index.module.css";
+import styles from "@/app/products/library.module.css";
 
 export const metadata: Metadata = {
   title: "Case Studies",
@@ -15,79 +12,74 @@ export const metadata: Metadata = {
     "Read case studies about product decisions, research, and measured outcomes.",
 };
 
-function Books({
-  books,
-  featured = false,
-}: {
-  books: StudyBook[];
-  featured?: boolean;
-}) {
-  return books.map(({ item, pages, worked }, index) => (
-    <ProjectBook
-      key={item.href}
-      item={item}
-      pages={pages}
-      worked={worked}
-      edition={index + 1}
-      featured={index === 0}
-      showQuestion={featured && index === 0}
-    />
-  ));
-}
+const groups = [
+  {
+    id: "product-leadership",
+    title: "More product leadership cases",
+    studies: leadershipBooks.slice(2),
+  },
+  {
+    id: "strategy-and-discovery",
+    title: "Strategy & discovery",
+    studies: strategyBooks,
+  },
+  {
+    id: "study-index",
+    title: "Study index",
+    studies: [...leadershipBooks, ...strategyBooks],
+  },
+];
 
 export default function CaseStudiesPage() {
   return (
-    <div className={shelf.library}>
-      <LibraryNav current="case-studies" />
-      <header className={shelf.hero}>
-        <Container className={styles.readingRoom}>
-          <div className={shelf.heading}>
-            <h1>
-              Case <em>studies</em>
-            </h1>
-            <p className={styles.intro}>
-              How I made product decisions, what informed them, and what
-              happened afterward.
-            </p>
-          </div>
-          <div
-            className={`${shelf.shelf} ${styles.caseShelf}`}
-            aria-label="Case study bookshelf"
-          >
-            <Books books={leadershipBooks} featured />
-          </div>
-        </Container>
-      </header>
-      <Container>
-        <div className={shelf.bays}>
-          <section
-            className={shelf.section}
-            aria-label="Strategy and discovery"
-          >
-            <h2>Strategy &amp; discovery</h2>
-            <div className={shelf.shelf}>
-              <Books books={strategyBooks} />
-            </div>
-          </section>
-        </div>
-      </Container>
-      <Container className={styles.catalog}>
-        <h2>Study index</h2>
-        <ul>
-          {[...leadershipBooks, ...strategyBooks].map(({ item, indexText }) => (
-            <li key={item.href}>
-              <Link href={item.href}>
-                <span className={styles.title}>{item.title}</span>
-                <span>{indexText}</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </li>
+    <CatalogFrame
+      variant="case-studies"
+      title="Case studies"
+      intro="How I made product decisions, what informed them, and what happened afterward."
+      browseLabel="Browse cases"
+    >
+      <section
+        className={styles.catalogFeatured}
+        aria-labelledby="featured-cases"
+      >
+        <h2 id="featured-cases">Start here</h2>
+        <CatalogCards
+          items={leadershipBooks.slice(0, 2).map(({ item }) => item)}
+        />
+      </section>
+      <div id="browse" className={styles.catalogBrowse}>
+        <h2>Explore more cases</h2>
+        <DisclosureHashScope className={styles.disclosureBays}>
+          {groups.map(({ id, title, studies }) => (
+            <details
+              className="studio-disclosure"
+              key={id}
+              suppressHydrationWarning
+            >
+              <summary>
+                <span>
+                  {title}
+                  <span className={styles.shelfCount}>
+                    {studies.length} cases
+                  </span>
+                </span>
+              </summary>
+              <div className="studio-disclosure-content" id={id}>
+                <CatalogCards items={studies.map(({ item }) => item)} />
+              </div>
+            </details>
           ))}
-        </ul>
-        <Link href="/products" className={shelf.workLink}>
-          Browse products &amp; experiments <ArrowUpRight size={16} />
+        </DisclosureHashScope>
+      </div>
+      <nav
+        aria-label="Related collections"
+        className={styles.relatedCollections}
+      >
+        <Link href="/products" className={styles.workLink}>
+          Browse products &amp; experiments{" "}
+          <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
-      </Container>
-    </div>
+      </nav>
+    </CatalogFrame>
   );
 }

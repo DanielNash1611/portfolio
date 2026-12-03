@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x1=".25" y1="0" x2=".9" y2="1">
+      <stop stop-color="#f8f7f3"/><stop offset=".48" stop-color="#efedef"/><stop offset="1" stop-color="#d9dbe2"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1=".54" y1="0" x2=".86" y2="1">
+      <stop stop-color="#bbc3d3"/><stop offset=".4" stop-color="#8797b0"/><stop offset=".76" stop-color="#a8b3c4"/><stop offset="1" stop-color="#d7dbe3"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".3" y1="0" x2=".9" y2="1">
+      <stop stop-color="#d5d8e2" stop-opacity=".18"/><stop offset=".57" stop-color="#bbc5d7"/><stop offset="1" stop-color="#e5e5ec" stop-opacity=".78"/>
+    </linearGradient>
+    <radialGradient id="wash" cx=".72" cy=".51" r=".62">
+      <stop stop-color="#fff8e7" stop-opacity=".96"/><stop offset=".48" stop-color="#faf0df" stop-opacity=".49"/><stop offset="1" stop-color="#f8f7f3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1=".7" x2="1" y2=".1">
+      <stop stop-color="#fff3db" stop-opacity="0"/><stop offset=".48" stop-color="#fff7e9" stop-opacity=".68"/><stop offset=".76" stop-color="#fffdf5"/><stop offset="1" stop-color="#fffdf5" stop-opacity=".35"/>
+    </linearGradient>
+    <filter id="haze" x="-.24" y="-.3" width="1.48" height="1.6"><feGaussianBlur stdDeviation="37"/></filter>
+    <filter id="rim" x="-.12" y="-.22" width="1.24" height="1.44"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1100v760H0z"/>
+  <path fill="url(#wash)" d="M0 0h1100v760H0z"/>
+  <path d="M1152 142C981 199 901 221 785 311c-124 95-190 207-332 304C292 725 157 752-37 774h1189Z" fill="url(#cloud)" opacity=".48" filter="url(#haze)"/>
+  <path d="M1152 231c-155 34-233 65-350 154-139 105-189 199-341 273C286 744 108 755-48 770h1200Z" fill="url(#cloud)" opacity=".87"/>
+  <path d="M-38 802c236-31 392-70 549-163 131-77 188-166 298-247 118-88 217-120 343-145l-7-67c-143 36-252 91-368 185-117 94-175 180-318 267-172 106-323 124-497 156Z" fill="url(#light)" opacity=".88" filter="url(#haze)"/>
+  <path d="M28 783c225-28 361-77 481-148 136-80 181-160 295-247 111-85 205-118 343-148" fill="none" stroke="url(#light)" stroke-width="10" filter="url(#rim)"/>
+  <path d="M1160 495c-162-2-285 35-417 112-104 61-218 114-426 171h843Z" fill="url(#fold)" filter="url(#haze)"/>
+</svg>

@@ -1,11 +1,5 @@
 import TabletopStory from "@/components/overnight-creative/TabletopStory";
-import tabletopStyles from "@/components/overnight-creative/tabletop-story.module.css";
 import ArtifactExplorer from "@/components/overnight-creative/ArtifactExplorer";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 import {
   tabletopPublicBoundary,
   tabletopProcessSteps,
@@ -66,31 +60,27 @@ export const metadata: Metadata = {
 };
 
 export default function TabletopSymphonyPage(): React.JSX.Element {
-  const pageContext = getPageContextByPath("/creative/tabletop-symphony");
-  const portfolioContext = getPortfolioContext();
   return (
-    <div className="overflow-clip bg-[#07111d] text-[#f4ebdd]">
+    <div className="overflow-clip bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
       <TabletopStory />
-      <details id="tabletop-full-detail" className={tabletopStyles.fullDetail}>
-        <summary>Full product idea, process, and design artifacts</summary>
-        <section className="bg-[color:var(--color-background)] px-5 py-8 sm:px-6 md:px-8 md:py-10">
-          <div className="mx-auto max-w-[1280px]">
-            {pageContext ? (
-              <PortfolioGuide
-                pageContext={pageContext}
-                portfolioContext={portfolioContext}
-              />
-            ) : null}
-          </div>
-        </section>
+      <details
+        id="tabletop-full-detail"
+        className="studio-disclosure mx-auto my-7 w-[calc(100%-2.5rem)] max-w-[87.5rem] scroll-mt-24"
+        suppressHydrationWarning
+      >
+        <summary>
+          <span>
+            Open the full process, alpha evidence, and design artifacts
+          </span>
+        </summary>
 
-        <section className="bg-[#f4ebdd] text-[#111827]">
+        <section className="bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
           <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-6 md:px-8 md:py-28 lg:grid-cols-[minmax(280px,0.66fr)_minmax(0,1.34fr)] lg:gap-24">
             <MotionReveal>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8b681f]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-accent)]">
                 The product idea
               </p>
-              <h2 className="mt-5 max-w-[10ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+              <h2 className="mt-5 max-w-[10ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                 Music should follow the room.
               </h2>
             </MotionReveal>
@@ -114,7 +104,7 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
                     key={principle.title}
                     className="grid gap-2 border-b border-[#111827]/14 py-5 sm:grid-cols-[180px_1fr] sm:gap-8"
                   >
-                    <dt className="font-serif text-xl tracking-[-0.02em]">
+                    <dt className="studio-display text-xl tracking-[-0.02em]">
                       {principle.title}
                     </dt>
                     <dd className="text-sm leading-6 text-[#111827]/60">
@@ -129,15 +119,15 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
 
         <section
           id="process"
-          className="scroll-mt-24 border-y border-[#d6a84f]/16 bg-[#0d1726]"
+          className="scroll-mt-24 border-y border-[color:var(--studio-line)] bg-[color:var(--studio-ink)] text-[color:var(--studio-paper)]"
         >
           <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
             <MotionReveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d6a84f]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-sand)]">
                   Creating it
                 </p>
-                <h2 className="mt-5 max-w-[11ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+                <h2 className="mt-5 max-w-[11ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                   From an attention problem to a working companion.
                 </h2>
               </div>
@@ -155,7 +145,7 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
                   key={step.number}
                   className="grid gap-5 border-b border-[#f4ebdd]/20 py-8 md:grid-cols-[.8fr_1.2fr]"
                 >
-                  <h3 className="font-serif text-2xl">
+                  <h3 className="studio-display text-2xl">
                     {step.number} / {step.title}
                   </h3>
                   <p className="text-base leading-8 text-[#f4ebdd]/75">
@@ -167,14 +157,14 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="bg-[#f4ebdd] text-[#111827]">
+        <section className="bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
           <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
             <MotionReveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8b681f]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-accent)]">
                   The working alpha
                 </p>
-                <h2 className="mt-5 max-w-[10ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+                <h2 className="mt-5 max-w-[10ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                   Built for the edge of the table.
                 </h2>
               </div>
@@ -226,13 +216,13 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="border-y border-[#d6a84f]/16 bg-[#07111d]">
+        <section className="border-y border-[color:var(--studio-line)] bg-[color:var(--studio-ink)] text-[color:var(--studio-paper)]">
           <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
             <MotionReveal className="max-w-3xl">
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d6a84f]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-sand)]">
                 The emotional language
               </p>
-              <h2 className="mt-5 max-w-[12ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+              <h2 className="mt-5 max-w-[12ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                 Three states. One continuous story.
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[#f4ebdd]/60 md:text-lg">
@@ -255,14 +245,14 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="bg-[#e7dbc9] text-[#111827]">
+        <section className="bg-[color:var(--studio-mist)] text-[color:var(--studio-ink)]">
           <div className="mx-auto max-w-[1380px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
             <MotionReveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8b681f]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-accent)]">
                   Concept to product
                 </p>
-                <h2 className="mt-5 max-w-[9ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+                <h2 className="mt-5 max-w-[9ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                   A north star, not a specification.
                 </h2>
               </div>
@@ -312,7 +302,7 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
 
                 <div className="mt-10 grid gap-8 border-t border-[#111827]/16 pt-8 sm:grid-cols-2">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8b681f]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--studio-accent)]">
                       Kept
                     </p>
                     <p className="mt-3 text-sm leading-7 text-[#111827]/62">
@@ -321,7 +311,7 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8b681f]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[color:var(--studio-accent)]">
                       Changed
                     </p>
                     <p className="mt-3 text-sm leading-7 text-[#111827]/62">
@@ -335,14 +325,14 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="border-y border-[#d6a84f]/16 bg-[#0d1726]">
+        <section className="border-y border-[color:var(--studio-line)] bg-[color:var(--studio-ink)] text-[color:var(--studio-paper)]">
           <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-6 md:px-8 md:py-28">
             <MotionReveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d6a84f]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-sand)]">
                   Design system
                 </p>
-                <h2 className="mt-5 max-w-[10ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+                <h2 className="mt-5 max-w-[10ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                   Craft documented as a system.
                 </h2>
               </div>
@@ -374,13 +364,13 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
           </div>
         </section>
 
-        <section className="bg-[#f4ebdd] text-[#111827]">
+        <section className="bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
           <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-6 md:px-8 md:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
             <MotionReveal>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8b681f]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-accent)]">
                 The public boundary
               </p>
-              <h2 className="mt-5 max-w-[10ch] font-serif text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
+              <h2 className="mt-5 max-w-[10ch] studio-display text-4xl leading-[0.96] tracking-[-0.04em] md:text-6xl">
                 Enough to show the work. Not the playbook.
               </h2>
             </MotionReveal>

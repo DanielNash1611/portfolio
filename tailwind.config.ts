@@ -24,11 +24,11 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          teal: "#2C4F52",
-          orange: "#D17A5F",
-          tan: "#DBBF96",
-          cream: "#F2E3D5",
-          slate: "#3A3D40",
+          teal: "rgb(var(--studio-accent-rgb) / <alpha-value>)",
+          orange: "rgb(var(--studio-focus-rgb) / <alpha-value>)",
+          tan: "rgb(var(--studio-sand-rgb) / <alpha-value>)",
+          cream: "rgb(var(--studio-paper-rgb) / <alpha-value>)",
+          slate: "rgb(var(--studio-ink-rgb) / <alpha-value>)",
         },
       },
       fontFamily: {
@@ -50,10 +50,11 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        soft: "0 20px 45px rgba(44, 79, 82, 0.15)",
+        soft: "var(--studio-soft-shadow)",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(160deg, #F2E3D5 0%, #DBBF96 100%)",
+        "brand-gradient":
+          "linear-gradient(160deg, var(--studio-paper), var(--studio-mist))",
       },
     },
   },

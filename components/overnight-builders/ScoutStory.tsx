@@ -2,16 +2,10 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { ProductEntry } from "@/content/portfolio";
 import MediaFrame from "@/components/site/MediaFrame";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 import ScoutEvidenceNarrative from "./ScoutEvidenceNarrative";
 import "./scout-flagship.css";
 
 export default function ScoutStory({ entry }: { entry: ProductEntry }) {
-  const context = getPageContextByPath(entry.href);
   return (
     <div className="scout-flagship">
       <header className="scout-opening">
@@ -215,14 +209,6 @@ export default function ScoutStory({ entry }: { entry: ProductEntry }) {
           </details>
         </div>
       </section>
-      {context && (
-        <section className="scout-guide">
-          <PortfolioGuide
-            pageContext={context}
-            portfolioContext={getPortfolioContext()}
-          />
-        </section>
-      )}
       <footer className="scout-closing">
         <p className="scout-kicker">Continue the conversation</p>
         <h2>

@@ -16,8 +16,8 @@ function CTAAction({
   primary: boolean;
 }): React.JSX.Element {
   const className = primary
-    ? "inline-flex items-center justify-center whitespace-nowrap border border-[color:var(--color-cream)] bg-[color:var(--color-cream)] px-5 py-3 text-sm font-bold text-[color:var(--color-slate)] transition hover:bg-[#e6a286] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]"
-    : "inline-flex items-center justify-center whitespace-nowrap border border-white/24 bg-transparent px-5 py-3 text-sm font-bold text-[color:var(--color-cream)] transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]";
+    ? "studio-button inline-flex items-center justify-center whitespace-nowrap border border-[color:var(--color-cream)] bg-[color:var(--color-cream)] px-5 py-3 text-sm font-bold text-[color:var(--color-slate)] transition hover:bg-[#e6a286] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]"
+    : "studio-button inline-flex items-center justify-center whitespace-nowrap border border-white/24 bg-transparent px-5 py-3 text-sm font-bold text-[color:var(--color-cream)] transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-slate)]";
 
   if (action.external) {
     return (
@@ -56,7 +56,7 @@ export default function CTASection({
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#e6a286]">
             Contact
           </p>
-          <h2 className="max-w-[18ch] text-balance font-serif text-3xl font-medium leading-[1.02] tracking-[-0.04em] md:text-5xl">
+          <h2 className="max-w-[18ch] text-balance studio-display text-3xl font-medium leading-[1.02] tracking-[-0.04em] md:text-5xl">
             {title}
           </h2>
           <p className="max-w-2xl text-base leading-7 text-[color:var(--color-cream)]/78 md:text-lg">

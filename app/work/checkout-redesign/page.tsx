@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CheckoutFlagship from "@/components/overnight-cases/CheckoutFlagship";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import MediaFrame from "@/components/site/MediaFrame";
 import TestimonialsSection from "@/components/site/TestimonialsSection";
 import { getWorkEntry } from "@/content/portfolio";
@@ -16,15 +15,9 @@ import {
   checkoutUsabilityCards,
   checkoutUsabilityQuotes,
 } from "@/content/checkout-page-content";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 const entry = getWorkEntry("checkout-redesign");
 const matt = getSelectedRecommendation("matt-winick");
-const pageContext = getPageContextByPath("/work/checkout-redesign");
-const portfolioContext = getPortfolioContext();
 export const metadata: Metadata = {
   title: "Checkout Redesign",
   description:
@@ -38,14 +31,6 @@ export default function CheckoutRedesignPage(): React.JSX.Element {
       role={entry.role}
       company={entry.company}
       timeframe={entry.timeframe}
-      guide={
-        pageContext ? (
-          <PortfolioGuide
-            pageContext={pageContext}
-            portfolioContext={portfolioContext}
-          />
-        ) : null
-      }
     >
       <details className="cf-source-detail">
         <summary>

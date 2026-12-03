@@ -146,10 +146,8 @@ const Worksheet = memo(WorksheetBody);
 
 export default function JpdFlagship({
   children,
-  guide,
 }: {
   children: ReactNode;
-  guide: ReactNode;
 }) {
   const caseRoot = useCaseHashDetails();
   const track = useRef<HTMLDivElement>(null);
@@ -478,7 +476,6 @@ export default function JpdFlagship({
           <br />
           <em>Inspect the evidence.</em>
         </h2>
-        <div className="jpf-guide">{guide}</div>
         {children}
       </section>
       <footer className="jpf-close">

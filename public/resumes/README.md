@@ -6,6 +6,8 @@ ResumeCustomizer from a canonical `final-resume.json` (finalized renderer path):
 - `daniel-nash-senior-ai-product-manager.pdf` — Senior AI Product Manager / Applied AI Products & Agentic Workflows
 - `daniel-nash-ai-product-leader.pdf` — AI Product Leader / Enterprise AI Transformation
 
+Both portfolio-ready downloads use the approved Senior AI Product Manager display title for the Zimmer Biomet entry. The contract attribution, dates, and the rest of the approved content are unchanged.
+
 Legacy files (retained only for the portfolio guide's existing download links in
 `data/positioning.ts`; not shown on the /resume page):
 

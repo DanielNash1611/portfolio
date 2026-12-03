@@ -32,6 +32,7 @@ import {
   findRelevantWork,
   getNavigationTarget,
 } from "@/lib/portfolio-agent/capabilities";
+import { previewGuideAnswer } from "@/lib/portfolio-agent/preview-guide";
 import type {
   GuideEntryPoint,
   GuideScope,
@@ -57,11 +58,11 @@ type TurnSnapshot = {
   request: PortfolioGuideTurnRequest;
   path: string;
   page: PublicSurface;
-  draft: string;
   revision: number;
 };
 type AssistantContext = {
   enabled: boolean;
+  preview: boolean;
   webmcpEnabled: boolean;
   catalog: PublicSurface[];
   surface: PublicSurface;
@@ -79,6 +80,7 @@ type AssistantContext = {
   messages: GuideConversationMessage[];
   busy: boolean;
   answering: boolean;
+  pendingQuestion: string | null;
   hydrating: boolean;
   error: string | null;
   warning: string | null;
@@ -87,6 +89,7 @@ type AssistantContext = {
     message: string,
     source?: GuideInteractionSource,
     entryPoint?: GuideEntryPoint,
+    scopeOverride?: GuideScope,
   ) => Promise<AssistantResult>;
   retry: () => Promise<AssistantResult>;
   cancel: () => void;
@@ -127,11 +130,13 @@ export default function PortfolioAssistantProvider({
   children,
   catalog,
   enabled,
+  preview = false,
   webmcpEnabled,
 }: {
   children: ReactNode;
   catalog: PublicSurface[];
   enabled: boolean;
+  preview?: boolean;
   webmcpEnabled: boolean;
 }) {
   const pathname = usePathname() ?? "/";
@@ -161,6 +166,7 @@ export default function PortfolioAssistantProvider({
   const stateRef = useRef(state);
   const [busy, setBusy] = useState(false);
   const [answering, setAnswering] = useState(false);
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   const [hydrating, setHydrating] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
@@ -179,10 +185,13 @@ export default function PortfolioAssistantProvider({
     if (pathRef.current !== pathname) revision.current += 1;
     pathRef.current = pathname;
   }, [pathname]);
-  const commit = useCallback((next: GuideSessionState) => {
-    stateRef.current = writeGuideSessionState(next);
-    setState(stateRef.current);
-  }, []);
+  const commit = useCallback(
+    (next: GuideSessionState) => {
+      stateRef.current = preview ? next : writeGuideSessionState(next);
+      setState(stateRef.current);
+    },
+    [preview],
+  );
   const open = useCallback((lens = false) => {
     setOpen(true);
     if (lens) setLensOpen(true);
@@ -290,6 +299,10 @@ export default function PortfolioAssistantProvider({
     const controller = new AbortController();
     active.current = controller;
     setAnswering(true);
+    setPendingQuestion(snapshot.request.message);
+    setDraft((current) =>
+      current.trim() === snapshot.request.message ? "" : current,
+    );
     last.current = snapshot;
     setOpen(true);
     setBusy(true);
@@ -329,7 +342,6 @@ export default function PortfolioAssistantProvider({
       }
       setPersistence(result.persistenceStatus ?? "disabled");
       setWarning(result.persistenceWarning ?? null);
-      setDraft((current) => (current === snapshot.draft ? "" : current));
       if (
         result.action &&
         canApplyNavigation({
@@ -359,11 +371,15 @@ export default function PortfolioAssistantProvider({
           ? cause.message
           : "The assistant could not answer right now.";
       setError(detail);
+      setDraft((current) =>
+        current.trim() ? current : snapshot.request.message,
+      );
       return { error: detail };
     } finally {
       operation.current = false;
       active.current = null;
       setAnswering(false);
+      setPendingQuestion(null);
       setBusy(false);
     }
   }
@@ -372,12 +388,38 @@ export default function PortfolioAssistantProvider({
     input: string,
     source: GuideInteractionSource = "input",
     entryPoint: GuideEntryPoint = "ui",
+    scopeOverride?: GuideScope,
   ) {
     const question = input.trim();
     if (!question || question.length > 4000)
       return { error: "Enter a question between 1 and 4,000 characters." };
     if (operation.current || hydrating)
       return { error: "Please wait for the current operation to finish." };
+    if (preview) {
+      if (entryPoint !== "ui")
+        return { error: "Preview chat is for visitors only." };
+      const result = previewGuideAnswer(
+        catalog,
+        surface,
+        question,
+        scopeOverride ?? scope,
+      );
+      const turnId = id();
+      commit(
+        appendSiteWideConversationMessages(stateRef.current, [
+          message("user", question, surface, turnId),
+          message("assistant", result.answer, surface, turnId, {
+            relatedPages: result.relatedPages,
+            suggestedFollowUps: result.suggestedFollowUps,
+          }),
+        ]),
+      );
+      setDraft("");
+      setError(null);
+      setOpen(true);
+      return result;
+    }
+    if (!enabled) return { error: "Chat is unavailable." };
     if (entryPoint === "webmcp") setDraft(input);
     let next = recordQuestion(stateRef.current, question);
     if (source !== "input") next = recordPromptClick(next, question);
@@ -389,14 +431,13 @@ export default function PortfolioAssistantProvider({
     return perform({
       path: pathname,
       page: surface,
-      draft: input,
       revision: revision.current,
       request: {
         clientTurnId: id(),
         pageSlug: surface.slug,
         message: question,
         source,
-        scope,
+        scope: scopeOverride ?? scope,
         entryPoint,
         sessionSignals: {
           visitedPages: next.visitedPages,
@@ -433,6 +474,7 @@ export default function PortfolioAssistantProvider({
     );
     // Keep an agent-invoked form mounted until respondWith resolves.
     if (!keepEditorOpen) setLensOpen(false);
+    if (preview) return { intent, recommendations };
     operation.current = true;
     setBusy(true);
     try {
@@ -455,6 +497,12 @@ export default function PortfolioAssistantProvider({
 
   async function reset(remove = false) {
     if (operation.current || hydrating) return;
+    if (preview) {
+      commit(createEmptyGuideSessionState());
+      setDraft("");
+      setError(null);
+      return;
+    }
     operation.current = true;
     setBusy(true);
     setError(null);
@@ -488,7 +536,8 @@ export default function PortfolioAssistantProvider({
     <Context.Provider
       value={{
         enabled,
-        webmcpEnabled,
+        preview,
+        webmcpEnabled: enabled && webmcpEnabled,
         catalog,
         surface,
         pageKnown,
@@ -505,6 +554,7 @@ export default function PortfolioAssistantProvider({
         messages: getSiteWideConversation(state),
         busy,
         answering,
+        pendingQuestion,
         hydrating,
         error,
         warning,
