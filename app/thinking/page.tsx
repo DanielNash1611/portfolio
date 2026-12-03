@@ -36,7 +36,7 @@ export default function ThinkingPage(): React.JSX.Element {
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#dec29d]">
             The field guide
           </p>
-          <h2 className="mt-5 font-serif text-4xl leading-tight tracking-[-0.04em]">
+          <h2 className="mt-5 studio-display text-4xl leading-tight tracking-[-0.04em]">
             Product Operating System
           </h2>
           <p className="mt-4 text-sm leading-7 text-[#e1e3d7]">

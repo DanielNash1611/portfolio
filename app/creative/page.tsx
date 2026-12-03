@@ -46,7 +46,7 @@ export default function CreativePage(): React.JSX.Element {
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--color-orange)]">
                   {entry.eyebrow}
                 </p>
-                <h2 className="mt-4 max-w-[17ch] font-serif text-3xl font-medium leading-[1.04] tracking-[-0.035em] text-[color:var(--color-slate)] md:text-4xl">
+                <h2 className="mt-4 max-w-[17ch] studio-display text-3xl font-medium leading-[1.04] tracking-[-0.035em] text-[color:var(--color-slate)] md:text-4xl">
                   {entry.title}
                 </h2>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-[color:var(--color-slate)]/68">

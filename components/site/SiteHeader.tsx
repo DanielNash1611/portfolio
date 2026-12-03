@@ -28,7 +28,14 @@ export default function SiteHeader(): React.JSX.Element {
 
   const studioNavigation =
     pathname === "/" ||
-    pathname === "/about" ||
+    [
+      "/about",
+      "/contact",
+      "/recommendations",
+      "/product-system",
+      "/thinking",
+      "/creative",
+    ].includes(pathname) ||
     /^\/(?:work|products|case-studies|resume)(?:\/|$)/.test(pathname) ||
     pathname === "/thinking/product-philosophy" ||
     pathname === "/creative/tabletop-symphony";
