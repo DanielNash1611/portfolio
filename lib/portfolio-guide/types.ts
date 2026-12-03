@@ -232,6 +232,9 @@ export type GuideCitation = {
   kind: "portfolio" | "approved_career";
 };
 export type EvidenceMetadata = {
+  publicAnswerId?: string;
+  /** Server time to the first visible stage, excluding durable turn admission. */
+  firstAnswerLatencyMs?: number;
   retrievedEvidenceIds?: string[];
   retrievalMode?: string;
   careerRetrievalMode?: string;

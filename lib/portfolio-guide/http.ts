@@ -1,3 +1,4 @@
+import { findPublicQuickAnswer } from "./public-answer-bank";
 import { randomUUID } from "node:crypto";
 import { getNavigationResponse } from "@/lib/portfolio-agent/navigation";
 import { buildPortfolioGuidePromptContext } from "@/lib/portfolio-guide/prompt";
@@ -291,7 +292,8 @@ export async function handlePortfolioGuideRequest(
   );
 
   const navigation = payload.scope ? getNavigationResponse(payload) : null;
-  if (!apiKey && !navigation) {
+  const quick = !navigation ? findPublicQuickAnswer(payload) : undefined;
+  if (!apiKey && !navigation && !quick) {
     await safeFinishLog(
       dependencies.logger,
       {
@@ -343,12 +345,38 @@ export async function handlePortfolioGuideRequest(
         ? { apiUrl: evidenceApiUrl, apiKey: evidenceApiKey, timeoutMs: 4_000 }
         : undefined;
     const evidenceMock = dependencies.getEvidenceMockEnabled?.() ?? false;
+    const augmentQuick = !!(quick?.searchDeeper && dependencies.onFirstAnswer && apiKey && (evidenceConfig || evidenceMock));
+    if (quick && !augmentQuick) {
+      const elapsed = dependencies.now() - startedAt;
+      const result = { ...quick.response, evidenceMeta: { ...quick.response.evidenceMeta!, firstAnswerLatencyMs: elapsed } };
+      await safeFinishLog(
+        dependencies.logger,
+        {
+          requestId,
+          model: "reviewed-public-answer",
+          status: "answered",
+          latencyMs: elapsed,
+          answer: result.answer,
+          answerLength: result.answer.length,
+          responsePayload: result,
+          evidenceMetadata: result.evidenceMeta,
+          promptSnapshot: { pageTitle: payload.pageContext.title, publicAnswerId: quick.id },
+        },
+        dependencies.logWarning,
+      );
+      return { status: 200, body: result };
+    }
 
+    let firstAnswerLatencyMs: number | undefined;
     const generation = await dependencies.generateResponse(payload, {
       apiKey: apiKey!,
       model,
       signal: dependencies.signal,
-      onFirstAnswer: dependencies.onFirstAnswer,
+      onFirstAnswer: dependencies.onFirstAnswer ? (first) => {
+        firstAnswerLatencyMs = dependencies.now() - startedAt;
+        dependencies.onFirstAnswer?.(first);
+      } : undefined,
+      quickAnswer: quick,
       evidenceConfig,
       evidenceMock,
       hybridSearch: dependencies.getHybridSearchEnabled?.() ?? false,
@@ -362,6 +390,8 @@ export async function handlePortfolioGuideRequest(
       ? dependencies.buildPromptContext(payload, generation.relatedPages)
       : null;
     const elapsedMs = dependencies.now() - startedAt;
+    if (generation.response.evidenceMeta && firstAnswerLatencyMs !== undefined)
+      generation.response.evidenceMeta = { ...generation.response.evidenceMeta, firstAnswerLatencyMs };
 
     await safeFinishLog(
       dependencies.logger,

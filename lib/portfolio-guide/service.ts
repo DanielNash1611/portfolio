@@ -1,3 +1,4 @@
+import type { PublicQuickAnswer } from "./public-answer-bank";
 import { getPublicProductRecord } from "./public-product-evidence";
 import { getGuideSurfaceContext, getPublicSurfaceCatalog } from "@/lib/portfolio-agent/catalog";
 import { findRelevantWork } from "@/lib/portfolio-agent/capabilities";
@@ -65,6 +66,7 @@ export type PortfolioGuideServiceConfig = {
   evidenceConfig?: EvidenceConfig;
   /** Public chat progress only; legacy JSON and tools still resolve once. */
   onFirstAnswer?: (answer: CopilotResponse) => void;
+  quickAnswer?: PublicQuickAnswer;
   hybridSearch?: boolean;
   semanticSearch?: boolean;
   /** In-process deterministic replay; never exposed as an HTTP request option. */
@@ -218,6 +220,7 @@ export async function generatePortfolioGuideResponse(
     signal,
     evidenceConfig: configuredEvidence,
     onFirstAnswer,
+    quickAnswer,
     evidenceMock: configuredMock = false,
     conversationHistorySearch,
   } = config;
@@ -247,6 +250,7 @@ export async function generatePortfolioGuideResponse(
   const parallelLookup = onFirstAnswer && progressiveScope && (configuredEvidence || configuredMock)
     ? startProgressiveCareerLookup(request, progressiveScope, configuredEvidence, configuredMock, signal)
     : undefined;
+  if (parallelLookup && quickAnswer) onFirstAnswer?.(quickAnswer.response);
   const routing = autoScope
     ? { status: "bypassed" as const, reason: "page_aware_scope", durationMs: 0, plan: undefined }
     : await routePortfolioQuestion(request, config.decisions, signal);
@@ -275,7 +279,7 @@ export async function generatePortfolioGuideResponse(
   const warnings: string[] = [];
   let prefetchedEvidence: EvidenceSearchResponse | undefined;
   let retrieval: Awaited<ReturnType<typeof retrieveGuideSources>> | undefined;
-  if (config.hybridSearch) {
+  if (config.hybridSearch && !quickAnswer) {
     retrieval = config.retrieveSources
       ? await config.retrieveSources(enrichedRequest)
       : await retrieveGuideSources(enrichedRequest, {
@@ -523,7 +527,9 @@ export async function generatePortfolioGuideResponse(
 
   let firstResponse: unknown;
   try {
-    firstResponse = await runModelCall("initial", firstCallParams, onFirstAnswer ? 14_000 : undefined);
+    firstResponse = quickAnswer
+      ? { output_text: '{"blockIds":[]}' }
+      : await runModelCall("initial", firstCallParams, onFirstAnswer ? 14_000 : undefined);
   } catch (error) {
     signal?.throwIfAborted();
     if (!parallelLookup) throw error;
@@ -811,6 +817,7 @@ export async function generatePortfolioGuideResponse(
       : {}),
     ...(autoScope && !retrieval ? { scope: autoScope.kind } : {}),
     resumeCustomizerEvidenceUsed,
+    ...(quickAnswer ? { publicAnswerId: quickAnswer.id } : {}),
     ...(evidenceUnavailableReason ? { evidenceUnavailableReason } : {}),
     ...(warnings.length > 0 ? { warnings } : {}),
   };
@@ -843,23 +850,25 @@ export async function generatePortfolioGuideResponse(
             : getGuideSurfaceContext(block.pageSlug)?.href,
         }))
     : undefined;
-  const finalCopilotResponse: CopilotResponse = {
-    ...guardedResponse,
-    answer:
-      finalized.answer +
-      (retrieval?.qualificationGap
-        ? `\n\nThe retrieved public evidence does not establish the requested ${retrieval.qualificationGap} qualification.`
-        : ""),
-    ...(evidenceUsed ? { evidenceUsed } : {}),
-    evidenceMeta,
-    ...(citations
-      ? { citations, usedEvidenceIds: citations.map((c) => c.sourceId) }
-      : {}),
-  };
+  const finalCopilotResponse: CopilotResponse = quickAnswer
+    ? { ...quickAnswer.response, evidenceMeta }
+    : {
+        ...guardedResponse,
+        answer:
+          finalized.answer +
+          (retrieval?.qualificationGap
+            ? `\n\nThe retrieved public evidence does not establish the requested ${retrieval.qualificationGap} qualification.`
+            : ""),
+        ...(evidenceUsed ? { evidenceUsed } : {}),
+        evidenceMeta,
+        ...(citations
+          ? { citations, usedEvidenceIds: citations.map((c) => c.sourceId) }
+          : {}),
+      };
 
   if (parallelLookup) {
     // Primary generation never waits on the lookup. Both share the turn's cancellation.
-    onFirstAnswer?.(finalCopilotResponse);
+    if (!quickAnswer) onFirstAnswer?.(finalCopilotResponse);
     const lookup = await parallelLookup;
     signal?.throwIfAborted();
     if (lookup.ok) {
