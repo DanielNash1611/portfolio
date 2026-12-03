@@ -29,14 +29,14 @@ export default function SiteFooter(): React.JSX.Element {
     );
   }
   return (
-    <footer className="border-t border-white/12 bg-[color:var(--color-slate)] text-[color:var(--color-cream)]">
+    <footer className="border-t border-[color:var(--studio-rule)] bg-[color:var(--studio-mist)] text-[color:var(--studio-ink)]">
       <Container className="py-12 md:py-16">
-        <div className="grid gap-10 border-b border-white/16 pb-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(420px,0.65fr)] lg:items-end">
+        <div className="grid gap-10 border-b border-[color:var(--studio-rule)] pb-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(420px,0.65fr)] lg:items-end">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#e6a286]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--studio-accent)]">
               Build what matters
             </p>
-            <p className="mt-4 max-w-[16ch] font-serif text-4xl leading-[0.98] tracking-[-0.045em] md:text-6xl">
+            <p className="mt-4 max-w-[16ch] studio-display text-4xl leading-[0.98] tracking-[-0.045em] md:text-6xl">
               Systems thinking, human outcomes, and the craft to make it real.
             </p>
           </div>
@@ -44,7 +44,7 @@ export default function SiteFooter(): React.JSX.Element {
             href={siteConfig.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between border-t border-white/24 py-4 text-sm font-bold uppercase tracking-[0.13em] transition hover:border-[#e6a286] hover:text-[#e6a286]"
+            className="group flex items-center justify-between border-t border-[color:var(--studio-rule)] py-4 text-sm font-bold uppercase tracking-[0.13em] transition hover:border-[color:var(--studio-accent)] hover:text-[color:var(--studio-accent)]"
           >
             Start a conversation
             <ArrowUpRight
@@ -56,38 +56,41 @@ export default function SiteFooter(): React.JSX.Element {
 
         <div className="grid gap-10 pt-8 md:grid-cols-[1.35fr_0.8fr_0.8fr]">
           <div>
-            <p className="font-serif text-xl">Daniel Nash</p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-[color:var(--color-cream)]/62">
+            <p className="studio-display text-xl">Daniel Nash</p>
+            <p className="mt-3 max-w-md text-sm leading-6 text-[color:var(--studio-muted)]">
               AI product leader, builder, and composer focused on measurable
               value, trusted adoption, and better human work.
             </p>
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[color:var(--color-cream)]/42">
+            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[color:var(--studio-muted)]">
               Navigate
             </p>
-            <nav className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 text-sm text-[color:var(--color-cream)]/68">
+            <nav className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 text-sm text-[color:var(--studio-muted)]">
               {siteConfig.nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="w-fit hover:text-white"
+                  className="w-fit hover:text-[color:var(--studio-ink)] hover:underline"
                 >
                   {item.label}
                 </Link>
               ))}
-              <Link href="/recommendations" className="w-fit hover:text-white">
+              <Link
+                href="/recommendations"
+                className="w-fit hover:text-[color:var(--studio-ink)] hover:underline"
+              >
                 Recommendations
               </Link>
             </nav>
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[color:var(--color-cream)]/42">
+            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[color:var(--studio-muted)]">
               Elsewhere
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 text-sm text-[color:var(--color-cream)]/68">
+            <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2 text-sm text-[color:var(--studio-muted)]">
               <Link href={siteConfig.contactHref}>Contact</Link>
               <a
                 href={siteConfig.githubUrl}
@@ -114,7 +117,7 @@ export default function SiteFooter(): React.JSX.Element {
           </div>
         </div>
 
-        <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--color-cream)]/34">
+        <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--studio-muted)]">
           Built with Codex · Designed as an evolving studio
         </p>
       </Container>

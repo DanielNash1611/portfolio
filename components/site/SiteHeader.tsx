@@ -66,7 +66,7 @@ export default function SiteHeader(): React.JSX.Element {
       className={clsx(
         "fixed inset-x-0 top-0 z-50 border-b border-[color:var(--color-slate)]/14 transition duration-300",
         scrolled
-          ? "bg-[rgba(247,245,242,0.94)] backdrop-blur-md"
+          ? "bg-[rgb(var(--studio-paper-rgb)/0.94)] backdrop-blur-md"
           : "bg-[color:var(--color-background)]",
       )}
     >
@@ -80,7 +80,7 @@ export default function SiteHeader(): React.JSX.Element {
             href="/"
             className="flex shrink-0 items-center border-r border-[color:var(--color-slate)]/14 py-4 pr-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--color-orange)] md:pr-8"
           >
-            <span className="font-serif text-xl font-medium tracking-[-0.035em] text-[color:var(--color-slate)]">
+            <span className="studio-display text-xl font-medium tracking-[-0.035em] text-[color:var(--color-slate)]">
               Daniel Nash
             </span>
             <span className="ml-3 hidden text-[9px] font-bold uppercase tracking-[0.2em] text-[color:var(--color-teal)]/62 sm:inline">

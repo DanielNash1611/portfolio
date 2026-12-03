@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
+import "./studio-theme.css";
 import MainContainer from "@/components/MainContainer";
 import SEOReviews from "@/components/SEOReviews";
 import SiteFooter from "@/components/site/SiteFooter";

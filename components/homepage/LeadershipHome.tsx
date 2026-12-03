@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import HomePortfolioGuide, { HomeGuideLink } from "./HomePortfolioGuide";
+import HomePortfolioGuide from "./HomePortfolioGuide";
 import styles from "./leadership-home.module.css";
 
 const stories = [
@@ -35,6 +35,7 @@ export default function LeadershipHome() {
   return (
     <div className={styles.home} data-leadership-home>
       <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroArt} aria-hidden="true" data-hero-sunlight />
         <div className={styles.inset}>
           <div className={styles.intro}>
             <p className={styles.kicker}>
@@ -55,7 +56,6 @@ export default function LeadershipHome() {
               <Link className={styles.secondary} href="/resume">
                 View résumé <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-              <HomeGuideLink />
             </div>
           </div>
         </div>

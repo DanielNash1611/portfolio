@@ -31,14 +31,10 @@ export default function PageHero({
   compact = false,
 }: PageHeroProps): React.JSX.Element {
   const actionClassName =
-    "inline-flex items-center justify-center border px-5 py-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-cream)]";
+    "studio-button inline-flex items-center justify-center border px-5 py-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-orange)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--color-cream)]";
 
   return (
     <section className="relative overflow-hidden border-y border-[color:var(--color-slate)]/18 py-10 md:py-14">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-24 w-24 border-l border-[color:var(--color-orange)]/28 bg-[color:var(--color-orange)]/8"
-      />
       <div
         className={clsx(
           "relative grid gap-10",
@@ -55,7 +51,7 @@ export default function PageHero({
                 {eyebrow}
               </p>
             </div>
-            <h1 className="max-w-[18ch] text-balance font-serif text-[clamp(2.8rem,6vw,6.4rem)] font-medium leading-[0.93] tracking-[-0.052em] text-[color:var(--color-slate)]">
+            <h1 className="max-w-[18ch] text-balance studio-display text-[clamp(2.8rem,6vw,6.4rem)] font-medium leading-[0.93] tracking-[-0.052em] text-[color:var(--color-slate)]">
               {title}
             </h1>
             <p className="mt-6 max-w-3xl text-pretty text-base leading-7 text-[color:var(--color-slate)]/68 md:text-lg md:leading-8">
@@ -136,7 +132,7 @@ export default function PageHero({
                   <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--color-teal)]/62">
                     {metric.label}
                   </dt>
-                  <dd className="mt-2 font-serif text-xl leading-tight tracking-[-0.025em] text-[color:var(--color-slate)]">
+                  <dd className="mt-2 studio-display text-xl leading-tight tracking-[-0.025em] text-[color:var(--color-slate)]">
                     {metric.value}
                   </dd>
                   {metric.detail ? (

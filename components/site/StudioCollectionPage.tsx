@@ -52,7 +52,7 @@ export default function StudioCollectionPage({
                 <span className="h-px w-10 bg-current" aria-hidden="true" />
                 {eyebrow}
               </div>
-              <h1 className="mt-7 max-w-[9ch] text-balance font-serif text-[clamp(3.6rem,7.4vw,7.2rem)] font-medium leading-[0.86] tracking-[-0.06em] text-[color:var(--color-slate)]">
+              <h1 className="mt-7 max-w-[9ch] text-balance studio-display text-[clamp(3.6rem,7.4vw,7.2rem)] font-medium leading-[0.86] tracking-[-0.06em] text-[color:var(--color-slate)]">
                 {title}
               </h1>
               <p className="mt-7 max-w-[34rem] text-pretty text-base leading-8 text-[color:var(--color-slate)]/66 md:text-lg">
@@ -80,7 +80,7 @@ export default function StudioCollectionPage({
               >
                 <div className="relative pb-6 pl-5 sm:pl-8">
                   <div
-                    className="absolute bottom-0 left-0 top-8 w-[42%] bg-[color:var(--color-tan)]"
+                    className="absolute bottom-0 left-0 top-8 w-[42%] rounded-lg bg-[color:var(--studio-mist)]"
                     aria-hidden="true"
                   />
                   <MediaFrame
@@ -89,7 +89,7 @@ export default function StudioCollectionPage({
                     fallbackTitle={leadEntry.title}
                     sizes="(min-width: 1024px) 56vw, 100vw"
                     priority
-                    className="aspect-[16/11] border border-[color:var(--color-slate)]/12 bg-white"
+                    className="aspect-[16/11] rounded-lg border border-[color:var(--color-slate)]/12 bg-white"
                     imageClassName={leadEntry.imageClassName}
                   />
                 </div>
@@ -98,7 +98,7 @@ export default function StudioCollectionPage({
                     <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[color:var(--color-orange)]">
                       Featured
                     </p>
-                    <p className="mt-2 font-serif text-xl leading-tight tracking-[-0.025em] text-[color:var(--color-slate)] md:text-2xl">
+                    <p className="mt-2 studio-display text-xl leading-tight tracking-[-0.025em] text-[color:var(--color-slate)] md:text-2xl">
                       {leadEntry.title}
                     </p>
                   </div>
@@ -125,7 +125,7 @@ export default function StudioCollectionPage({
                 <dt className="text-[10px] font-bold uppercase tracking-[0.24em] text-[color:var(--color-tan)]/70">
                   {item.label}
                 </dt>
-                <dd className="mt-3 font-serif text-2xl tracking-[-0.025em] text-[color:var(--color-cream)]">
+                <dd className="mt-3 studio-display text-2xl tracking-[-0.025em] text-[color:var(--color-cream)]">
                   {item.value}
                 </dd>
               </MotionReveal>
@@ -140,7 +140,7 @@ export default function StudioCollectionPage({
             <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--color-orange)]">
               {collectionEyebrow}
             </p>
-            <h2 className="mt-5 max-w-[10ch] text-balance font-serif text-4xl font-medium leading-[0.96] tracking-[-0.045em] text-[color:var(--color-slate)] md:text-6xl">
+            <h2 className="mt-5 max-w-[10ch] text-balance studio-display text-4xl font-medium leading-[0.96] tracking-[-0.045em] text-[color:var(--color-slate)] md:text-6xl">
               {collectionTitle}
             </h2>
           </div>
@@ -190,7 +190,7 @@ export default function StudioCollectionPage({
                     </p>
                   </div>
 
-                  <h3 className="mt-5 max-w-[15ch] text-balance font-serif text-3xl font-medium leading-[1] tracking-[-0.04em] text-[color:var(--color-slate)] md:text-4xl">
+                  <h3 className="mt-5 max-w-[15ch] text-balance studio-display text-3xl font-medium leading-[1] tracking-[-0.04em] text-[color:var(--color-slate)] md:text-4xl">
                     {entry.title}
                   </h3>
                   <p className="mt-5 max-w-xl text-base leading-7 text-[color:var(--color-slate)]/66">
@@ -203,7 +203,7 @@ export default function StudioCollectionPage({
                         <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[color:var(--color-slate)]/44">
                           {metric.label}
                         </dt>
-                        <dd className="mt-2 font-serif text-xl tracking-[-0.025em] text-[color:var(--color-slate)]">
+                        <dd className="mt-2 studio-display text-xl tracking-[-0.025em] text-[color:var(--color-slate)]">
                           {metric.value}
                         </dd>
                       </div>

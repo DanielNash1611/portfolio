@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Compass } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { usePortfolioAssistant } from "@/components/portfolio/PortfolioAssistantProvider";
 import PortfolioRoleAnalysis from "@/components/portfolio/PortfolioRoleAnalysis";
@@ -37,14 +37,6 @@ type PreviewResult = {
   answer: string;
   links: { title: string; href: string }[];
 };
-
-export function HomeGuideLink() {
-  return (
-    <a className={styles.secondary} href="#portfolio-guide">
-      Ask the AI guide <ArrowDown size={16} aria-hidden="true" />
-    </a>
-  );
-}
 
 export default function HomePortfolioGuide({
   isPreview,
@@ -117,7 +109,7 @@ export default function HomePortfolioGuide({
               autoComplete="off"
               data-private=""
               maxLength={4000}
-              placeholder="What would you like to know?"
+              placeholder="Ask a question…"
               required
             />
             <button type="submit" aria-disabled={!ready || !question.trim()}>

@@ -1,8 +1,8 @@
 .home {
-  --ink: #20232a;
-  --muted: #464a53;
-  --paper: #f8f7f3;
-  --rule: #cbcbd0;
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  --paper: var(--studio-paper);
+  --rule: var(--studio-rule);
   --gutter: clamp(1.15rem, 5vw, 4rem);
   background: var(--paper);
   color: var(--ink);
@@ -19,14 +19,15 @@
 .hero {
   position: relative;
   isolation: isolate;
+  --hero-depth: clamp(30rem, 63svh, 42rem);
   background: #f4f2ef;
 }
 
-.hero::before {
-  content: "";
+.heroArt {
   position: absolute;
   z-index: -1;
   inset: 0;
+  pointer-events: none;
   background:
     linear-gradient(
       90deg,
@@ -40,7 +41,7 @@
 }
 
 .inset {
-  min-height: clamp(30rem, 63svh, 42rem);
+  min-height: var(--hero-depth);
   display: grid;
   align-content: center;
   padding-block: 3.5rem 4.85rem;
@@ -53,7 +54,7 @@
 .home h1,
 .home h2,
 .home h3 {
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--studio-display-font);
   font-weight: 500;
   letter-spacing: -0.055em;
 }
@@ -106,7 +107,7 @@
 
 .primary {
   padding-inline: 0.93rem;
-  border-radius: 0.6rem;
+  border-radius: var(--studio-control);
   background: #212429;
   color: #fff;
 }
@@ -250,11 +251,13 @@
 }
 
 @media (max-width: 680px) {
+  .hero {
+    --hero-depth: clamp(29rem, 70svh, 36rem);
+  }
   .inset {
-    min-height: clamp(29rem, 70svh, 36rem);
     padding-block: 2.8rem 4rem;
   }
-  .hero::before {
+  .heroArt {
     background:
       linear-gradient(
         180deg,
@@ -301,6 +304,22 @@
   }
 }
 
+/* A viewport-pinned paint layer without scroll listeners or mobile
+   background-attachment quirks. The moving hero clips the artwork. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (clip-path: inset(0)) {
+    .hero {
+      clip-path: inset(0);
+    }
+
+    .heroArt {
+      position: fixed;
+      inset: var(--studio-home-header-height) 0 auto;
+      height: var(--hero-depth);
+    }
+  }
+}
+
 .guide {
   position: relative;
   isolation: isolate;
@@ -312,14 +331,11 @@
   scroll-margin-top: calc(var(--portfolio-header-height, 64px) + 16px);
   border: 1px solid #d4d6dd;
   border-radius: clamp(0.95rem, 2.2vw, 1.55rem);
-  background:
-    radial-gradient(ellipse at 96% 0%, #dce4f0c4, transparent 66%),
-    radial-gradient(ellipse at 66% 108%, #f4e9d788, transparent 58%),
-    linear-gradient(145deg, #fff9, #faf9f5 58%, #f0f1f4);
+  background: var(--studio-glass-surface);
   box-shadow:
-    inset 0 1px 0 #fff,
+    var(--studio-glint),
     inset 0 0 0 3px #ffffff50,
-    0 7px 24px #2938490a;
+    var(--studio-soft-shadow);
   color: var(--ink);
 }
 

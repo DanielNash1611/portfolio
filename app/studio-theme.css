@@ -1,0 +1,39 @@
+/* Sunlight: shared portfolio chrome. Bespoke experiences keep their own art direction. */
+:root {
+  --studio-ink-rgb: 32 35 42;
+  --studio-paper-rgb: 248 247 243;
+  --studio-muted-rgb: 70 74 83;
+  --studio-accent-rgb: 55 78 108;
+  --studio-focus-rgb: 63 87 127;
+  --studio-mist-rgb: 230 234 241;
+  --studio-sand-rgb: 237 221 197;
+  --studio-ink: rgb(var(--studio-ink-rgb));
+  --studio-paper: rgb(var(--studio-paper-rgb));
+  --studio-muted: rgb(var(--studio-muted-rgb));
+  --studio-accent: rgb(var(--studio-accent-rgb));
+  --studio-focus: rgb(var(--studio-focus-rgb));
+  --studio-mist: rgb(var(--studio-mist-rgb));
+  --studio-sand: rgb(var(--studio-sand-rgb));
+  --studio-rule: #cbcbd0;
+  --studio-line: rgb(var(--studio-ink-rgb) / 0.17);
+  --studio-white: #fff;
+  --studio-control: 0.6rem;
+  --studio-pill: 999px;
+  --studio-soft-shadow: 0 7px 24px rgb(41 56 73 / 0.045);
+  --studio-glint: inset 0 1px 0 white;
+  --studio-glass-surface:
+    radial-gradient(ellipse at 96% 0%, #dce4f0c4, transparent 66%),
+    radial-gradient(ellipse at 66% 108%, #f4e9d788, transparent 58%),
+    linear-gradient(145deg, #fff9, #faf9f5 58%, #f0f1f4);
+  --studio-display-font: var(--font-sans), system-ui, sans-serif;
+  --studio-home-header-height: 64px;
+}
+
+.studio-display {
+  font-family: var(--studio-display-font);
+}
+
+.studio-button {
+  min-height: 44px;
+  border-radius: var(--studio-control);
+}
