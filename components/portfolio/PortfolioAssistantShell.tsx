@@ -418,7 +418,7 @@ export default function PortfolioAssistantShell() {
         onClick={() => assistant.open()}
       >
         <Compass size={18} aria-hidden="true" />
-        <span>Ask the Portfolio Guide</span>
+        <span>Ask my Portfolio Guide</span>
       </button>
       {isOpen && (
         <>
