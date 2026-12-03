@@ -1419,6 +1419,12 @@ html:has(.checkout-flagship[data-mode="reading"]) {
   .cf-hero-art {
     width: min(100%, 540px);
   }
+  .cf-hero-swap-label {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .cf-hero-stack[data-swapped] .cf-hero-sheet { animation: none; }
