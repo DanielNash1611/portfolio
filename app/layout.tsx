@@ -77,6 +77,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }): React.JSX.Element {
+  const preview = process.env.VERCEL_ENV === "preview";
+  const assistantEnabled =
+    !preview && process.env.NEXT_PUBLIC_PORTFOLIO_ASSISTANT_ENABLED === "true";
+
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       {process.env.NEXT_PUBLIC_WEBMCP_ORIGIN_TRIAL_TOKEN ? (
@@ -92,11 +96,8 @@ export default function RootLayout({
         <SEOReviews />
         <PortfolioAssistantProvider
           catalog={getPublicSurfaceCatalog()}
-          enabled={
-            process.env.VERCEL_ENV !== "preview" &&
-            process.env.NEXT_PUBLIC_PORTFOLIO_ASSISTANT_ENABLED === "true"
-          }
-          preview={process.env.VERCEL_ENV === "preview"}
+          enabled={assistantEnabled}
+          preview={preview}
           webmcpEnabled={
             process.env.NEXT_PUBLIC_PORTFOLIO_WEBMCP_ENABLED === "true"
           }
@@ -108,7 +109,7 @@ export default function RootLayout({
               <PageEndPortfolioGuide />
             </MainContainer>
             <SiteFooter />
-            <FeedbackButton />
+            {!assistantEnabled && !preview && <FeedbackButton floating />}
           </div>
           <PortfolioAssistantShell />
         </PortfolioAssistantProvider>
