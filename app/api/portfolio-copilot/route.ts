@@ -1,5 +1,7 @@
+import { guideLearningEnabled, recordGuideLearning } from "@/lib/portfolio-guide/learning-store";
+import { learningTopics } from "@/lib/portfolio-guide/learning-topics";
 import { getPageContextBySlug, getPortfolioContext } from "@/lib/portfolio-guide/context";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { getClientIp, isAllowedOrigin } from "@/lib/contact";
 import {
   getGuideSurfaceContext,
@@ -253,8 +255,8 @@ export async function POST(req: NextRequest) {
         turnIndex: begun.turnIndex,
       },
     };
-    const execute = (signal: AbortSignal, onFirstAnswer?: (answer: CopilotResponse) => void) =>
-      handlePortfolioGuideRequest(internalRequest, {
+    const execute = async (signal: AbortSignal, onFirstAnswer?: (answer: CopilotResponse) => void) => {
+      const result = await handlePortfolioGuideRequest(internalRequest, {
         signal,
         onFirstAnswer,
         logger: createPortfolioGuideInteractionLogger(),
@@ -268,6 +270,16 @@ export async function POST(req: NextRequest) {
           });
         },
       });
+      if (
+        result.status === 200 && publicRequest.entryPoint !== "webmcp" &&
+        publicRequest.source === "input" && guideLearningEnabled(req.headers) &&
+        !("evidenceMeta" in result.body && result.body.evidenceMeta?.publicAnswerId)
+      ) {
+        const topics = learningTopics(publicRequest.message);
+        if (topics.length) after(() => recordGuideLearning([{ source: "chat", topics }]));
+      }
+      return result;
+    };
     const fields = {
       persistenceStatus: "durable" as const,
       expiresAt,

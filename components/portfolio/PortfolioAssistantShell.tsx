@@ -912,7 +912,9 @@ export default function PortfolioAssistantShell() {
                 <p className="assistant-privacy">
                   {preview
                     ? "Preview only. No AI requests or saved chat."
-                    : "Uses OpenAI. Chat may be saved for 90 days. Don’t share private information."}
+                    : process.env.NEXT_PUBLIC_PORTFOLIO_GUIDE_LEARNING_ENABLED === "true"
+                      ? "Uses OpenAI. Chat may be saved for 90 days. Broad question topics help improve the Guide. Don’t share private information."
+                      : "Uses OpenAI. Chat may be saved for 90 days. Don’t share private information."}
                 </p>
               </form>
               {assistant.warning && (
