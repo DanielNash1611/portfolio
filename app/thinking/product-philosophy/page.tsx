@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import clsx from "clsx";
 import { notFound } from "next/navigation";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
+import HomePortfolioGuide from "@/components/homepage/HomePortfolioGuide";
 import CTASection from "@/components/site/CTASection";
 import Container from "@/components/site/Container";
 import EssayEvidenceFigure from "@/components/site/EssayEvidenceFigure";
 import { getThinkingEntry } from "@/content/portfolio";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 const entry = getThinkingEntry("product-philosophy");
-const pageContext = getPageContextByPath("/thinking/product-philosophy");
-const portfolioContext = getPortfolioContext();
 
 type SectionBlock =
   | {
@@ -28,6 +22,7 @@ type SectionBlock =
 
 type EssaySection = {
   title: string;
+  id?: string;
   blocks: SectionBlock[];
   tone?: "default" | "closing";
   artifact?: {
@@ -133,6 +128,7 @@ const essaySections: EssaySection[] = [
     },
   },
   {
+    id: "prioritization",
     title: "Making decisions comparable across teams",
     blocks: [
       {
@@ -196,6 +192,7 @@ const essaySections: EssaySection[] = [
     },
   },
   {
+    id: "roadmap-horizons",
     title: "Planning across time horizons",
     blocks: [
       {
@@ -217,6 +214,7 @@ const essaySections: EssaySection[] = [
     },
   },
   {
+    id: "ai-workflows",
     title: "Scaling the system with AI-assisted workflows",
     blocks: [
       {
@@ -371,13 +369,6 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
         </div>
       </section>
 
-      {pageContext ? (
-        <PortfolioGuide
-          pageContext={pageContext}
-          portfolioContext={portfolioContext}
-        />
-      ) : null}
-
       <section aria-labelledby="essay-layers" className="space-y-3">
         <h2
           id="essay-layers"
@@ -416,7 +407,11 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
           </div>
         </details>
         {essaySections.map((section) => (
-          <details key={section.title} className="studio-disclosure">
+          <details
+            key={section.title}
+            className="studio-disclosure"
+            suppressHydrationWarning={!!section.id}
+          >
             <summary>
               <span>
                 {section.title}
@@ -427,7 +422,10 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
                 ) : null}
               </span>
             </summary>
-            <article className="studio-disclosure-content space-y-8">
+            <article
+              id={section.id}
+              className="studio-disclosure-content scroll-mt-24 space-y-8"
+            >
               <div className="mx-auto max-w-[46rem] space-y-5">
                 {section.blocks.map((block) =>
                   block.type === "paragraph" ? (
@@ -465,6 +463,11 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
           href: "/work",
           label: "See the work",
         }}
+      />
+
+      <HomePortfolioGuide
+        isPreview={process.env.VERCEL_ENV === "preview"}
+        variant="product-philosophy"
       />
     </Container>
   );

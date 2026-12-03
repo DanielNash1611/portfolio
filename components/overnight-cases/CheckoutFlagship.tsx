@@ -1,6 +1,7 @@
 "use client";
 import useCaseHashDetails from "./useCaseHashDetails";
 
+import { Expand, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
@@ -265,6 +266,70 @@ function chapterInView(track: HTMLDivElement | null, fallback: number) {
   return closest;
 }
 
+const heroScreens = [
+  { label: "Before", src: before, alt: "Original Guitar Center checkout screen.", width: 2026, height: 1144 },
+  { label: "After", src: after, alt: "Original redesigned Guitar Center checkout delivery screen.", width: 3022, height: 1516 },
+] as const;
+
+function CheckoutHeroScreens() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [selected, setSelected] = useState<0 | 1>(1);
+  const screen = heroScreens[selected];
+
+  function expand(index: 0 | 1, button: HTMLButtonElement) {
+    const modal = dialog.current;
+    if (!modal || modal.open) return;
+    trigger.current = button;
+    setSelected(index);
+    modal.showModal();
+  }
+
+  return (
+    <>
+      <figure className="cf-hero-art">
+        <div className="cf-hero-stack">
+          {heroScreens.map(({ label, src, width, height }, index) => (
+            <button
+              type="button"
+              className={index === 0 ? "cf-hero-sheet cf-hero-sheet-back" : "cf-hero-sheet"}
+              key={label}
+              aria-haspopup="dialog"
+              aria-label={`Enlarge ${label} checkout screen`}
+              onClick={(event) => expand(index === 0 ? 0 : 1, event.currentTarget)}
+            >
+              <Image src={src} alt="" width={width} height={height} sizes="(min-width: 900px) 60vw, 92vw" priority />
+              <span className="cf-hero-enlarge" aria-hidden="true">
+                {label} <Expand size={14} />
+              </span>
+            </button>
+          ))}
+        </div>
+        <figcaption>Original product screen / Redesigned delivery step</figcaption>
+      </figure>
+      <dialog
+        ref={dialog}
+        className="cf-hero-dialog"
+        aria-labelledby="cf-hero-dialog-title"
+        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onClick={(event) => {
+          if (event.currentTarget === event.target) dialog.current?.close();
+        }}
+      >
+        <div className="cf-hero-dialog-body">
+          <div className="cf-hero-dialog-top">
+            <h2 id="cf-hero-dialog-title">{screen.label} · Checkout screen</h2>
+            <button type="button" autoFocus aria-label="Close expanded checkout screen" onClick={() => dialog.current?.close()}>
+              <X size={21} aria-hidden="true" />
+            </button>
+          </div>
+          <Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} sizes="100vw" loading="lazy" />
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 export default function CheckoutFlagship({
   role,
   company,
@@ -433,31 +498,7 @@ export default function CheckoutFlagship({
               See the redesign decisions <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <figure className="cf-hero-art">
-            <div className="cf-hero-sheet cf-hero-sheet-back">
-              <Image
-                src={before}
-                alt=""
-                width={2026}
-                height={1144}
-                sizes="60vw"
-                priority
-              />
-            </div>
-            <div className="cf-hero-sheet">
-              <Image
-                src={after}
-                alt="Original redesigned Guitar Center checkout delivery screen."
-                width={3022}
-                height={1516}
-                sizes="(min-width: 900px) 65vw, 100vw"
-                priority
-              />
-            </div>
-            <figcaption>
-              Original product screen / Redesigned delivery step
-            </figcaption>
-          </figure>
+          <CheckoutHeroScreens />
         </div>
       </header>
       <section className="cf-business-result" id="checkout-business-result">

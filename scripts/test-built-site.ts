@@ -87,6 +87,22 @@ async function main() {
     const shelf = await fetch(`${base}/case-studies`);
     assert.equal(shelf.status, 200);
     const shelfHtml = await shelf.text();
+    const products = await fetch(`${base}/products`);
+    assert.equal(products.status, 200);
+    const productsHtml = await products.text();
+    for (const catalog of [shelfHtml, productsHtml]) {
+      assert.match(catalog, /data-catalog-hero(?:=|[ >])/);
+      assert.match(catalog, /data-catalog-card(?:=|[ >])/);
+      assert.doesNotMatch(catalog, /<a\b[^>]*aria-haspopup="dialog"/);
+    }
+    const checkout = await (await fetch(`${base}/work/checkout-redesign`)).text();
+    assert.match(checkout, /aria-label="Enlarge Before checkout screen"/);
+    assert.match(checkout, /aria-label="Enlarge After checkout screen"/);
+    const practice = await (await fetch(`${base}/thinking/product-philosophy`)).text();
+    const guideMarker = 'id="portfolio-guide"';
+    assert.equal((practice.match(/<section\b[^>]*id="portfolio-guide"/g) ?? []).length, 1);
+    const essayEnd = practice.indexOf("If this point of view feels aligned");
+    assert.ok(essayEnd >= 0 && practice.indexOf(guideMarker) > essayEnd);
     for (const study of [crestaCoaching, launchMuseScope]) {
       assert.ok(
         shelfHtml.includes(`href="${study.item.href}"`),

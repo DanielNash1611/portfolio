@@ -359,6 +359,13 @@
   color: var(--ink);
 }
 
+.articleGuide {
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  width: 100%;
+  margin-bottom: 0;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .guide {
     background: #f3f4f6;

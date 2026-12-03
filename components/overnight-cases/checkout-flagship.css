@@ -1318,3 +1318,123 @@ html:has(.checkout-flagship[data-mode="reading"]) {
 .cf-layer > summary {
   margin-inline: max(7vw, 1rem);
 }
+
+/* Keep the printed-sheet composition, with an exposed control on each layer. */
+.cf-hero-stack {
+  position: relative;
+  padding-top: 28px;
+}
+.cf-hero-stack .cf-hero-sheet {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+  overflow: visible;
+}
+.cf-hero-stack .cf-hero-sheet-back {
+  display: block;
+  width: 85%;
+  top: 0;
+  opacity: 1;
+}
+.cf-hero-sheet:focus-visible {
+  outline: 3px solid #185e59;
+  outline-offset: 4px;
+}
+.cf-hero-enlarge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid #183d3a27;
+  border-radius: 999px;
+  background: #fff;
+  color: #173b38;
+  font: 650 12px/1.1 var(--font-sans), sans-serif;
+  box-shadow: 0 3px 12px #173b3823;
+}
+.cf-hero-sheet-back .cf-hero-enlarge {
+  top: -21px;
+  bottom: auto;
+  left: 5%;
+  transform: rotate(-8deg);
+}
+.cf-hero-sheet:hover .cf-hero-enlarge,
+.cf-hero-sheet:focus-visible .cf-hero-enlarge {
+  border-color: #185e59;
+}
+html:has(.cf-hero-dialog[open]) {
+  overflow: hidden;
+}
+.cf-hero-dialog {
+  width: min(1100px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #fff5;
+  border-radius: 20px;
+  background: #f8f8f3;
+  color: #162e2b;
+  margin: auto;
+  box-shadow: 0 20px 70px #09171580;
+}
+.cf-hero-dialog::backdrop {
+  background: #10211de0;
+}
+.cf-hero-dialog-body {
+  padding: 12px;
+}
+.cf-hero-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.cf-hero-dialog-top h2 {
+  font: 650 1rem/1.2 var(--font-sans), sans-serif;
+  margin: 0;
+}
+.cf-hero-dialog-top button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #173b3842;
+  border-radius: 50%;
+  flex: none;
+}
+.cf-hero-dialog-top button:focus-visible {
+  outline: 2px solid #185e59;
+  outline-offset: 2px;
+}
+.cf-hero-dialog img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 104px);
+  object-fit: contain;
+}
+.cf-hero-sheet,
+.cf-hero-enlarge {
+  scroll-margin-block: 92px 16px;
+}
+@media (max-width: 899px) and (max-height: 740px) {
+  .cf-hero-art .cf-hero-stack {
+    padding-top: 38px;
+  }
+  .cf-hero-stack .cf-hero-sheet {
+    max-height: none;
+  }
+  .cf-hero-stack .cf-hero-sheet img {
+    max-height: 146px;
+    object-fit: cover;
+    object-position: top;
+  }
+  .cf-hero-stack .cf-hero-sheet-back {
+    top: 10px;
+  }
+}

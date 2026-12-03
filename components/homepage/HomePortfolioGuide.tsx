@@ -9,7 +9,7 @@ import PortfolioRoleBrief from "@/components/portfolio/PortfolioRoleBrief";
 import { findRelevantWork } from "@/lib/portfolio-agent/capabilities";
 import styles from "./leadership-home.module.css";
 
-const questions = [
+const homeQuestions = [
   {
     text: "How did Daniel scale AI?",
     title: "ChatGPT Enterprise",
@@ -33,6 +33,30 @@ const questions = [
   },
 ] as const;
 
+const philosophyQuestions = [
+  {
+    text: "How did Daniel standardize prioritization?",
+    title: "See the RICE worksheet",
+    href: "#prioritization",
+    answer:
+      "Daniel helped teams compare very different proposals using one lightweight RICE scoring model and quick estimates grounded in available data.",
+  },
+  {
+    text: "How did he make roadmaps clearer?",
+    title: "See the roadmap framework",
+    href: "#roadmap-horizons",
+    answer:
+      "The Now / Next / Later framework separated delivery commitments from ideas still being explored and made uncertainty explicit.",
+  },
+  {
+    text: "Where did AI help the process?",
+    title: "Read the AI workflow section",
+    href: "#ai-workflows",
+    answer:
+      "Custom GPTs helped teams frame opportunities, estimate ROI, and draft requirements, so they could spend less time formatting and more time evaluating the work.",
+  },
+] as const;
+
 type PreviewResult = {
   answer: string;
   links: { title: string; href: string }[];
@@ -40,9 +64,14 @@ type PreviewResult = {
 
 export default function HomePortfolioGuide({
   isPreview,
+  variant = "home",
 }: {
   isPreview: boolean;
+  variant?: "home" | "product-philosophy";
 }) {
+  const article = variant === "product-philosophy";
+  const questions = article ? philosophyQuestions : homeQuestions;
+  const scope = article ? "page" : "portfolio";
   const assistant = usePortfolioAssistant();
   const enabled = assistant?.enabled ?? false;
   const preview = isPreview && !enabled;
@@ -54,10 +83,10 @@ export default function HomePortfolioGuide({
     const text = input.trim();
     if (!text || !ready || !assistant) return;
     if (enabled) {
-      assistant.setScope("portfolio");
+      assistant.setScope(scope);
       assistant.setLensOpen(false);
       assistant.setDraft(text);
-      void assistant.submit(text, source, "ui", "portfolio");
+      void assistant.submit(text, source, "ui", scope);
     } else {
       const example = questions.find(
         ({ text: q }) => q.toLowerCase() === text.toLowerCase(),
@@ -90,17 +119,17 @@ export default function HomePortfolioGuide({
       id="portfolio-guide"
       data-home-guide
       aria-labelledby="home-guide-title"
-      className={styles.guide}
+      className={article ? `${styles.guide} ${styles.articleGuide}` : styles.guide}
     >
       <p className={styles.guideKicker}>
         <Compass size={16} aria-hidden="true" /> Portfolio Guide · AI
       </p>
-      <h2 id="home-guide-title">Ask about my work.</h2>
+      <h2 id="home-guide-title">{article ? "Ask about this essay." : "Ask about my work."}</h2>
       {enabled || preview ? (
         <>
           <form className={styles.guideForm} onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor="home-guide-question">
-              Ask a question about Daniel’s work
+              {article ? "Ask a question about this essay" : "Ask a question about Daniel’s work"}
             </label>
             <input
               id="home-guide-question"
@@ -141,11 +170,14 @@ export default function HomePortfolioGuide({
               {sample && (
                 <div className={styles.guideSample} role="status">
                   <p>{sample.answer}</p>
-                  {sample.links.map(({ title, href }) => (
-                    <Link key={href} href={href}>
-                      {title} <ArrowRight aria-hidden="true" size={14} />
-                    </Link>
-                  ))}
+                  {sample.links.map(({ title, href }) => {
+                    const SampleLink = href.startsWith("#") ? "a" : Link;
+                    return (
+                      <SampleLink key={href} href={href}>
+                        {title} <ArrowRight aria-hidden="true" size={14} />
+                      </SampleLink>
+                    );
+                  })}
                 </div>
               )}
             </>
