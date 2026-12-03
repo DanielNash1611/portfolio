@@ -346,6 +346,38 @@
   line-height: 1.65;
   margin-top: 6px;
 }
+.assistant-answer--formatted {
+  display: grid;
+  gap: 0.75rem;
+  white-space: normal;
+}
+.assistant-answer--formatted h3 {
+  font-size: 0.93em;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.assistant-answer--formatted h3:not(:first-child) {
+  margin-top: 0.3rem;
+}
+.assistant-answer--formatted h3 + * {
+  margin-top: -0.4rem;
+}
+.assistant-answer--formatted ul,
+.assistant-answer--formatted ol {
+  padding-inline-start: 1.3em;
+}
+.assistant-answer--formatted ul {
+  list-style: disc;
+}
+.assistant-answer--formatted ol {
+  list-style: decimal;
+}
+.assistant-answer--formatted li + li {
+  margin-top: 0.4rem;
+}
+.assistant-answer--formatted li::marker {
+  color: var(--studio-accent);
+}
 .assistant-sources {
   font-size: 12px;
   line-height: 1.65;
