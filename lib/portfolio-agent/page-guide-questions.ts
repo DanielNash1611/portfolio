@@ -5,6 +5,30 @@ export type PageGuideQuestion = {
   answer: string;
 };
 
+export const homeGuideQuestions = [
+  {
+    text: "How did Daniel scale AI?",
+    title: "ChatGPT Enterprise",
+    href: "/work/chatgpt-enterprise",
+    answer:
+      "Daniel led a controlled pilot with frontline agents and helped expand ChatGPT Enterprise to more than 1,000 licensed employees.",
+  },
+  {
+    text: "How does Daniel lead teams?",
+    title: "Contact center roadmap",
+    href: "/work/contact-center-roadmap",
+    answer:
+      "Daniel turned contact-center discovery into a three-year roadmap and aligned business and technology leaders on what to tackle first.",
+  },
+  {
+    text: "What has Daniel built on his own?",
+    title: "Explore independent products",
+    href: "/products",
+    answer:
+      "His independent projects include Tabletop Symphony, which brings responsive music to game night, and ScoreThread, which he used to finish a real transcription.",
+  },
+] as const;
+
 function q(
   text: string,
   title: string,

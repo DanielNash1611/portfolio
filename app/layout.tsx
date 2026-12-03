@@ -93,8 +93,10 @@ export default function RootLayout({
         <PortfolioAssistantProvider
           catalog={getPublicSurfaceCatalog()}
           enabled={
+            process.env.VERCEL_ENV !== "preview" &&
             process.env.NEXT_PUBLIC_PORTFOLIO_ASSISTANT_ENABLED === "true"
           }
+          preview={process.env.VERCEL_ENV === "preview"}
           webmcpEnabled={
             process.env.NEXT_PUBLIC_PORTFOLIO_WEBMCP_ENABLED === "true"
           }

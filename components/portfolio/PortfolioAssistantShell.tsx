@@ -7,8 +7,7 @@ import {
   Check,
   ChevronDown,
   Compass,
-  MessageSquare,
-  SlidersHorizontal,
+  Ellipsis,
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -22,6 +21,7 @@ import {
   getPortfolioHref,
   submitAnnotatedForm,
 } from "@/lib/portfolio-agent/capabilities";
+import { guideStarters } from "@/lib/portfolio-agent/preview-guide";
 import { ROLE_INTENT_QUICK_SELECTS } from "@/lib/portfolio-guide/intent";
 import type { GuideConversationMessage } from "@/lib/portfolio-guide/types";
 import "./portfolio-assistant.css";
@@ -39,11 +39,13 @@ function followUpHref(label: string) {
 function Turn({
   message,
   sourceHref,
+  showContext,
   onFollowUp,
   disabled,
 }: {
   message: GuideConversationMessage;
   sourceHref?: string;
+  showContext: boolean;
   onFollowUp: (value: string) => void;
   disabled: boolean;
 }) {
@@ -59,9 +61,9 @@ function Turn({
   return (
     <article className={`assistant-turn assistant-turn--${message.role}`}>
       <p className="assistant-turn-byline">
-        {message.role === "user" ? "You" : "Portfolio assistant"}
+        {message.role === "user" ? "You" : "Guide"}
       </p>
-      {message.pageTitle && (
+      {showContext && message.pageTitle && (
         <p className="assistant-turn-context">
           {sourceHref ? (
             <Link href={sourceHref}>{message.pageTitle}</Link>
@@ -73,10 +75,12 @@ function Turn({
       <p className="assistant-answer">{message.content}</p>
       {message.role === "assistant" && (
         <>
-          <PortfolioEvidenceVisuals links={citations?.map((source) => source.url) ?? []} />
+          <PortfolioEvidenceVisuals
+            links={citations?.map((source) => source.url) ?? []}
+          />
           {!!citations?.length && (
-            <div className="assistant-sources" aria-label="Answer sources">
-              <span>Sources</span>
+            <details className="assistant-sources">
+              <summary>Sources · {citations.length}</summary>
               {citations.map((source) => (
                 <div key={`${source.sourceId}:${source.excerpt}`}>
                   {source.url && /^(https:\/\/|\/(?!\/))/.test(source.url) ? (
@@ -105,7 +109,7 @@ function Turn({
                   )}
                 </div>
               ))}
-            </div>
+            </details>
           )}
           {!!message.relatedPages?.length && (
             <div className="assistant-next">
@@ -154,13 +158,16 @@ export default function PortfolioAssistantShell() {
   const [lensDraft, setLensDraft] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [pathExpanded, setPathExpanded] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsButton = useRef<HTMLButtonElement>(null);
   const [evidence, setEvidence] = useState<{
     slug: string;
     data: import("@/lib/portfolio-agent/types").PublicPageEvidence;
   } | null>(null);
   const [evidenceLoading, setEvidenceLoading] = useState(false);
   const isOpen = assistant?.isOpen ?? false;
-  const enabled = assistant?.enabled ?? false;
+  const preview = assistant?.preview ?? false;
+  const enabled = Boolean(assistant?.enabled || preview);
   const open = assistant?.open;
   const close = assistant?.close;
 
@@ -226,16 +233,19 @@ export default function PortfolioAssistantShell() {
         ).filter((element) => element.getClientRects().length > 0);
         const first = items[0],
           last = items.at(-1);
+        const focusOutside = !panel.current?.contains(document.activeElement);
         if (
           event.shiftKey &&
-          (document.activeElement === first ||
+          (focusOutside ||
+            document.activeElement === first ||
             document.activeElement === panel.current)
         ) {
           event.preventDefault();
           last?.focus();
         } else if (
           !event.shiftKey &&
-          (document.activeElement === last ||
+          (focusOutside ||
+            document.activeElement === last ||
             document.activeElement === panel.current)
         ) {
           event.preventDefault();
@@ -290,8 +300,7 @@ export default function PortfolioAssistantShell() {
     const latestQuestion = Array.from(
       log.current.querySelectorAll<HTMLElement>(".assistant-turn--user"),
     ).at(-1);
-    if (answering) log.current.scrollTop = log.current.scrollHeight;
-    else if (messageCount && latestQuestion) {
+    if ((answering || messageCount) && latestQuestion) {
       log.current.scrollTop +=
         latestQuestion.getBoundingClientRect().top -
         log.current.getBoundingClientRect().top -
@@ -299,7 +308,9 @@ export default function PortfolioAssistantShell() {
     } else log.current.scrollTop = 0;
   }, [messageCount, answering, isOpen]);
   useEffect(() => {
-    if (assistant?.lensOpen && log.current) log.current.scrollTop = 0;
+    if (!assistant?.lensOpen) return;
+    setToolsOpen(true);
+    if (log.current) log.current.scrollTop = 0;
   }, [assistant?.lensOpen]);
   useEffect(() => {
     const hasLens = Boolean(assistant?.state.visitorIntent?.rawInput);
@@ -316,30 +327,29 @@ export default function PortfolioAssistantShell() {
 
   if (!assistant || !enabled) return null;
   const disabled = assistant.busy || assistant.hydrating;
-  const prompts =
-    assistant.scope === "portfolio"
-      ? [
-          "Where should I start?",
-          "Show me the creative work",
-          "What connects these projects?",
-        ]
-      : assistant.surface.kind === "method" ||
-          assistant.surface.projectType === "essay"
-        ? [
-            "What is the main idea here?",
-            "How does this connect to the rest of the portfolio?",
-          ]
-        : assistant.surface.projectType === "creative-experience"
-          ? ["How was this experience made?", "What should I explore next?"]
-          : assistant.state.visitorIntent
-            ? [
-                "For the role I entered, what's most relevant here?",
-                "What particularly was Daniel responsible for?",
-              ]
-            : [
-                "What are the strongest signals on this page?",
-                "What's implied but not proven here?",
-              ];
+  const prompts = guideStarters(assistant.surface, assistant.scope);
+  const hasRoleAnalysis =
+    assistant.enabled &&
+    process.env.NEXT_PUBLIC_PORTFOLIO_ROLE_FIT_AI_ENABLED !== "false";
+
+  function dismissTools() {
+    setToolsOpen(false);
+    assistant?.setLensOpen(false);
+  }
+
+  function toggleTools() {
+    if (toolsOpen) {
+      dismissTools();
+    } else {
+      setToolsOpen(true);
+      if (log.current) log.current.scrollTop = 0;
+    }
+  }
+
+  function ask(question: string, source: "chip" | "follow-up") {
+    dismissTools();
+    void assistant?.submit(question, source);
+  }
   // Do not publish a temporary schema with required inputs disabled while the
   // saved conversation restores. Agents can discover the forms once ready.
   const annotations = assistant.webmcpEnabled && !assistant.hydrating;
@@ -416,165 +426,329 @@ export default function PortfolioAssistantShell() {
             tabIndex={-1}
           >
             <header className="assistant-header">
-              <div>
-                <p className="assistant-eyebrow">
-                  <Compass size={13} aria-hidden="true" /> Explore together
-                </p>
-                <h2 id="assistant-title">Portfolio assistant</h2>
+              <div className="assistant-heading">
+                <Compass size={20} aria-hidden="true" />
+                <div>
+                  <h2 id="assistant-title">Portfolio Guide</h2>
+                  {preview && (
+                    <span className="assistant-preview-badge">Sample chat</span>
+                  )}
+                </div>
               </div>
-              <button
-                type="button"
-                className="assistant-icon-button"
-                onClick={assistant.close}
-                aria-label="Close assistant"
-              >
-                <X size={20} />
-              </button>
-            </header>
-            <div className="assistant-context">
-              <div>
-                <span className="assistant-eyebrow">
-                  {assistant.pageKnown
-                    ? "Currently viewing"
-                    : "Portfolio context"}
-                </span>
-                <p>{assistant.surface.title}</p>
-              </div>
-              <label className="assistant-scope">
-                <span className="sr-only">Answer scope</span>
-                <select
-                  value={assistant.scope}
-                  onChange={(event) =>
-                    assistant.setScope(
-                      event.target.value as "page" | "portfolio",
-                    )
-                  }
+              <div className="assistant-header-actions">
+                <button
+                  type="button"
+                  ref={toolsButton}
+                  className="assistant-icon-button"
+                  aria-label="Guide tools and history"
+                  aria-controls="assistant-tools"
+                  aria-expanded={toolsOpen}
+                  title="Tools and history"
+                  onClick={toggleTools}
                 >
-                  <option value="page" disabled={!assistant.pageKnown}>
-                    This page
-                  </option>
-                  <option value="portfolio">Whole portfolio</option>
-                </select>
-                <ChevronDown size={12} aria-hidden="true" />
-              </label>
-            </div>
-            <div className="assistant-lens-bar">
-              <button
-                type="button"
-                onClick={() => assistant.setLensOpen(!assistant.lensOpen)}
-                aria-expanded={assistant.lensOpen}
-                className="assistant-text-button"
-              >
-                <SlidersHorizontal size={14} aria-hidden="true" />
-                {assistant.state.visitorIntent
-                  ? "Edit your lens"
-                  : "Add a role or interest"}
-              </button>
-              {assistant.state.visitorIntent && (
-                <>
-                  <span className="assistant-lens-label">
-                    {assistant.state.visitorIntent.rawInput}
-                  </span>
-                  <button
-                    type="button"
-                    className="assistant-text-button"
-                    disabled={disabled}
-                    onClick={() => void assistant.applyLens(null)}
+                  <Ellipsis size={21} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="assistant-icon-button"
+                  onClick={() => {
+                    dismissTools();
+                    assistant.close();
+                  }}
+                  aria-label="Close assistant"
+                >
+                  <X size={20} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="assistant-context">
+                <p title={assistant.surface.title}>
+                  {assistant.scope === "page"
+                    ? assistant.surface.title
+                    : "Daniel Nash’s work"}
+                </p>
+                <label className="assistant-scope">
+                  <span className="sr-only">Answer scope</span>
+                  <select
+                    value={assistant.scope}
+                    onChange={(event) =>
+                      assistant.setScope(
+                        event.target.value as "page" | "portfolio",
+                      )
+                    }
                   >
-                    Clear
-                  </button>
-                </>
-              )}
-            </div>
+                    <option
+                      value="page"
+                      disabled={
+                        !assistant.pageKnown || assistant.surface.href === "/"
+                      }
+                    >
+                      This page
+                    </option>
+                    <option value="portfolio">Whole portfolio</option>
+                  </select>
+                  <ChevronDown size={12} aria-hidden="true" />
+                </label>
+              </div>
+            </header>
             <div
               ref={log}
               className="assistant-scroll"
               aria-label="Portfolio guide content"
+              onClickCapture={(event) => {
+                const target =
+                  event.target instanceof Element
+                    ? event.target.closest("a[href]")
+                    : null;
+                if (
+                  !target ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey ||
+                  target.getAttribute("target") === "_blank" ||
+                  !getPortfolioHref(target.getAttribute("href") ?? "")
+                )
+                  return;
+                const url = new URL(
+                  target.getAttribute("href")!,
+                  window.location.href,
+                );
+                if (
+                  url.pathname === window.location.pathname &&
+                  url.search === window.location.search
+                ) {
+                  event.preventDefault();
+                  requestAnimationFrame(() => {
+                    if (!url.hash) {
+                      window.scrollTo({ top: 0, behavior: "instant" });
+                      return;
+                    }
+                    const unchanged = window.location.hash === url.hash;
+                    window.location.hash = url.hash;
+                    if (unchanged) {
+                      let id = url.hash.slice(1);
+                      try {
+                        id = decodeURIComponent(id);
+                      } catch {}
+                      window.dispatchEvent(new Event("hashchange"));
+                      document
+                        .getElementById(id)
+                        ?.scrollIntoView({ block: "start" });
+                    }
+                  });
+                }
+                dismissTools();
+                assistant.close();
+              }}
             >
-              <PortfolioRoleBrief />
-              {process.env.NEXT_PUBLIC_PORTFOLIO_ROLE_FIT_AI_ENABLED !==
-                "false" && <PortfolioRoleAnalysis />}
-              {assistant.lensOpen && (
-                <form
-                  className="assistant-lens-form"
-                  toolname={annotations ? "guide_portfolio_tour" : undefined}
-                  tooldescription={
-                    annotations
-                      ? "Set an optional role or interest and show relevant published work. Does not call an AI model. Saved with an existing conversation; otherwise kept in this tab until a question is asked."
-                      : undefined
-                  }
-                  toolautosubmit={annotations ? "" : undefined}
-                  onSubmit={handleLens}
-                >
-                  <label htmlFor="assistant-intent">
-                    What brings you here?
-                  </label>
-                  <textarea
-                    id="assistant-intent"
-                    name="intent"
-                    toolparamdescription="Role, short job brief, or interest. Maximum 1,000 characters."
-                    required
-                    maxLength={1000}
-                    rows={3}
-                    value={lensDraft}
-                    onChange={(event) => setLensDraft(event.target.value)}
-                    placeholder="A role, short brief, or creative interest…"
-                    disabled={formFieldDisabled}
-                  />
+              <section
+                id="assistant-tools"
+                className="assistant-tools"
+                hidden={!toolsOpen}
+              >
+                <h3>Guide tools</h3>
+                {hasRoleAnalysis && <PortfolioRoleAnalysis compact />}
+                <PortfolioRoleBrief />
+                <div className="assistant-lens-bar">
                   <button
-                    type="submit"
-                    className="assistant-primary"
-                    disabled={disabled}
+                    type="button"
+                    onClick={() => assistant.setLensOpen(!assistant.lensOpen)}
+                    aria-expanded={assistant.lensOpen}
+                    className="assistant-text-button"
                   >
-                    Find relevant work{" "}
-                    <ArrowRight size={14} aria-hidden="true" />
+                    {assistant.state.visitorIntent
+                      ? "Edit your role or interest"
+                      : "Add a role or interest"}
                   </button>
-                  <div className="assistant-quickstarts">
-                    {ROLE_INTENT_QUICK_SELECTS.map((label) => (
+                  {assistant.state.visitorIntent && (
+                    <>
+                      <span className="assistant-lens-label">
+                        {assistant.state.visitorIntent.rawInput}
+                      </span>
                       <button
-                        key={label}
                         type="button"
+                        className="assistant-text-button"
                         disabled={disabled}
-                        onClick={() => void assistant.applyLens(label)}
+                        onClick={() => void assistant.applyLens(null)}
                       >
-                        {label}
+                        Clear
                       </button>
-                    ))}
+                    </>
+                  )}
+                </div>
+                {assistant.lensOpen && (
+                  <form
+                    className="assistant-lens-form"
+                    toolname={annotations ? "guide_portfolio_tour" : undefined}
+                    tooldescription={
+                      annotations
+                        ? "Set an optional role or interest and show relevant published work. Does not call an AI model. Saved with an existing conversation; otherwise kept in this tab until a question is asked."
+                        : undefined
+                    }
+                    toolautosubmit={annotations ? "" : undefined}
+                    onSubmit={handleLens}
+                  >
+                    <label htmlFor="assistant-intent">
+                      What brings you here?
+                    </label>
+                    <textarea
+                      id="assistant-intent"
+                      name="intent"
+                      toolparamdescription="Role, short job brief, or interest. Maximum 1,000 characters."
+                      required
+                      maxLength={1000}
+                      rows={3}
+                      value={lensDraft}
+                      onChange={(event) => setLensDraft(event.target.value)}
+                      placeholder="A role, short brief, or creative interest…"
+                      disabled={formFieldDisabled}
+                    />
+                    <button
+                      type="submit"
+                      className="assistant-primary"
+                      disabled={disabled}
+                    >
+                      Find relevant work{" "}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                    <div className="assistant-quickstarts">
+                      {ROLE_INTENT_QUICK_SELECTS.map((label) => (
+                        <button
+                          key={label}
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => void assistant.applyLens(label)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </form>
+                )}
+                {assistant.pageKnown && (
+                  <div className="assistant-evidence">
+                    <button
+                      type="button"
+                      className="assistant-text-button"
+                      onClick={() => void showEvidence()}
+                      disabled={evidenceLoading}
+                      aria-expanded={evidence?.slug === assistant.surface.slug}
+                    >
+                      <Check size={14} aria-hidden="true" />
+                      {evidenceLoading
+                        ? "Loading evidence…"
+                        : evidence?.slug === assistant.surface.slug
+                          ? "Hide page evidence"
+                          : "Inspect page evidence"}
+                    </button>
+                    {evidence?.slug === assistant.surface.slug && (
+                      <div>
+                        <Link
+                          href={getPortfolioHref(evidence.data.source.url)!}
+                        >
+                          {evidence.data.title}
+                        </Link>
+                        <p>
+                          Published portfolio content · Independent verification
+                          not assessed
+                        </p>
+                        {evidence.data.highlights.map((item) => (
+                          <p key={item.label}>
+                            <strong>{item.label}:</strong> {item.detail}
+                          </p>
+                        ))}
+                        {Object.entries(evidence.data.claimBoundaries).map(
+                          ([kind, items]) => (
+                            <div key={kind}>
+                              <strong>
+                                {kind
+                                  .replace(/([A-Z])/g, " $1")
+                                  .toLowerCase()
+                                  .replace(/^./, (letter) =>
+                                    letter.toUpperCase(),
+                                  )}
+                              </strong>
+                              <ul>
+                                {items?.map((item: string) => (
+                                  <li key={item}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ),
+                        )}
+                      </div>
+                    )}
                   </div>
-                </form>
-              )}
+                )}
+                <div className="assistant-session">
+                  <p>
+                    {preview
+                      ? "Examples only. No questions are sent or saved."
+                      : assistant.persistence === "durable"
+                        ? "Chat saved in this browser"
+                        : "Temporary chat"}
+                  </p>
+                  <button
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => {
+                      void assistant.reset();
+                      dismissTools();
+                      toolsButton.current?.focus();
+                    }}
+                  >
+                    New chat
+                  </button>
+                  {!preview && (
+                    <details>
+                      <summary>Delete chat</summary>
+                      <p>Remove this conversation and its saved history?</p>
+                      <button
+                        type="button"
+                        disabled={disabled || !assistant.messages.length}
+                        onClick={() => {
+                          void assistant.reset(true);
+                          dismissTools();
+                          toolsButton.current?.focus();
+                        }}
+                      >
+                        Confirm delete
+                      </button>
+                    </details>
+                  )}
+                </div>
+              </section>
               {assistant.hydrating && (
                 <p className="assistant-muted" role="status">
                   Restoring this browser’s conversation…
                 </p>
               )}
-              {!assistant.messages.length && !recommendations.length && (
-                <div className="assistant-welcome">
-                  <MessageSquare
-                    size={24}
-                    strokeWidth={1.25}
-                    aria-hidden="true"
-                  />
-                  <h3>A useful way into the work.</h3>
-                  <p>
-                    Ask about an idea, examine the evidence, or find a project
-                    that fits your interests.
-                  </p>
-                  <div className="assistant-starters">
-                    {prompts.map((prompt) => (
-                      <button
-                        key={prompt}
-                        type="button"
-                        disabled={disabled}
-                        onClick={() => void assistant.submit(prompt, "chip")}
-                      >
-                        {prompt}
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </button>
-                    ))}
+              {!assistant.hydrating &&
+                !toolsOpen &&
+                !assistant.messages.length &&
+                !assistant.pendingQuestion &&
+                !recommendations.length && (
+                  <div className="assistant-welcome">
+                    <h3>
+                      {assistant.scope === "page"
+                        ? "What would you like to know?"
+                        : "Explore Daniel’s work."}
+                    </h3>
+                    <div className="assistant-starters">
+                      {prompts.map(({ text }) => (
+                        <button
+                          key={text}
+                          type="button"
+                          disabled={disabled}
+                          onClick={() => ask(text, "chip")}
+                        >
+                          {text}
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
               {!!recommendations.length && (
                 <details
                   className="assistant-recommendations"
@@ -602,17 +776,27 @@ export default function PortfolioAssistantShell() {
                   <Turn
                     key={turn.id}
                     message={turn}
+                    showContext={
+                      turn.role === "user" &&
+                      turn.pageSlug !== assistant.surface.slug
+                    }
                     sourceHref={
                       assistant.catalog.find(
                         (page) => page.slug === turn.pageSlug,
                       )?.href
                     }
                     disabled={disabled}
-                    onFollowUp={(question) =>
-                      void assistant.submit(question, "follow-up")
-                    }
+                    onFollowUp={(question) => ask(question, "follow-up")}
                   />
                 ))}
+                {assistant.pendingQuestion && (
+                  <article className="assistant-turn assistant-turn--user">
+                    <p className="assistant-turn-byline">You</p>
+                    <p className="assistant-answer">
+                      {assistant.pendingQuestion}
+                    </p>
+                  </article>
+                )}
               </div>
               {assistant.answering && (
                 <div className="assistant-status" role="status">
@@ -634,58 +818,6 @@ export default function PortfolioAssistantShell() {
                     >
                       Retry question
                     </button>
-                  )}
-                </div>
-              )}
-              {assistant.pageKnown && (
-                <div className="assistant-evidence">
-                  <button
-                    type="button"
-                    className="assistant-text-button"
-                    onClick={() => void showEvidence()}
-                    disabled={evidenceLoading}
-                  >
-                    <Check size={14} aria-hidden="true" />
-                    {evidenceLoading
-                      ? "Loading evidence…"
-                      : evidence?.slug === assistant.surface.slug
-                        ? "Hide page evidence"
-                        : "Inspect page evidence"}
-                  </button>
-                  {evidence?.slug === assistant.surface.slug && (
-                    <div>
-                      <Link href={getPortfolioHref(evidence.data.source.url)!}>
-                        {evidence.data.title}
-                      </Link>
-                      <p>
-                        Published portfolio content · Independent verification
-                        not assessed
-                      </p>
-                      {evidence.data.highlights.map((item) => (
-                        <p key={item.label}>
-                          <strong>{item.label}:</strong> {item.detail}
-                        </p>
-                      ))}
-                      {Object.entries(evidence.data.claimBoundaries).map(
-                        ([kind, items]) => (
-                          <div key={kind}>
-                            <strong>
-                              {kind
-                                .replace(/([A-Z])/g, " $1")
-                                .toLowerCase()
-                                .replace(/^./, (letter) =>
-                                  letter.toUpperCase(),
-                                )}
-                            </strong>
-                            <ul>
-                              {items?.map((item: string) => (
-                                <li key={item}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        ),
-                      )}
-                    </div>
                   )}
                 </div>
               )}
@@ -711,6 +843,7 @@ export default function PortfolioAssistantShell() {
                         return Promise.resolve({ error: "Invalid question." });
                       }
                       setFormError(null);
+                      dismissTools();
                       return assistant.submit(value, "input", entryPoint);
                     },
                   );
@@ -725,14 +858,19 @@ export default function PortfolioAssistantShell() {
                     name="question"
                     required
                     maxLength={4000}
-                    rows={2}
+                    rows={1}
+                    data-private=""
                     toolparamdescription="Question about this page or portfolio, up to 4,000 characters. To navigate, explicitly ask to open a named page."
                     value={assistant.draft}
                     onChange={(event) => assistant.setDraft(event.target.value)}
                     onKeyDown={(event) => {
                       if (
-                        (event.ctrlKey || event.metaKey) &&
-                        event.key === "Enter"
+                        event.key === "Enter" &&
+                        !event.shiftKey &&
+                        !event.nativeEvent.isComposing &&
+                        (event.ctrlKey ||
+                          event.metaKey ||
+                          matchMedia("(pointer: fine)").matches)
                       ) {
                         event.preventDefault();
                         event.currentTarget.form?.requestSubmit();
@@ -749,44 +887,19 @@ export default function PortfolioAssistantShell() {
                     type="submit"
                     className="assistant-send"
                     aria-label="Send question"
-                    disabled={disabled}
+                    disabled={
+                      disabled || (!annotations && !assistant.draft.trim())
+                    }
                   >
                     <ArrowUp size={18} />
                   </button>
                 </div>
                 <p className="assistant-privacy">
-                  Questions may be processed by OpenAI and saved for 90 days.
-                  Don’t include sensitive information.
+                  {preview
+                    ? "Preview only. No AI requests or saved chat."
+                    : "Uses OpenAI. Chat may be saved for 90 days. Don’t share private information."}
                 </p>
               </form>
-              <div className="assistant-session">
-                <span>
-                  {assistant.persistence === "durable"
-                    ? "Saved in this browser"
-                    : "Temporary session"}
-                </span>
-                <button
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => void assistant.reset()}
-                >
-                  New chat
-                </button>
-                <button
-                  type="button"
-                  disabled={disabled || !assistant.messages.length}
-                  onClick={() => {
-                    if (
-                      window.confirm(
-                        "Delete this conversation and its saved history?",
-                      )
-                    )
-                      void assistant.reset(true);
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
               {assistant.warning && (
                 <p className="assistant-warning" role="status">
                   {assistant.warning}
