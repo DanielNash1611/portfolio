@@ -64,6 +64,7 @@ export default function PortfolioRoleAnalysis({
   const id = useId();
   const field = useRef<HTMLTextAreaElement>(null);
   const pending = useRef<AbortController | null>(null);
+  const learningConsent = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLElement>(null);
   const [report, setReport] = useState<RoleFitReport | null>(null);
   const [busy, setBusy] = useState(false);
@@ -78,6 +79,7 @@ export default function PortfolioRoleAnalysis({
     pending.current?.abort();
     pending.current = null;
     if (field.current) field.current.value = "";
+    if (learningConsent.current) learningConsent.current.checked = false;
     setBusy(false);
     setError("");
     setReport(null);
@@ -90,6 +92,8 @@ export default function PortfolioRoleAnalysis({
     const controller = new AbortController();
     pending.current = controller;
     field.current.value = "";
+    const sampleTopics = learningConsent.current?.checked === true;
+    if (learningConsent.current) learningConsent.current.checked = false;
     setError("");
     setReport(null);
     setBusy(true);
@@ -100,7 +104,7 @@ export default function PortfolioRoleAnalysis({
         credentials: "omit",
         cache: "no-store",
         signal: controller.signal,
-        body: JSON.stringify({ jd }),
+        body: JSON.stringify({ jd, ...(sampleTopics ? { sampleTopics } : {}) }),
       });
       const payload = (await response.json()) as {
         report?: RoleFitReport;
@@ -167,10 +171,16 @@ export default function PortfolioRoleAnalysis({
           id={`portfolio-role-fit-disclosure-${id}`}
           className="assistant-muted"
         >
-          Analyze sends the job text to OpenAI. It isn’t added to portfolio
-          chat, analytics or saved by this site. Don’t paste confidential or
-          personal details.
+          Analyze sends the job text to OpenAI. This site doesn’t save the
+          job text or add it to chat. Don’t paste confidential or personal
+          details.
         </p>
+        {process.env.NEXT_PUBLIC_PORTFOLIO_GUIDE_LEARNING_ENABLED === "true" && (
+          <label className="assistant-muted">
+            <input type="checkbox" ref={learningConsent} />{" "}
+            Help improve the Guide by counting broad skill topics, not job text.
+          </label>
+        )}
         <div className="assistant-role-actions">
           <button className="assistant-primary" type="submit" disabled={busy}>
             {busy ? "Analyzing…" : "Analyze with AI"}

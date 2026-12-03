@@ -20,7 +20,6 @@ export default function HomePortfolioGuide({
   page?: PublicSurface;
   questions?: readonly PageGuideQuestion[];
 } = {}) {
-  const scope = page ? "page" : "portfolio";
   const assistant = usePortfolioAssistant();
   const enabled = assistant?.enabled ?? false;
   const preview = assistant?.preview ?? false;
@@ -31,10 +30,9 @@ export default function HomePortfolioGuide({
   function ask(input: string, source: "input" | "chip") {
     const text = input.trim();
     if (!text || !ready || !assistant) return;
-    assistant.setScope(scope);
     assistant.setLensOpen(false);
     assistant.setDraft(text);
-    void assistant.submit(text, source, "ui", scope);
+    void assistant.submit(text, source);
     setQuestion("");
   }
 

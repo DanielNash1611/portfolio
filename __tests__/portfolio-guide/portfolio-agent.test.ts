@@ -542,3 +542,98 @@ test("WebMCP role-fit is opt-in, bounded, cancellable, and described as sending 
   caller.abort();
   assert.equal(requests[0][1].aborted, true);
 });
+
+test("automatic scope answers the current page first and widens without asking a router", async () => {
+  const scenarios = [
+    {
+      question: "How did Daniel standardize prioritization?",
+      expectedSlug: "product-philosophy",
+      ids: ["product-philosophy:prioritization", "product-philosophy:operating-value"],
+      expected: /RICE.*shared language/s,
+      unexpected: /org chart|executive adoption|did not|couldn.t retrieve/i,
+    },
+    {
+      question: "What does this prove about Daniel's product leadership?",
+      expectedSlug: "product-philosophy",
+      ids: ["product-philosophy:practice-leadership", "product-philosophy:operating-value"],
+      expected: /standardized lifecycle.*shared language/is,
+      unexpected: /org chart|executive adoption|did not|couldn.t retrieve/i,
+    },
+    {
+      question: "Looking at the whole portfolio, did this have executive adoption?",
+      expectedSlug: "product-philosophy",
+      ids: ["product-philosophy:framework-adoption"],
+      expected: /product-types framework.*did not ultimately gain executive adoption/i,
+      unexpected: /org chart|business impact metrics/i,
+    },
+    {
+      question: "Tell me about the checkout redesign",
+      expectedSlug: "checkout-redesign",
+      ids: ["checkout-redesign:evidence-0"],
+      expected: /16M.*estimated annualized revenue impact/i,
+      unexpected: /product-types framework/i,
+    },
+  ];
+  for (const scenario of scenarios) {
+    let calls = 0;
+    const result = await generatePortfolioGuideResponse({
+      ...request("product-philosophy"),
+      scope: "auto",
+      message: scenario.question,
+    }, {
+      apiKey: "test",
+      decisions: { enabled: true, apiKey: "test", fetch: async () => {
+        throw new Error("Automatic scope must not call Decisions");
+      } },
+      client: { responses: { create: async (params: { input: Array<{ content: string }>; tools?: unknown[] }) => {
+        calls++;
+        assert.equal(params.tools, undefined);
+        const packet = JSON.parse(params.input[1].content);
+        assert.equal(packet.currentPage.identity.slug, scenario.expectedSlug);
+        return { output_text: JSON.stringify({ blockIds: scenario.ids }) };
+      } } } as never,
+    });
+    assert.equal(calls, 1);
+    assert.equal(result.normalizationStatus, "selected-blocks");
+    assert.match(result.response.answer, scenario.expected);
+    assert.doesNotMatch(result.response.answer, scenario.unexpected);
+  }
+});
+
+test("a broad automatic question has one bounded career lookup and still answers when the lookup times out", async (t) => {
+  const deadline = new AbortController();
+  t.mock.method(AbortSignal, "timeout", (ms: number) => {
+    assert.equal(ms, 4_000);
+    return deadline.signal;
+  });
+  let evidenceCalls = 0;
+  t.mock.method(globalThis, "fetch", async (_url: string, init?: RequestInit) => {
+    evidenceCalls++;
+    return new Promise<Response>((_resolve, reject) => {
+      const signal = init?.signal;
+      assert.ok(signal);
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      deadline.abort(new DOMException("Synthetic evidence timeout", "TimeoutError"));
+    });
+  });
+  let modelCalls = 0;
+  const result = await generatePortfolioGuideResponse({
+    ...request("site-home"),
+    scope: "auto",
+    message: "What is his strongest evidence of AI product leadership across the portfolio?",
+  }, {
+    apiKey: "test",
+    evidenceConfig: { apiKey: "test", apiUrl: "https://synthetic.test", timeoutMs: 4_000 },
+    client: { responses: { create: async (params: { input: Array<{ content: string }> }) => {
+      modelCalls++;
+      const packet = JSON.parse(params.input[1].content);
+      const supporting = packet.approvedBlocks.find((block: { pageSlug: string }) => block.pageSlug !== "site-home");
+      assert.ok(supporting);
+      return { output_text: JSON.stringify({ blockIds: [supporting.id] }) };
+    } } } as never,
+  });
+  assert.equal(modelCalls, 1);
+  assert.equal(evidenceCalls, 1);
+  assert.equal(result.response.evidenceMeta?.evidenceUnavailableReason, "timeout");
+  assert.match(result.response.answer, /published portfolio sources/);
+});

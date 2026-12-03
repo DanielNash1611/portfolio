@@ -405,7 +405,7 @@
 .assistant-status {
   font-size: 11px;
   line-height: 1.8;
-  padding: 20px 0;
+  padding: 0 0 6px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -732,4 +732,10 @@
 /* The redesigned homepage gives the same guide its own in-page entry. */
 body:has([data-home-guide]) .assistant-launcher {
   display: none;
+}
+
+.assistant-response-timer {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }

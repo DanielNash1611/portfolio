@@ -36,6 +36,17 @@ function followUpHref(label: string) {
   return /^contact daniel$/i.test(label.trim()) ? "/contact" : null;
 }
 
+function ResponseTimer({ startedAt }: { startedAt: number }) {
+  const [now, setNow] = useState(startedAt);
+  useEffect(() => {
+    const tick = () => setNow(performance.now());
+    tick();
+    const interval = setInterval(tick, 250);
+    return () => clearInterval(interval);
+  }, [startedAt]);
+  return <span className="assistant-response-timer" aria-hidden="true">{Math.max(0, Math.floor((now - startedAt) / 1000))}s</span>;
+}
+
 function Turn({
   message,
   sourceHref,
@@ -61,7 +72,7 @@ function Turn({
   return (
     <article className={`assistant-turn assistant-turn--${message.role}`}>
       <p className="assistant-turn-byline">
-        {message.role === "user" ? "You" : "Guide"}
+        {message.role === "user" ? "You" : message.evidenceFollowUp ? "Guide · More evidence" : "Guide"}
       </p>
       {showContext && message.pageTitle && (
         <p className="assistant-turn-context">
@@ -462,7 +473,7 @@ export default function PortfolioAssistantShell() {
               </div>
               <div className="assistant-context">
                 <p title={assistant.surface.title}>
-                  {assistant.scope === "page"
+                  {assistant.scope !== "portfolio"
                     ? assistant.surface.title
                     : "Daniel Nash’s work"}
                 </p>
@@ -472,10 +483,11 @@ export default function PortfolioAssistantShell() {
                     value={assistant.scope}
                     onChange={(event) =>
                       assistant.setScope(
-                        event.target.value as "page" | "portfolio",
+                        event.target.value as "auto" | "page" | "portfolio",
                       )
                     }
                   >
+                    <option value="auto">Automatic</option>
                     <option
                       value="page"
                       disabled={
@@ -798,15 +810,6 @@ export default function PortfolioAssistantShell() {
                   </article>
                 )}
               </div>
-              {assistant.answering && (
-                <div className="assistant-status" role="status">
-                  <span className="assistant-working" /> Working with the public
-                  evidence…
-                  <button type="button" onClick={assistant.cancel}>
-                    Stop
-                  </button>
-                </div>
-              )}
               {(assistant.error || formError) && (
                 <div className="assistant-error" role="alert">
                   <p>{assistant.error ?? formError}</p>
@@ -823,6 +826,16 @@ export default function PortfolioAssistantShell() {
               )}
             </div>
             <footer className="assistant-composer">
+              {assistant.answering && (
+                <div className="assistant-status" role="status">
+                  <span className="assistant-working" aria-hidden="true" />
+                  <span>{assistant.checkingEvidence ? "Checking deeper career evidence…" : "Working with the public evidence…"}</span>
+                  {assistant.startedAt !== null && <ResponseTimer startedAt={assistant.startedAt} />}
+                  <button type="button" onClick={assistant.cancel}>
+                    {assistant.checkingEvidence ? "Stop search" : "Stop"}
+                  </button>
+                </div>
+              )}
               <form
                 toolname={annotations ? "ask_portfolio_guide" : undefined}
                 tooldescription={
@@ -877,9 +890,11 @@ export default function PortfolioAssistantShell() {
                       }
                     }}
                     placeholder={
-                      assistant.scope === "page"
-                        ? "Ask about this page…"
-                        : "Ask about the portfolio…"
+                      assistant.scope === "auto"
+                        ? "Ask about Daniel’s work…"
+                        : assistant.scope === "page"
+                          ? "Ask about this page…"
+                          : "Ask about the portfolio…"
                     }
                     disabled={formFieldDisabled}
                   />
@@ -897,7 +912,9 @@ export default function PortfolioAssistantShell() {
                 <p className="assistant-privacy">
                   {preview
                     ? "Preview only. No AI requests or saved chat."
-                    : "Uses OpenAI. Chat may be saved for 90 days. Don’t share private information."}
+                    : process.env.NEXT_PUBLIC_PORTFOLIO_GUIDE_LEARNING_ENABLED === "true"
+                      ? "Uses OpenAI. Chat may be saved for 90 days. Broad question topics help improve the Guide. Don’t share private information."
+                      : "Uses OpenAI. Chat may be saved for 90 days. Don’t share private information."}
                 </p>
               </form>
               {assistant.warning && (

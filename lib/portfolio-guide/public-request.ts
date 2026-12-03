@@ -207,6 +207,7 @@ export function parsePortfolioGuideTurnRequest(
   const message = typeof value.message === "string" ? value.message.trim() : "";
   if (
     (value.scope !== undefined &&
+      value.scope !== "auto" &&
       value.scope !== "page" &&
       value.scope !== "portfolio") ||
     (value.entryPoint !== undefined &&

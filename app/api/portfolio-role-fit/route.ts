@@ -1,4 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { guideLearningEnabled, recordGuideLearning } from "@/lib/portfolio-guide/learning-store";
+import { roleFitLearningTopics } from "@/lib/portfolio-guide/learning-topics";
+import { after, NextRequest, NextResponse } from "next/server";
 import { getAppEnv } from "@/lib/db";
 import { getClientIp, isAllowedOrigin } from "@/lib/contact";
 import {
@@ -53,8 +55,14 @@ export async function POST(request: NextRequest) {
     return json({ error: "Expected a job description." }, 415);
 
   let jd: unknown;
+  let sampleTopics = false;
   try {
-    jd = ((await readBoundedJson(request, 50_000)) as { jd?: unknown })?.jd;
+    const payload = (await readBoundedJson(request, 50_000)) as {
+      jd?: unknown;
+      sampleTopics?: unknown;
+    } | null;
+    jd = payload?.jd;
+    sampleTopics = payload?.sampleTopics === true;
   } catch {
     return json({ error: "Couldn't read the job description." }, 400);
   }
@@ -96,6 +104,13 @@ export async function POST(request: NextRequest) {
       AbortSignal.timeout(48_000),
     ]);
     const report = await buildRoleFit(jd, roleFitModel(apiKey, signal));
+    if (sampleTopics && guideLearningEnabled(request.headers)) {
+      const { observed, gaps } = roleFitLearningTopics(report.requirements);
+      if (observed.length) after(() => recordGuideLearning([
+        { source: "role-fit", topics: observed },
+        { source: "role-fit-gap", topics: gaps },
+      ]));
+    }
     return json({ report });
   } catch {
     // No request text, model prompts, outputs, traces or provider error payloads.

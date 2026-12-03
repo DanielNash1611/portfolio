@@ -19,6 +19,7 @@ export async function retrieveGuideSources(
     signal?: AbortSignal;
     semantic?: boolean;
     evidenceConfig?: EvidenceConfig;
+    resolvedScope?: ReturnType<typeof resolveQuestionScope>;
     portfolioSearch?: (
       scope: ReturnType<typeof resolveQuestionScope>,
     ) => Promise<Awaited<ReturnType<typeof searchPortfolio>>>;
@@ -27,7 +28,7 @@ export async function retrieveGuideSources(
     ) => ReturnType<typeof callEvidenceTool>;
   },
 ) {
-  const scope = resolveQuestionScope(request);
+  const scope = { ...(config.resolvedScope ?? resolveQuestionScope(request)) };
   if (/\b(?:role|fit|relevan\w*|requirements?)\b/i.test(request.message)) {
     const role = request.sessionContext.visitorIntent?.rawInput?.slice(0, 1000);
     if (role) scope.query += `\nDeclared role requirements: ${role}`;

@@ -4,7 +4,7 @@ import type { GuideScope, PublicSurface } from "./types";
 import type { RelatedPage } from "@/lib/portfolio-guide/types";
 
 export function guideStarters(surface: PublicSurface, scope: GuideScope) {
-  return scope === "page"
+  return scope !== "portfolio"
     ? (pageGuideQuestions[surface.href] ?? homeGuideQuestions)
     : homeGuideQuestions;
 }

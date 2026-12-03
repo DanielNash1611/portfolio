@@ -1,5 +1,7 @@
+import { guideLearningEnabled, recordGuideLearning } from "@/lib/portfolio-guide/learning-store";
+import { learningTopics } from "@/lib/portfolio-guide/learning-topics";
 import { getPageContextBySlug, getPortfolioContext } from "@/lib/portfolio-guide/context";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { getClientIp, isAllowedOrigin } from "@/lib/contact";
 import {
   getGuideSurfaceContext,
@@ -19,6 +21,8 @@ import {
 } from "@/lib/portfolio-guide/public-request";
 import { generatePortfolioGuideResponse } from "@/lib/portfolio-guide/service";
 import { handlePortfolioGuideRequest } from "@/lib/portfolio-guide/http";
+import { GUIDE_STREAM_TYPE, createGuideStream } from "@/lib/portfolio-guide/progressive-transport";
+import type { CopilotResponse } from "@/lib/portfolio-guide/types";
 import { PORTFOLIO_GUIDE_PROMPT_VERSION } from "@/lib/portfolio-guide/constants";
 import { getPortfolioGuideModel } from "@/lib/portfolio-guide/model";
 import type {
@@ -72,9 +76,9 @@ function toInternalRequest(input: {
 
 async function runStatelessFallback(
   request: PortfolioGuideTurnRequest,
-  reason: string,
   persistenceStatus: "disabled" | "degraded" = "degraded",
-  signal?: AbortSignal,
+  signal: AbortSignal,
+  progressive = false,
 ) {
   const sessionSignals = mergeGuideSessionSignals(
     request.sessionSignals,
@@ -97,18 +101,24 @@ async function runStatelessFallback(
       { status: 400 },
     );
   }
+  const fields = {
+    persistenceStatus,
+    persistenceWarning: persistenceStatus === "degraded"
+      ? "This answer worked, but the conversation could not be saved. Your current browser keeps a temporary copy."
+      : undefined,
+  };
+  if (progressive) {
+    const body = createGuideStream(signal, async (first, activeSignal) => {
+      const result = await handlePortfolioGuideRequest(internalRequest, {
+        signal: activeSignal,
+        onFirstAnswer: (answer) => first({ ...answer, ...fields }),
+      });
+      return { ...result.body, ...fields };
+    });
+    return new NextResponse(body, { headers: { "Content-Type": GUIDE_STREAM_TYPE, "Cache-Control": "no-store, no-transform" } });
+  }
   const result = await handlePortfolioGuideRequest(internalRequest, { signal });
-  return NextResponse.json(
-    {
-      ...result.body,
-      persistenceStatus,
-      persistenceWarning:
-        persistenceStatus === "degraded"
-          ? "This answer worked, but the conversation could not be saved. Your current browser keeps a temporary copy."
-          : undefined,
-    },
-    { status: result.status },
-  );
+  return NextResponse.json({ ...result.body, ...fields }, { status: result.status });
 }
 
 export async function POST(req: NextRequest) {
@@ -141,12 +151,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const progressive = assistantEnabled() && publicRequest.entryPoint !== "webmcp" &&
+    req.headers.get("accept")?.split(",").some((value) => value.trim() === GUIDE_STREAM_TYPE);
+
   if (!isDurablePortfolioGuideEnabled()) {
     return runStatelessFallback(
       publicRequest,
-      "durable_conversations_disabled",
       "disabled",
       req.signal,
+      progressive,
     );
   }
 
@@ -242,27 +255,49 @@ export async function POST(req: NextRequest) {
         turnIndex: begun.turnIndex,
       },
     };
-    const result = await handlePortfolioGuideRequest(internalRequest, {
-      signal: req.signal,
-      logger: createPortfolioGuideInteractionLogger(),
-      createRequestId: () => begun.requestId,
-      generateResponse: (request, config) => {
-        generationStarted = true;
-        return generatePortfolioGuideResponse(request, {
-          ...config,
-          conversationHistorySearch: (query, maxResults) =>
-            store.searchUserMessages(conversation.id, query, maxResults),
-        });
-      },
-    });
+    const execute = async (signal: AbortSignal, onFirstAnswer?: (answer: CopilotResponse) => void) => {
+      const result = await handlePortfolioGuideRequest(internalRequest, {
+        signal,
+        onFirstAnswer,
+        logger: createPortfolioGuideInteractionLogger(),
+        createRequestId: () => begun.requestId,
+        generateResponse: (request, config) => {
+          generationStarted = true;
+          return generatePortfolioGuideResponse(request, {
+            ...config,
+            conversationHistorySearch: (query, maxResults) =>
+              store.searchUserMessages(conversation.id, query, maxResults),
+          });
+        },
+      });
+      if (
+        result.status === 200 && publicRequest.entryPoint !== "webmcp" &&
+        publicRequest.source === "input" && guideLearningEnabled(req.headers) &&
+        !("evidenceMeta" in result.body && result.body.evidenceMeta?.publicAnswerId)
+      ) {
+        const topics = learningTopics(publicRequest.message);
+        if (topics.length) after(() => recordGuideLearning([{ source: "chat", topics }]));
+      }
+      return result;
+    };
+    const fields = {
+      persistenceStatus: "durable" as const,
+      expiresAt,
+      turnId: begun.interactionId,
+      turnIndex: begun.turnIndex,
+    };
+    if (progressive) {
+      const body = createGuideStream(req.signal, async (first, signal) => {
+        const result = await execute(signal, (answer) => first({ ...answer, ...fields }));
+        return { ...result.body, ...fields };
+      });
+      const response = new NextResponse(body, { headers: { "Content-Type": GUIDE_STREAM_TYPE, "Cache-Control": "no-store, no-transform" } });
+      if (newToken) setGuideConversationCookie(response, newToken);
+      return response;
+    }
+    const result = await execute(req.signal);
     const response = NextResponse.json(
-      {
-        ...result.body,
-        persistenceStatus: "durable",
-        expiresAt,
-        turnId: begun.interactionId,
-        turnIndex: begun.turnIndex,
-      },
+      { ...result.body, ...fields },
       { status: result.status },
     );
     if (newToken) {
@@ -279,9 +314,9 @@ export async function POST(req: NextRequest) {
     }
     return runStatelessFallback(
       publicRequest,
-      error instanceof Error ? error.message : "persistence_unavailable",
       "degraded",
       req.signal,
+      progressive,
     );
   }
 }

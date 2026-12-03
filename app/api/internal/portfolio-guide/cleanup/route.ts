@@ -1,3 +1,4 @@
+import { pruneGuideLearning } from "@/lib/portfolio-guide/learning-store";
 import { NextRequest, NextResponse } from "next/server";
 import {
   createPortfolioGuideConversationStore,
@@ -24,6 +25,11 @@ export async function GET(req: NextRequest) {
   } catch {
     feedback = { error: "Feedback cleanup failed" };
     console.error("[feedback:cleanup] Persistence failed");
+  }
+  try {
+    await pruneGuideLearning();
+  } catch {
+    console.warn("[guide-learning:cleanup] Could not expire topic counts");
   }
   if (!isDurablePortfolioGuideEnabled()) {
     return NextResponse.json(

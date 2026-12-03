@@ -232,6 +232,9 @@ export type GuideCitation = {
   kind: "portfolio" | "approved_career";
 };
 export type EvidenceMetadata = {
+  publicAnswerId?: string;
+  /** Server time to the first visible stage, excluding durable turn admission. */
+  firstAnswerLatencyMs?: number;
   retrievedEvidenceIds?: string[];
   retrievalMode?: string;
   careerRetrievalMode?: string;
@@ -247,7 +250,10 @@ export type EvidenceMetadata = {
   warnings?: string[];
 };
 
+export type GuideEvidenceFollowUp = { answer: string; citations: GuideCitation[] };
+
 export type CopilotResponse = {
+  evidenceFollowUp?: GuideEvidenceFollowUp;
   /** Server-created navigation action, never model-written. */
   action?: import("@/lib/portfolio-agent/types").NavigationAction;
   citations?: GuideCitation[];
@@ -266,6 +272,7 @@ export type CopilotResponse = {
 };
 
 export type GuideConversationMessage = CopilotConversationMessage & {
+  evidenceFollowUp?: true;
   id: string;
   createdAt: string;
   turnId?: string;

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "product-practices-prioritization",
+    "page": "product-philosophy",
+    "scope": "page",
+    "entrySlugs": [
+      "product-philosophy"
+    ],
+    "questions": [
+      "How did Daniel standardize prioritization?",
+      "How did Daniel use RICE to prioritize?",
+      "How did teams prioritize work on this page?"
+    ],
+    "answer": "Daniel combined RICE scoring with quick estimates grounded in available data, so teams could compare proposals on the same scale. It gave Product, Engineering, and stakeholders a shared way to discuss tradeoffs.",
+    "proof": [
+      "authoredSections.3.snippets.1",
+      "authoredSections.7.snippets.0"
+    ],
+    "searchDeeper": true,
+    "reviewedProof": "258749c4aa07e9c64a63bf611dc0cc5129da51d3d64ffe99b1786fb849d9cfbe"
+  },
+  {
+    "id": "product-practices-roadmap",
+    "page": "product-philosophy",
+    "scope": "page",
+    "entrySlugs": [
+      "product-philosophy"
+    ],
+    "questions": [
+      "How did he make roadmaps clearer?",
+      "How did Daniel make roadmaps clearer?",
+      "What roadmap format did Daniel standardize?"
+    ],
+    "answer": "Daniel standardized roadmap communication around Now / Next / Later. It gave teams a shared way to distinguish work happening now from what was further out.",
+    "proof": [
+      "authoredSections.4.snippets.2"
+    ],
+    "reviewedProof": "43e5e0ff87a6967c70514506a863afa297cd7b50d2ff30eec40ff333f6d59bcb"
+  },
+  {
+    "id": "product-practices-ai",
+    "page": "product-philosophy",
+    "scope": "page",
+    "entrySlugs": [
+      "product-philosophy"
+    ],
+    "questions": [
+      "Where did AI help the process?",
+      "How did Daniel use AI in product planning?",
+      "What did the Custom GPTs help product managers do?"
+    ],
+    "answer": "Custom GPTs helped teams generate ideas, frame opportunities, estimate ROI, and draft product requirements. The aim was to spend less time formatting work and more time evaluating and delivering it.",
+    "proof": [
+      "authoredSections.5.snippets.1",
+      "authoredSections.5.snippets.2"
+    ],
+    "reviewedProof": "9bd105f99e3c61c2c59c01a933b8d6233f94c87778227a1200db78718cebb7f7"
+  },
+  {
+    "id": "roadmap-direction",
+    "page": "contact-center-roadmap",
+    "scope": "broad",
+    "entrySlugs": [
+      "site-home",
+      "site-work",
+      "site-case-studies"
+    ],
+    "questions": [
+      "How did Daniel set direction for the contact center?",
+      "How did Daniel build the contact center roadmap?",
+      "How did Daniel lead the contact center roadmap?"
+    ],
+    "answer": "Daniel interviewed leaders, watched agents work, and combined competing requests before building the roadmap. He mapped which tools agents used most and got Contact Center and Technology leaders behind tackling smaller, high-impact changes first.",
+    "proof": [
+      "authoredSections.1.snippets.0",
+      "authoredSections.1.snippets.1",
+      "authoredSections.1.snippets.3",
+      "authoredSections.2.snippets.0"
+    ],
+    "reviewedProof": "f995c7b267f32ce5ac6384f2f6def8a37fd76bd21c0767376863d3bccfa047ab"
+  },
+  {
+    "id": "roadmap-sequencing",
+    "page": "contact-center-roadmap",
+    "scope": "page",
+    "entrySlugs": [
+      "contact-center-roadmap"
+    ],
+    "questions": [
+      "Why did returns come first?",
+      "Why did UPS returns come before the Salesforce integration?",
+      "Why did Daniel prioritize returns first?"
+    ],
+    "answer": "Moving UPS returns into the order system could help agents sooner. Most of the benefit from the larger OMS–Salesforce integration was expected near the end of an estimated 18 months, so Daniel persuaded leadership to do smaller changes first and phase the broader integration.",
+    "proof": [
+      "authoredSections.2.snippets.0",
+      "authoredSections.2.snippets.1"
+    ],
+    "reviewedProof": "48b2801056592775e450223ab92c6e4ffd33828b1ea66e082b88c1fc46fbac1c"
+  },
+  {
+    "id": "checkout-speed-and-conversion",
+    "page": "checkout-redesign",
+    "scope": "page",
+    "entrySlugs": [
+      "checkout-redesign"
+    ],
+    "questions": [
+      "Did checkout get faster or convert better?",
+      "Did checkout get faster and convert better?",
+      "How much faster was the redesigned checkout?"
+    ],
+    "answer": "Both. In follow-up usability testing, full checkout time dropped from 3:00 to 2:03, roughly 30% faster. A separate post-launch A/B test measured about a 3% conversion lift.",
+    "proof": [
+      "authoredSections.7.snippets.0",
+      "authoredSections.7.snippets.1"
+    ],
+    "reviewedProof": "b248587b9fdb6ef74bcee9cc70105a24db11c819568e8a0b1b0e9afdfbadf4a3"
+  },
+  {
+    "id": "checkout-business-results",
+    "page": "checkout-redesign",
+    "scope": "broad",
+    "entrySlugs": [
+      "site-home",
+      "site-work",
+      "site-case-studies"
+    ],
+    "questions": [
+      "What did the checkout redesign achieve?",
+      "What was the impact of the checkout redesign?",
+      "What did the checkout A/B test measure?"
+    ],
+    "answer": "The post-launch A/B test measured about a 3% conversion lift, which translated to an estimated $16 million in annualized revenue impact, not booked revenue. Separately, usability tests showed the full checkout flow was roughly 30% faster.",
+    "proof": [
+      "authoredSections.7.snippets.0",
+      "authoredSections.7.snippets.1",
+      "authoredSections.7.snippets.2"
+    ],
+    "reviewedProof": "b0749bb65a4d13922929363c8f3eefd39c5b0909cb18680c98657845c1dbf00e"
+  },
+  {
+    "id": "chatgpt-enterprise-scale",
+    "page": "chatgpt-enterprise",
+    "scope": "broad",
+    "entrySlugs": [
+      "site-home",
+      "site-work",
+      "site-case-studies"
+    ],
+    "questions": [
+      "How did Daniel scale AI?",
+      "How did he scale AI beyond a pilot?",
+      "How did Daniel scale ChatGPT Enterprise?",
+      "How did Daniel scale AI beyond the pilot?"
+    ],
+    "answer": "Daniel started with a controlled contact-center pilot, then built governance and training with cross-functional partners and started a grassroots ChatGPT Champions program. Later reporting put company-wide adoption at about 1,000 licensed users and 800 active users. The activity window wasn’t specified.",
+    "proof": [
+      "authoredSections.0.snippets.0",
+      "authoredSections.7.snippets.1",
+      "authoredSections.7.snippets.3"
+    ],
+    "reviewedProof": "d8503e8693fe5af591623c86efbf5ef6dac83f44b0fd6552ce0d74448b4b630a"
+  },
+  {
+    "id": "chatgpt-enterprise-active-users",
+    "page": "chatgpt-enterprise",
+    "scope": "page",
+    "entrySlugs": [
+      "chatgpt-enterprise"
+    ],
+    "questions": [
+      "How many people used ChatGPT Enterprise?",
+      "How many active users did ChatGPT Enterprise have?",
+      "How many licensed users did ChatGPT Enterprise have?"
+    ],
+    "answer": "Later company-wide reporting put ChatGPT Enterprise at about 1,000 licensed users and 800 active users. The measurement window wasn’t specified, so 800 isn’t a daily active user figure.",
+    "proof": [
+      "evidenceHighlights.0.detail"
+    ],
+    "reviewedProof": "19008cbcac29597c7ba62d79264b922ef84f0975f06ef4395d31a4de157c8fe6"
+  },
+  {
+    "id": "jpd-adoption",
+    "page": "jira-product-discovery",
+    "scope": "page",
+    "entrySlugs": [
+      "jira-product-discovery"
+    ],
+    "questions": [
+      "What changed after Jira Product Discovery rolled out?",
+      "How did Jira Product Discovery change planning?",
+      "How many PMs adopted Jira Product Discovery?"
+    ],
+    "answer": "The core product organization moved from rebuilding plans each quarter to updating priorities on an ongoing basis. All nine PMs in that core group adopted Jira Product Discovery, supported by an eight-week onboarding program.",
+    "proof": [
+      "authoredSections.3.snippets.3",
+      "authoredSections.4.snippets.0",
+      "authoredSections.4.snippets.1"
+    ],
+    "reviewedProof": "02d82ba3eca46d2f569b7f5df8e50ce529a27b895b8b40dfb0bd22e99675d1c1"
+  },
+  {
+    "id": "tabletop-symphony-overview",
+    "page": "tabletop-symphony",
+    "scope": "page",
+    "entrySlugs": [
+      "tabletop-symphony"
+    ],
+    "questions": [
+      "What is Tabletop Symphony?",
+      "What does Tabletop Symphony do?",
+      "How does Tabletop Symphony help game masters?"
+    ],
+    "answer": "Tabletop Symphony is a private working alpha that adapts composer-built music to the mood of a live tabletop session. It’s designed to support the story while leaving the Game Master in control.",
+    "proof": [
+      "evidenceHighlights.0.detail",
+      "evidenceHighlights.1.detail",
+      "authoredSections.1.snippets.0"
+    ],
+    "reviewedProof": "9b0cda2086a7c8cf8c8fcc7108b06dced58281162b3d767e9c00dce05429d2fe"
+  },
+  {
+    "id": "resume-downloads",
+    "page": "site-resume",
+    "scope": "page",
+    "entrySlugs": [
+      "site-resume"
+    ],
+    "questions": [
+      "Where can I download Daniel’s résumé?",
+      "Where can I download Daniel's resume?",
+      "Where can I find Daniel's résumé downloads?"
+    ],
+    "answer": "The Résumé page has downloads for both Senior AI Product Manager and AI Product Leader. Pick the version that lines up with the role you’re considering.",
+    "proof": [
+      "authoredSections.1.snippets.0",
+      "authoredSections.1.snippets.1"
+    ],
+    "reviewedProof": "564805ff542f5fedf87d28da0a31329a8c1200b252bcdbae10d6313351b72e89"
+  }
+]

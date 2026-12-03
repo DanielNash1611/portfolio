@@ -124,3 +124,11 @@ Prefer cases that encode real trust risks:
 ## Release boundary (October 21)
 
 This PR extracts evaluation controls onto current main without changing production answering. Search-specific frozen adapters are reconciled in PR #13; `--retrieval` and `--live-evidence` fail explicitly here. Site-wide cases land with the assistant release. No original 35-record private-pipeline snapshot is imported. Historical replay does not prove changed code or live quality.
+
+## Reviewed instant answers
+
+`content/projects/public-guide-answers.json` is a small, read-only bank of reviewed public answers, not shared visitor memory. The Guide matches a complete approved question or paraphrase within the entry's intended page and scope. Job lenses, WebMCP turns, and unmatched or multi-part questions use the existing answer path. Nothing from a chat, generated résumé, or submitted job description is written to the bank.
+
+Each answer is tied to its canonical page, exact source excerpts, and the page's claim boundaries by a fingerprint. Missing or changed evidence disables that entry until someone reviews the answer against the updated sources and updates its fingerprint with `publicAnswerProofRevision`. A scope match that permits deeper evidence can still emit the reviewed answer first while the normal scoped lookup runs; the other entries need neither a model nor that lookup. The usual turn admission and persistence apply.
+
+For evaluation, compare `evidenceMeta.firstAnswerLatencyMs` for bank hits (identified by `publicAnswerId`) with first-stage times for normal streamed turns. The timer measures server response preparation after route setup, not browser round trip. Monitor hit rate and manually review near misses before expanding the bank. Do not infer production latency from local fixtures.
