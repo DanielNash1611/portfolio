@@ -58,7 +58,6 @@ type TurnSnapshot = {
   request: PortfolioGuideTurnRequest;
   path: string;
   page: PublicSurface;
-  draft: string;
   revision: number;
 };
 type AssistantContext = {
@@ -301,6 +300,9 @@ export default function PortfolioAssistantProvider({
     active.current = controller;
     setAnswering(true);
     setPendingQuestion(snapshot.request.message);
+    setDraft((current) =>
+      current.trim() === snapshot.request.message ? "" : current,
+    );
     last.current = snapshot;
     setOpen(true);
     setBusy(true);
@@ -340,7 +342,6 @@ export default function PortfolioAssistantProvider({
       }
       setPersistence(result.persistenceStatus ?? "disabled");
       setWarning(result.persistenceWarning ?? null);
-      setDraft((current) => (current === snapshot.draft ? "" : current));
       if (
         result.action &&
         canApplyNavigation({
@@ -370,6 +371,9 @@ export default function PortfolioAssistantProvider({
           ? cause.message
           : "The assistant could not answer right now.";
       setError(detail);
+      setDraft((current) =>
+        current.trim() ? current : snapshot.request.message,
+      );
       return { error: detail };
     } finally {
       operation.current = false;
@@ -427,7 +431,6 @@ export default function PortfolioAssistantProvider({
     return perform({
       path: pathname,
       page: surface,
-      draft: input,
       revision: revision.current,
       request: {
         clientTurnId: id(),
