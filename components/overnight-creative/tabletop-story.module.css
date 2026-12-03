@@ -1,7 +1,7 @@
 .project {
   --gold: #e4bc65;
-  color: #f4ebdd;
-  background: #07111d;
+  color: var(--studio-ink);
+  background: var(--studio-paper);
 }
 .hero {
   position: relative;
@@ -14,14 +14,19 @@
 .heroArt {
   object-fit: cover;
   object-position: center 45%;
-  opacity: 0.7;
+  opacity: 0.36;
 }
 .heroShade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #07111df5, #07111dc4 48%, #07111d40),
-    linear-gradient(0deg, #07111d, transparent 50%);
+    linear-gradient(
+      90deg,
+      var(--studio-paper),
+      rgb(var(--studio-paper-rgb) / 0.85) 48%,
+      rgb(var(--studio-paper-rgb) / 0.38)
+    ),
+    linear-gradient(0deg, var(--studio-paper), transparent 52%);
 }
 .heroGrid {
   position: relative;
@@ -41,8 +46,13 @@
   line-height: 1.6;
   color: var(--gold);
 }
+.hero .eyebrow,
+.reading .eyebrow {
+  color: var(--studio-accent);
+}
+
 .hero h1 {
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-weight: 400;
   font-size: clamp(4rem, 7.5vw, 8rem);
   line-height: 0.85;
@@ -50,24 +60,24 @@
   margin: 1.6rem 0;
 }
 .tagline {
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(1.5rem, 2.5vw, 2.5rem);
   font-style: italic;
   line-height: 1.15;
-  color: #e4bc65;
+  color: var(--studio-accent);
 }
 .premise {
   max-width: 46ch;
   margin-top: 1.5rem;
   font-size: 1rem;
   line-height: 1.8;
-  color: #d0d6cd;
+  color: var(--studio-muted);
 }
 .role {
   margin-top: 1rem;
   font-size: 0.7rem;
   line-height: 1.8;
-  color: #bfcbbf;
+  color: var(--studio-muted);
   max-width: 52ch;
 }
 .heroCta {
@@ -76,7 +86,7 @@
   align-items: center;
   margin-top: 1.5rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid #e4bc6570;
+  border-bottom: 1px solid var(--studio-line);
   font-size: 0.85rem;
 }
 .phone {
@@ -87,16 +97,16 @@
   position: relative;
   aspect-ratio: 9/14;
   overflow: hidden;
-  border: 1px solid #e4bc6560;
+  border: 1px solid var(--studio-line);
   border-radius: 1rem;
   background: #0c1523;
-  box-shadow: 0 30px 70px #00000060;
+  box-shadow: 0 14px 36px rgb(var(--studio-ink-rgb) / 0.18);
 }
 .phone figcaption {
   padding-top: 1rem;
   font-size: 0.65rem;
   line-height: 1.7;
-  color: #c3cbbd;
+  color: var(--studio-muted);
 }
 .heroArtLabel {
   position: absolute;
@@ -105,7 +115,7 @@
   font-size: 0.55rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #c8d0c2;
+  color: var(--studio-muted);
 }
 .story {
   position: relative;
@@ -124,14 +134,14 @@
   gap: 1rem;
   padding: 0 2rem;
   z-index: 8;
-  border-block: 1px solid #e4bc6530;
-  background: #07111d;
+  border-block: 1px solid var(--studio-line);
+  background: var(--studio-mist);
   font-size: 0.65rem;
 }
 .toolbar > span {
   text-transform: uppercase;
   letter-spacing: 0.13em;
-  color: #ddc995;
+  color: var(--studio-accent);
 }
 .toolbar > div {
   display: flex;
@@ -155,6 +165,7 @@
   overflow: hidden;
   isolation: isolate;
   background: #07111d;
+  color: var(--studio-paper);
 }
 .triptych {
   position: absolute;
@@ -179,7 +190,7 @@
 }
 .triptych figcaption span {
   display: block;
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-size: 2.4rem;
   line-height: 1;
 }
@@ -257,7 +268,7 @@
   width: 35%;
 }
 .caption h2 {
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-weight: 400;
   font-size: clamp(2.7rem, 4.5vw, 5.2rem);
   line-height: 1;
@@ -341,20 +352,20 @@
   aspect-ratio: 1600/2560;
 }
 .reading h2 {
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-size: 3rem;
   line-height: 1;
   margin: 1rem 0;
 }
 .reading h3 {
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-size: 2rem;
   line-height: 1.1;
   margin: 2rem 0 1rem;
 }
 .reading p:not(.eyebrow) {
   line-height: 1.8;
-  color: #d4d9cd;
+  color: var(--studio-muted);
 }
 .reading a {
   display: inline-block;
@@ -364,8 +375,8 @@
   text-underline-offset: 4px;
 }
 .boundary {
-  background: #ece5d5;
-  color: #23382e;
+  background: var(--studio-glass-surface);
+  color: var(--studio-ink);
   padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 5vw, 6rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -373,10 +384,10 @@
 }
 .boundary .eyebrow {
   grid-column: 1/-1;
-  color: #8b621e;
+  color: var(--studio-accent);
 }
 .boundary h2 {
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(2.7rem, 4.5vw, 5rem);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -389,7 +400,7 @@
   margin-top: 1rem;
 }
 .boundary .limit {
-  border-left: 2px solid #8b621e;
+  border-left: 2px solid var(--studio-accent);
   padding-left: 1rem;
   font-size: 0.85rem;
 }
@@ -399,7 +410,7 @@
   flex-wrap: wrap;
   gap: 1.5rem 3rem;
   padding-top: 2rem;
-  border-top: 1px solid #23382e30;
+  border-top: 1px solid var(--studio-line);
 }
 .links a {
   font-size: 0.8rem;
@@ -409,19 +420,23 @@
 }
 .fullDetail > summary {
   cursor: pointer;
-  font-family: var(--font-serif), serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   padding: 2rem clamp(1.25rem, 5vw, 6rem);
-  border-block: 1px solid #e4bc6530;
+  border-block: 1px solid var(--studio-line);
 }
 .project button:focus-visible,
 .project a:focus-visible,
 .fullDetail > summary:focus-visible {
-  outline: 2px solid #e4bc65;
+  outline: 2px solid var(--studio-focus);
   outline-offset: 4px;
 }
+.stage :is(a, button):focus-visible {
+  outline-color: var(--studio-sand);
+}
+
 .boundary a:focus-visible {
-  outline-color: #8b621e;
+  outline-color: var(--studio-accent);
 }
 @media (max-width: 760px) {
   .heroGrid {
@@ -599,4 +614,20 @@
 }
 .screen {
   flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4.25rem);
+  }
+
+  .phone {
+    width: min(58%, 13.5rem);
+    margin-inline: 0 auto;
+  }
 }

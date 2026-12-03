@@ -1,6 +1,6 @@
 .library {
-  background: #f5f0e5;
-  color: #242e2b;
+  background: var(--studio-paper);
+  color: var(--studio-ink);
   --wood: linear-gradient(
     to bottom,
     #c8aa7b 0 19%,
@@ -11,9 +11,9 @@
   );
 }
 .hero {
-  background: #193732;
-  color: #fff5df;
-  border-bottom: 5px solid #c3a77c;
+  background: var(--studio-glass-surface);
+  color: var(--studio-ink);
+  border-bottom: 1px solid var(--studio-rule);
 }
 .heroInner {
   padding-block: clamp(1.4rem, 3.5vw, 3.2rem);
@@ -27,12 +27,14 @@
   margin-bottom: clamp(0.8rem, 2vw, 1.8rem);
 }
 .heading h1 {
+  font-family: var(--studio-display-font);
+  font-weight: 500;
   font-size: clamp(2rem, 3.75vw, 3.65rem);
   line-height: 1.05;
   letter-spacing: -0.055em;
 }
 .heading h1 em {
-  color: #e8d3a4;
+  color: var(--studio-accent);
   font-weight: 400;
 }
 .heading a,
@@ -46,7 +48,7 @@
   text-underline-offset: 0.32em;
 }
 .heading a {
-  color: #eadabe;
+  color: var(--studio-accent);
 }
 .section,
 .nav,
@@ -58,7 +60,7 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.3rem;
-  border-bottom: 1px solid #c6bda8;
+  border-bottom: 1px solid var(--studio-rule);
 }
 .nav a {
   min-height: 40px;
@@ -938,7 +940,7 @@
   border-bottom: 3px solid transparent;
 }
 .libraryNav a[aria-current="page"] {
-  border-color: #9b532e;
+  border-color: var(--studio-accent);
 }
 .libraryNav a:hover,
 .libraryNav a:focus-visible {
@@ -949,5 +951,5 @@
   margin-block: 0.65rem;
   max-width: 36ch;
   line-height: 1.5;
-  color: #e6decd;
+  color: var(--studio-muted);
 }

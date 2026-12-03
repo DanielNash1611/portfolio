@@ -97,6 +97,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.item[aria-current] {
+  background: rgb(var(--studio-accent-rgb) / 0.075);
+  box-shadow: inset 0 0 0 1px rgb(var(--studio-accent-rgb) / 0.12);
+}
+
 .item:active {
   background: #fff9;
   box-shadow: inset 0 0 0 1px #fff9;

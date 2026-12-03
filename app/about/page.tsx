@@ -65,7 +65,7 @@ export default function AboutPage(): React.JSX.Element {
           <Portrait
             variant="about-header"
             portrait={aboutPortrait}
-            className="!rounded-none border border-[color:var(--color-teal)]/18 shadow-[12px_14px_0_var(--color-tan)]"
+            className="!rounded-none border border-[color:var(--color-teal)]/18 shadow-[12px_14px_0_var(--studio-mist)]"
           />
         ) : null}
       </section>
@@ -73,14 +73,14 @@ export default function AboutPage(): React.JSX.Element {
       <section className="relative overflow-hidden border-y border-white/10 bg-[color:var(--color-slate)] px-6 py-9 text-[color:var(--color-cream)] md:px-8 md:py-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(219,191,150,0.12),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(209,122,95,0.1),_transparent_38%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(157,183,217,0.17),_transparent_36%)]"
         />
         <div className="relative space-y-8">
           <div className="max-w-3xl space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[color:var(--color-tan)]">
               {aboutContent.humanFlourishing.eyebrow}
             </p>
-            <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-5xl">
+            <h2 className="studio-display text-balance text-3xl font-semibold tracking-tight md:text-5xl">
               {aboutContent.humanFlourishing.title}
             </h2>
             <p className="text-base leading-7 text-[color:var(--color-cream)]/76 md:text-lg md:leading-8">

@@ -1,8 +1,8 @@
 .checkout-flagship {
-  --cf-ink: #173b38;
-  --cf-paper: #f3eee4;
-  --cf-red: #a54632;
-  --cf-line: #173b3833;
+  --cf-ink: var(--studio-ink);
+  --cf-paper: var(--studio-paper);
+  --cf-red: var(--studio-accent);
+  --cf-line: var(--studio-line);
   --cf-header: var(--portfolio-header-height, 60px);
   color: var(--cf-ink);
   background: var(--cf-paper);
@@ -29,6 +29,7 @@
   letter-spacing: 0.18em;
 }
 .cf-hero {
+  background: var(--studio-glass-surface);
   min-height: calc(100svh - var(--cf-header));
   padding: 28px 4.5vw 24px;
   overflow: hidden;
@@ -60,7 +61,7 @@
 }
 .cf-hero h1 {
   margin-top: 20px;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(64px, 8.6vw, 130px);
   font-weight: 500;
   line-height: 0.87;
@@ -148,7 +149,7 @@
   min-height: 64px;
   padding: 8px 4.5vw;
   border-block: 1px solid var(--cf-line);
-  background: #f3eee4f5;
+  background: rgb(var(--studio-paper-rgb) / 0.96);
 }
 .cf-toolbar nav {
   display: flex;
@@ -180,7 +181,7 @@
   font-size: 11px;
 }
 .cf-toolbar > button:hover {
-  background: #e8e1d4;
+  background: var(--studio-mist);
 }
 .cf-scroll {
   position: relative;
@@ -196,7 +197,7 @@
   border-bottom: 1px solid var(--cf-line);
 }
 .cf-beat-copy h2 {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(28px, 3vw, 42px);
   font-weight: 400;
   line-height: 1.08;
@@ -276,7 +277,7 @@
 }
 .cf-time-headline {
   margin-block: 24px 32px;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(40px, 5vw, 76px);
   line-height: 1;
   letter-spacing: -0.04em;
@@ -291,16 +292,16 @@
 }
 .cf-time-row > div {
   height: 36px;
-  background: #173b380a;
+  background: rgb(var(--studio-ink-rgb) / 0.04);
 }
 .cf-time-row i {
   display: block;
   height: 100%;
-  background: #173b38;
+  background: var(--studio-ink);
   transform-origin: left;
 }
 .cf-time-after i {
-  background: #a54632;
+  background: var(--studio-accent);
 }
 .cf-time-row strong {
   font-weight: 500;
@@ -321,7 +322,7 @@
 .cf-business-result h2,
 .cf-full-evidence h2,
 .cf-close h2 {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(34px, 4.4vw, 62px);
   font-weight: 400;
   line-height: 1.05;
@@ -334,12 +335,12 @@
   color: var(--cf-red);
 }
 .cf-business-result {
-  background: #173b38;
-  color: #f3eee4;
+  background: var(--studio-ink);
+  color: var(--studio-paper);
   padding: 90px 7vw;
 }
 .cf-business-result h2 em {
-  color: #e5ba9a;
+  color: var(--studio-sand);
 }
 .cf-business-proof {
   display: grid;
@@ -355,7 +356,7 @@
   gap: 14px;
 }
 .cf-business-proof strong {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(64px, 7.5vw, 110px);
   font-weight: 400;
   line-height: 1;
@@ -370,7 +371,7 @@
   line-height: 1.8;
   max-width: 76ch;
   margin-top: 25px;
-  color: #f3eee4cc;
+  color: rgb(var(--studio-paper-rgb) / 0.8);
 }
 .cf-full-evidence {
   padding: 75px 7vw;
@@ -394,7 +395,7 @@
   min-height: 90px;
   gap: 20px;
   cursor: pointer;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: 24px;
   list-style: none;
 }
@@ -442,7 +443,7 @@
   margin-top: 12px;
 }
 .cf-source-prose blockquote {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: 23px;
   margin-block: 22px;
 }
@@ -557,8 +558,8 @@
   }
   .cf-highlight {
     position: absolute;
-    border: 2px solid #a54632;
-    background: #a5463207;
+    border: 2px solid var(--studio-accent);
+    background: rgb(var(--studio-accent-rgb) / 0.03);
     pointer-events: none;
   }
   .cf-legacy-highlight {
@@ -589,7 +590,7 @@
     position: absolute;
     width: 22px;
     height: 22px;
-    background: #a54632;
+    background: var(--studio-accent);
     color: white;
     border-radius: 50%;
     display: grid;
@@ -608,8 +609,8 @@
   .cf-ticket-mark {
     position: absolute;
     right: 16px;
-    background: #173b38;
-    color: #f3eee4;
+    background: var(--studio-ink);
+    color: var(--studio-paper);
     font-size: 9px;
     line-height: 1.5;
     padding: 5px 8px;
@@ -626,7 +627,7 @@
   .cf-chart-plane {
     position: absolute;
     inset: 0;
-    background: #f3eee4;
+    background: var(--studio-paper);
     display: flex;
     align-items: center;
   }
@@ -872,12 +873,12 @@ html:has(.checkout-flagship[data-mode="reading"]) {
 }
 .cf-qa-stage {
   padding: clamp(24px, 3vw, 45px);
-  background: #e7e0d2;
+  background: var(--studio-mist);
   width: 100%;
 }
 .cf-qa-stage-number {
   margin-top: 25px;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: clamp(65px, 8vw, 120px);
   line-height: 1;
   font-weight: 400;
@@ -895,7 +896,7 @@ html:has(.checkout-flagship[data-mode="reading"]) {
 }
 .cf-qa-scope-note strong {
   display: block;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: 24px;
   font-weight: 400;
   margin-top: 8px;
@@ -999,7 +1000,7 @@ html:has(.checkout-flagship[data-mode="reading"]) {
 .cf-static-mark {
   position: absolute;
   border: 2px solid var(--cf-red);
-  background: #a5463205;
+  background: rgb(var(--studio-accent-rgb) / 0.02);
   pointer-events: none;
 }
 .cf-static-mark b {
@@ -1187,7 +1188,7 @@ html:has(.checkout-flagship[data-mode="reading"]) {
   margin-top: 16px;
 }
 .cf-hero-proof strong {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--studio-display-font);
   font-size: 25px;
   font-weight: 400;
   white-space: nowrap;

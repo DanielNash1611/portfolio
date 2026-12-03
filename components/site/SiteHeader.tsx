@@ -10,7 +10,7 @@ import Container from "@/components/site/Container";
 import homeNav from "./home-nav.module.css";
 
 export default function SiteHeader(): React.JSX.Element {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -26,10 +26,18 @@ export default function SiteHeader(): React.JSX.Element {
     setMobileOpen(false);
   }, [pathname]);
 
-  if (pathname === "/") {
+  const studioNavigation =
+    pathname === "/" ||
+    pathname === "/about" ||
+    /^\/(?:work|products|case-studies|resume)(?:\/|$)/.test(pathname) ||
+    pathname === "/thinking/product-philosophy" ||
+    pathname === "/creative/tabletop-symphony";
+
+  if (studioNavigation) {
     return (
       <header
         data-site-header="true"
+        data-studio-navigation
         className={homeNav.header}
         data-scrolled={scrolled ? "true" : "false"}
       >
@@ -37,7 +45,11 @@ export default function SiteHeader(): React.JSX.Element {
           <a href="#main" className="skip-link">
             Skip to content
           </a>
-          <Link href="/" aria-current="page" className={homeNav.brand}>
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={homeNav.brand}
+          >
             Daniel Nash
           </Link>
           <nav
@@ -45,13 +57,37 @@ export default function SiteHeader(): React.JSX.Element {
             className={homeNav.lens}
             data-home-glass
           >
-            <Link href="/work" className={homeNav.item}>
+            <Link
+              href="/work"
+              className={homeNav.item}
+              aria-current={
+                pathname === "/work"
+                  ? "page"
+                  : /^\/(?:work|case-studies)(?:\/|$)/.test(pathname)
+                    ? "location"
+                    : undefined
+              }
+            >
               Work
             </Link>
-            <Link href="/about" className={homeNav.item}>
+            <Link
+              href="/about"
+              className={homeNav.item}
+              aria-current={pathname === "/about" ? "page" : undefined}
+            >
               About
             </Link>
-            <Link href="/resume" className={homeNav.item}>
+            <Link
+              href="/resume"
+              className={homeNav.item}
+              aria-current={
+                pathname === "/resume"
+                  ? "page"
+                  : pathname.startsWith("/resume/")
+                    ? "location"
+                    : undefined
+              }
+            >
               Résumé
             </Link>
           </nav>

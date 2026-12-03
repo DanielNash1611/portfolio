@@ -78,7 +78,8 @@ export default function ResumePage(): React.JSX.Element {
       />
 
       <p className="text-sm text-[color:var(--color-slate)]">
-        <strong>Senior AI Product Manager</strong>, Zimmer Biomet (contract through Spectraforce).
+        <strong>Senior AI Product Manager</strong>, Zimmer Biomet (contract
+        through Spectraforce).
       </p>
 
       {/* Primary downloads — kept obvious and high on the page. */}
@@ -112,7 +113,7 @@ export default function ResumePage(): React.JSX.Element {
                   <FileText aria-hidden="true" className="h-3.5 w-3.5" />
                   Resume variant
                 </p>
-                <h3 className="font-serif text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-[color:var(--color-slate)]">
+                <h3 className="studio-display text-3xl font-medium leading-[1.05] tracking-[-0.035em] text-[color:var(--color-slate)]">
                   {variant.title}
                 </h3>
                 <p className="text-base font-medium leading-7 text-[color:var(--color-teal)]">
@@ -143,7 +144,7 @@ export default function ResumePage(): React.JSX.Element {
                 <a
                   href={`/resumes/${variant.filename}`}
                   download
-                  className="inline-flex items-center gap-2 border border-[color:var(--color-teal)] bg-[color:var(--color-teal)] px-5 py-3 text-sm font-bold text-[color:var(--color-cream)] transition hover:bg-[color:var(--color-orange)]"
+                  className="studio-button inline-flex items-center gap-2 border border-[color:var(--color-teal)] bg-[color:var(--color-teal)] px-5 py-3 text-sm font-bold text-[color:var(--color-cream)] transition hover:bg-[color:var(--color-orange)]"
                 >
                   <Download aria-hidden="true" className="h-4 w-4" />
                   {variant.ctaLabel}
@@ -169,7 +170,7 @@ export default function ResumePage(): React.JSX.Element {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(219,191,150,0.18),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(209,122,95,0.2),_transparent_44%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(157,183,217,0.21),_transparent_38%)]"
         />
         <div className="relative space-y-8">
           <SectionHeader

@@ -347,11 +347,7 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
 
   return (
     <Container className="space-y-10 pb-20 pt-8 md:space-y-12 md:pb-28">
-      <section className="relative overflow-hidden rounded-[2.4rem] border border-black/6 bg-white/86 px-6 py-9 shadow-[0_30px_80px_rgba(58,61,64,0.1)] md:px-10 md:py-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(44,79,82,0.05),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(209,122,95,0.045),_transparent_36%)]"
-        />
+      <section className="relative overflow-hidden rounded-2xl border border-[color:var(--studio-rule)] bg-[image:var(--studio-glass-surface)] px-6 py-9 shadow-soft md:px-10 md:py-14">
         <div className="relative max-w-[50rem] space-y-6">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[color:var(--color-teal)]/70">
@@ -365,7 +361,7 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
               />
               <span>Essay with evidence</span>
             </div>
-            <h1 className="max-w-4xl text-balance text-4xl font-semibold tracking-tight text-[color:var(--color-slate)] md:text-6xl">
+            <h1 className="studio-display max-w-4xl text-balance text-4xl font-medium tracking-tight text-[color:var(--color-slate)] md:text-6xl">
               Product leadership is systems design
             </h1>
           </div>
@@ -410,12 +406,12 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
             <article
               className={clsx(
                 section.tone === "closing"
-                  ? "rounded-[2.2rem] border border-[color:var(--color-teal)]/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.86),rgba(242,227,213,0.76))] px-6 py-8 shadow-[0_24px_60px_rgba(58,61,64,0.08)] md:px-8 md:py-10"
+                  ? "rounded-[2.2rem] border border-[color:var(--color-teal)]/10 bg-[image:var(--studio-glass-surface)] px-6 py-8 shadow-soft md:px-8 md:py-10"
                   : "border-t border-black/7 pt-10 md:pt-14",
               )}
             >
               <div className="mx-auto max-w-[46rem] space-y-5">
-                <h2 className="text-balance text-3xl font-semibold tracking-tight text-[color:var(--color-slate)] md:text-5xl">
+                <h2 className="studio-display text-balance text-3xl font-medium tracking-tight text-[color:var(--color-slate)] md:text-5xl">
                   {section.title}
                 </h2>
                 {section.blocks.map((block) =>

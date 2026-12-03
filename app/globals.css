@@ -135,8 +135,8 @@ a {
   }
 }
 
-/* The homepage header has a known height before hydration. */
-#main:has(> [data-leadership-home]) {
+/* The glass header has a known height before hydration. */
+body:has([data-studio-navigation]) #main {
   padding-top: var(--studio-home-header-height);
 }
 
