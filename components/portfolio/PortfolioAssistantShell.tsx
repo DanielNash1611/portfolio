@@ -16,6 +16,7 @@ import PortfolioWebMCP from "./PortfolioWebMCP";
 import PortfolioRoleBrief from "./PortfolioRoleBrief";
 import PortfolioRoleAnalysis from "./PortfolioRoleAnalysis";
 import PortfolioEvidenceVisuals from "./PortfolioEvidenceVisuals";
+import FeedbackButton from "@/components/feedback/FeedbackButton";
 import {
   findRelevantWork,
   getPortfolioHref,
@@ -192,6 +193,7 @@ export default function PortfolioAssistantShell() {
   useEffect(() => {
     if (!enabled) return;
     const shortcut = (event: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       if (
         (event.metaKey || event.ctrlKey) &&
         event.key.toLowerCase() === "k" &&
@@ -228,7 +230,7 @@ export default function PortfolioAssistantShell() {
       // Let media dialogs above the assistant own their Escape/Tab behavior.
       if (
         document.querySelector(
-          '[aria-modal="true"]:not(#portfolio-assistant-panel)',
+          'dialog[open], [aria-modal="true"]:not(dialog, #portfolio-assistant-panel)',
         )
       )
         return;
@@ -416,7 +418,7 @@ export default function PortfolioAssistantShell() {
         onClick={() => assistant.open()}
       >
         <Compass size={18} aria-hidden="true" />
-        <span>Explore with AI</span>
+        <span>Ask the Portfolio Guide</span>
       </button>
       {isOpen && (
         <>
@@ -729,6 +731,7 @@ export default function PortfolioAssistantShell() {
                     </details>
                   )}
                 </div>
+                <FeedbackButton />
               </section>
               {assistant.hydrating && (
                 <p className="assistant-muted" role="status">

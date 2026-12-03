@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { MessageSquare, X } from "lucide-react";
 import { feedbackAnalyticsIdentity } from "@/lib/analytics";
 
-export default function FeedbackButton() {
+export default function FeedbackButton({ floating = false }: { floating?: boolean }) {
   const pathname = usePathname();
+  const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const submission = useRef<{ signature: string; id: string } | null>(null);
   const [category, setCategory] = useState("");
@@ -75,21 +76,27 @@ export default function FeedbackButton() {
   return (
     <>
       <button
+        ref={trigger}
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        aria-label="Feedback"
-        className="fixed right-4 z-40 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-[color:var(--color-teal)] px-3 sm:px-4 text-sm font-semibold text-[color:var(--color-cream)] shadow-lg transition hover:bg-[color:var(--color-slate)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-orange)]"
-        style={{ bottom: process.env.NEXT_PUBLIC_PORTFOLIO_ASSISTANT_ENABLED === "true" ? "max(5rem, calc(env(safe-area-inset-bottom) + 5rem))" : "max(1rem, env(safe-area-inset-bottom))" }}
+        className={
+          floating
+            ? "fixed right-4 z-40 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/20 bg-[color:var(--color-teal)] px-3 text-sm font-semibold text-[color:var(--color-cream)] shadow-lg transition hover:bg-[color:var(--color-slate)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--color-orange)] sm:px-4"
+            : "assistant-text-button min-h-11 justify-self-start"
+        }
+        style={floating ? { bottom: "max(1rem, env(safe-area-inset-bottom))" } : undefined}
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
-        <span className="sr-only sm:not-sr-only">Feedback</span>
+        <span>Share feedback</span>
       </button>
       <dialog
         ref={dialog}
+        aria-modal="true"
         aria-labelledby="feedback-title"
         aria-describedby="feedback-notice"
         className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-[color:var(--color-slate)]/15 bg-[color:var(--color-background)] p-6 text-[color:var(--color-slate)] shadow-2xl backdrop:bg-black/45 sm:p-8"
+        onClose={() => trigger.current?.focus({ preventScroll: true })}
         onCancel={(event) => {
           if (status === "sending") event.preventDefault();
         }}

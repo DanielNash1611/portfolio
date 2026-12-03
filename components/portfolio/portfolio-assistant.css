@@ -1,7 +1,7 @@
 .assistant-launcher {
   position: fixed;
   bottom: max(20px, env(safe-area-inset-bottom));
-  left: 20px;
+  right: max(20px, env(safe-area-inset-right));
   z-index: 55;
   display: inline-flex;
   align-items: center;
@@ -572,7 +572,7 @@
     border-left: none;
   }
   .assistant-launcher {
-    left: 14px;
+    right: max(14px, env(safe-area-inset-right));
     bottom: max(14px, env(safe-area-inset-bottom));
   }
   .assistant-header {
