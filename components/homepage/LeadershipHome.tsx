@@ -34,73 +34,80 @@ const stories = [
 export default function LeadershipHome() {
   return (
     <div className={styles.home} data-leadership-home>
-      <section className={styles.hero} aria-labelledby="home-title">
+      <div className={styles.sunlightScene}>
         <div className={styles.heroArt} aria-hidden="true" data-hero-sunlight />
-        <div className={styles.inset}>
-          <div className={styles.intro}>
-            <p className={styles.kicker}>
-              Product leadership <span>·</span> Strategy <span>·</span>{" "}
-              Transformation
-            </p>
-            <h1 id="home-title">
-              I help teams see what’s possible and make it happen.
-            </h1>
-            <p className={styles.lede}>
-              I set direction, bring people together, and build products that
-              grow the business and change how teams work.
-            </p>
-            <div className={styles.actions}>
-              <a className={styles.primary} href="#selected-work">
-                See selected work <ArrowDown size={16} aria-hidden="true" />
-              </a>
-              <Link className={styles.secondary} href="/resume">
-                View résumé <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
+        <section className={styles.hero} aria-labelledby="home-title">
+          <div className={styles.inset}>
+            <div className={styles.intro}>
+              <p className={styles.kicker}>
+                Product leadership <span>·</span> Strategy <span>·</span>{" "}
+                Transformation
+              </p>
+              <h1 id="home-title">
+                I help teams see what’s possible and make it happen.
+              </h1>
+              <p className={styles.lede}>
+                I set direction, bring people together, and build products that
+                grow the business and change how teams work.
+              </p>
+              <div className={styles.actions}>
+                <a className={styles.primary} href="#selected-work">
+                  See selected work <ArrowDown size={16} aria-hidden="true" />
+                </a>
+                <Link className={styles.secondary} href="/resume">
+                  View résumé <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section
-        id="selected-work"
-        className={styles.work}
-        aria-labelledby="selected-title"
-      >
-        <div className={styles.sectionHead}>
-          <h2 id="selected-title">Selected work</h2>
+        <div className={styles.workSurface} data-work-glass>
+          <section
+            id="selected-work"
+            className={styles.work}
+            aria-labelledby="selected-title"
+          >
+            <div className={styles.sectionHead}>
+              <h2 id="selected-title">Selected work</h2>
+            </div>
+            <div className={styles.stories}>
+              {stories.map((story) => (
+                <article key={story.href} className={styles.story}>
+                  <p className={styles.kicker}>{story.label}</p>
+                  <h3>
+                    <Link
+                      className={styles.storyLink}
+                      href={story.href}
+                      aria-label={`${story.link}: ${story.result} ${story.title}`}
+                    >
+                      <span className={styles.measure}>{story.title}</span>
+                      <span className={styles.result}>{story.result}</span>
+                      <ArrowUpRight
+                        className={styles.storyArrow}
+                        size={19}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </h3>
+                  <p className={styles.storyDetail}>{story.detail}</p>
+                </article>
+              ))}
+            </div>
+            <p className={styles.productPractice}>
+              I helped establish how product managers across Guitar Center took
+              in ideas, set priorities, and made decisions.{" "}
+              <Link
+                className={styles.textLink}
+                href="/thinking/product-philosophy"
+              >
+                See the product practices{" "}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </p>
+          </section>
         </div>
-        <div className={styles.stories}>
-          {stories.map((story) => (
-            <article key={story.href} className={styles.story}>
-              <p className={styles.kicker}>{story.label}</p>
-              <h3>
-                <Link
-                  className={styles.storyLink}
-                  href={story.href}
-                  aria-label={`${story.link}: ${story.result} ${story.title}`}
-                >
-                  <span className={styles.measure}>{story.title}</span>
-                  <span className={styles.result}>{story.result}</span>
-                  <ArrowUpRight
-                    className={styles.storyArrow}
-                    size={19}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </h3>
-              <p className={styles.storyDetail}>{story.detail}</p>
-            </article>
-          ))}
-        </div>
-        <p className={styles.productPractice}>
-          I helped establish how product managers across Guitar Center took in
-          ideas, set priorities, and made decisions.{" "}
-          <Link className={styles.textLink} href="/thinking/product-philosophy">
-            See the product practices{" "}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </p>
-      </section>
+      </div>
 
       <HomePortfolioGuide isPreview={process.env.VERCEL_ENV === "preview"} />
 

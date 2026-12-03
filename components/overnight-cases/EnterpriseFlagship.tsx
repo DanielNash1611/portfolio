@@ -239,8 +239,19 @@ export default function EnterpriseFlagship({
               guardrails with partners, and helped build the enablement system
               for broader adoption.
             </p>
+            <dl className="eef-quick-proof">
+              <div>
+                <dt>Agents in the controlled test cohort</dt>
+                <dd>15</dd>
+              </div>
+              <div>
+                <dt>Approx. company-wide licenses after expansion</dt>
+                <dd>1,000</dd>
+              </div>
+            </dl>
             <a className="eef-start" href="#enterprise-story">
-              Open the adoption brief <span aria-hidden="true">↓</span>
+              Follow the path from pilot to adoption{" "}
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
           <figure className="eef-hero-document">
@@ -268,124 +279,140 @@ export default function EnterpriseFlagship({
           </figure>
         </div>
       </header>
-      <div className="eef-brief-boundary">
-        <div className="eef-toolbar">
-          <nav aria-label="Enterprise case chapters">
-            <a href="#enterprise-story">The product work</a>
-            <a href="#pilot-study">Pilot dossier</a>
-            <a href="#org-field-guide">Scale &amp; enablement</a>
-            <a href="#enterprise-record">Complete evidence</a>
-          </nav>
-          <label>
-            <span>Inspect</span>
-            <select
-              aria-label="Inspect enterprise evidence"
-              value={manual ?? "auto"}
-              onChange={(e) =>
-                setManual(
-                  e.target.value === "auto" ? null : Number(e.target.value),
-                )
+      <details className="studio-disclosure eef-layer" suppressHydrationWarning>
+        <summary>
+          See how the workflows, guardrails, and adoption took shape
+        </summary>
+        <div className="eef-brief-boundary">
+          <div className="eef-toolbar">
+            <nav aria-label="Enterprise case chapters">
+              <a href="#enterprise-story">The product work</a>
+              <a href="#pilot-study">Pilot dossier</a>
+              <a href="#org-field-guide">Scale &amp; enablement</a>
+              <a href="#enterprise-record">Complete evidence</a>
+            </nav>
+            <label>
+              <span>Inspect</span>
+              <select
+                aria-label="Inspect enterprise evidence"
+                value={manual ?? "auto"}
+                onChange={(e) =>
+                  setManual(
+                    e.target.value === "auto" ? null : Number(e.target.value),
+                  )
+                }
+              >
+                <option value="auto">Follow scroll</option>
+                {chapters.map((c, i) => (
+                  <option key={c.id} value={i}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <a
+              className="eef-inspect-source"
+              href={
+                current === 0
+                  ? "/images/chatgpt-enterprise/frontline-ideation.webp"
+                  : current === 1
+                    ? "#enterprise-record"
+                    : "/images/chatgpt-enterprise/grassroots-champions-model.webp"
               }
             >
-              <option value="auto">Follow scroll</option>
+              Open source ↗
+            </a>
+            <button
+              disabled={reduced}
+              aria-pressed={quiet}
+              onClick={() => {
+                pending.current = current;
+                setManual(null);
+                setReading((v) => !v);
+              }}
+            >
+              {reduced
+                ? "Reduced motion on"
+                : reading
+                  ? "Return to scroll brief"
+                  : "Read brief without motion"}
+            </button>
+          </div>
+          <section
+            className="eef-story"
+            id="enterprise-story"
+            aria-label="The product work behind adoption"
+          >
+            <div className="eef-stage" aria-hidden="true">
+              <div className="eef-stage-header">
+                <p className="eef-micro">
+                  {manual === null
+                    ? `0${current + 1} / Adoption brief`
+                    : "Manual evidence view"}
+                </p>
+                <h2>{chapters[current].title}</h2>
+                <p>{chapters[current].body}</p>
+              </div>
+              <div className="eef-stage-paper">
+                {chapters.map((chapter, index) => (
+                  <div
+                    key={chapter.id}
+                    className="eef-moving-sheet"
+                    style={{
+                      transform: `translateY(${(index - (manual ?? progress)) * 110}%)`,
+                    }}
+                  >
+                    <Evidence index={index} />
+                  </div>
+                ))}
+              </div>
+              <div className="eef-progress" aria-hidden="true">
+                {chapters.map((c, i) => (
+                  <span key={c.id} data-active={i === current}>
+                    {c.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div ref={track} className="eef-track">
               {chapters.map((c, i) => (
-                <option key={c.id} value={i}>
-                  {c.label}
-                </option>
+                <article className="eef-step" id={c.id} key={c.id}>
+                  <div className="eef-step-copy">
+                    <p className="eef-micro">0{i + 1} / Adoption brief</p>
+                    <h2>{c.title}</h2>
+                    <p>{c.body}</p>
+                  </div>
+                  <div className="eef-inline-evidence">
+                    <Evidence index={i} />
+                  </div>
+                </article>
               ))}
-            </select>
-          </label>
-          <a
-            className="eef-inspect-source"
-            href={
-              current === 0
-                ? "/images/chatgpt-enterprise/frontline-ideation.webp"
-                : current === 1
-                  ? "#enterprise-record"
-                  : "/images/chatgpt-enterprise/grassroots-champions-model.webp"
-            }
-          >
-            Open source ↗
-          </a>
-          <button
-            disabled={reduced}
-            aria-pressed={quiet}
-            onClick={() => {
-              pending.current = current;
-              setManual(null);
-              setReading((v) => !v);
-            }}
-          >
-            {reduced
-              ? "Reduced motion on"
-              : reading
-                ? "Return to scroll brief"
-                : "Read brief without motion"}
-          </button>
+            </div>
+          </section>
         </div>
-        <section
-          className="eef-story"
-          id="enterprise-story"
-          aria-label="The product work behind adoption"
-        >
-          <div className="eef-stage" aria-hidden="true">
-            <div className="eef-stage-header">
-              <p className="eef-micro">
-                {manual === null
-                  ? `0${current + 1} / Adoption brief`
-                  : "Manual evidence view"}
-              </p>
-              <h2>{chapters[current].title}</h2>
-              <p>{chapters[current].body}</p>
-            </div>
-            <div className="eef-stage-paper">
-              {chapters.map((chapter, index) => (
-                <div
-                  key={chapter.id}
-                  className="eef-moving-sheet"
-                  style={{
-                    transform: `translateY(${(index - (manual ?? progress)) * 110}%)`,
-                  }}
-                >
-                  <Evidence index={index} />
-                </div>
-              ))}
-            </div>
-            <div className="eef-progress" aria-hidden="true">
-              {chapters.map((c, i) => (
-                <span key={c.id} data-active={i === current}>
-                  {c.label}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div ref={track} className="eef-track">
-            {chapters.map((c, i) => (
-              <article className="eef-step" id={c.id} key={c.id}>
-                <div className="eef-step-copy">
-                  <p className="eef-micro">0{i + 1} / Adoption brief</p>
-                  <h2>{c.title}</h2>
-                  <p>{c.body}</p>
-                </div>
-                <div className="eef-inline-evidence">
-                  <Evidence index={i} />
-                </div>
-              </article>
-            ))}
-          </div>
+      </details>
+      <details className="studio-disclosure eef-layer" suppressHydrationWarning>
+        <summary>Inspect the controlled pilot and what it measured</summary>
+        {pilot}
+      </details>
+      <details className="studio-disclosure eef-layer" suppressHydrationWarning>
+        <summary>
+          See how training and peer support helped scale adoption
+        </summary>
+        {organization}
+      </details>
+      <details className="studio-disclosure eef-layer" suppressHydrationWarning>
+        <summary>Read the full case, exhibits, and recommendations</summary>
+        <section className="eef-record" id="enterprise-record">
+          <p className="eef-micro">The complete record</p>
+          <h2>
+            Inspect the evidence.
+            <br />
+            <em>Read the decisions.</em>
+          </h2>
+          {children}
         </section>
-      </div>
-      {pilot}
-      {organization}
-      <section className="eef-record" id="enterprise-record">
-        <p className="eef-micro">The complete record</p>
-        <h2>
-          Inspect the evidence.
-          <br />
-          <em>Read the decisions.</em>
-        </h2>
-        {children}
-      </section>
+      </details>
       <footer className="eef-close">
         <p className="eef-micro">Keep exploring</p>
         <Link href="/case-studies/jira-product-discovery">

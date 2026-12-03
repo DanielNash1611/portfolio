@@ -552,3 +552,30 @@
     gap: 0.9rem;
   }
 }
+
+.quickProof {
+  margin-top: 1.4rem;
+  color: var(--studio-muted);
+}
+
+.quickProof > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.8rem;
+}
+
+.quickProof dt {
+  order: 1;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.quickProof dd {
+  color: var(--studio-ink);
+  font-family: var(--studio-display-font);
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}

@@ -5,7 +5,6 @@ import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import CTASection from "@/components/site/CTASection";
 import Container from "@/components/site/Container";
 import EssayEvidenceFigure from "@/components/site/EssayEvidenceFigure";
-import MotionReveal from "@/components/site/MotionReveal";
 import { getThinkingEntry } from "@/content/portfolio";
 import {
   getPageContextByPath,
@@ -366,27 +365,9 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
             </h1>
           </div>
 
-          <div className="space-y-5">
-            {introParagraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-base leading-7 text-[color:var(--color-slate)]/74 md:text-lg md:leading-8"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            {entry.tags.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex rounded-full border border-[color:var(--color-teal)]/10 bg-[color:var(--color-background)]/92 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--color-teal)]/74"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="max-w-2xl text-base leading-7 text-[color:var(--studio-muted)] md:text-lg md:leading-8">
+            {introParagraphs[1]}
+          </p>
         </div>
       </section>
 
@@ -397,23 +378,57 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
         />
       ) : null}
 
-      <div className="space-y-14 md:space-y-16">
-        {essaySections.map((section, index) => (
-          <MotionReveal
-            key={section.title}
-            delay={Math.min(index * 0.04, 0.24)}
-          >
-            <article
-              className={clsx(
-                section.tone === "closing"
-                  ? "rounded-[2.2rem] border border-[color:var(--color-teal)]/10 bg-[image:var(--studio-glass-surface)] px-6 py-8 shadow-soft md:px-8 md:py-10"
-                  : "border-t border-black/7 pt-10 md:pt-14",
-              )}
-            >
+      <section aria-labelledby="essay-layers" className="space-y-3">
+        <h2
+          id="essay-layers"
+          className="studio-display mb-4 text-2xl font-medium tracking-tight md:text-3xl"
+        >
+          Explore the product practices
+        </h2>
+        <details
+          className="studio-disclosure scroll-mt-24"
+          suppressHydrationWarning
+        >
+          <summary>
+            <span>Why the work starts with decisions</span>
+          </summary>
+          <div className="studio-disclosure-content space-y-8">
+            <div className="mx-auto max-w-[46rem] space-y-4">
+              {introParagraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-base leading-7 text-[color:var(--studio-muted)] md:text-lg"
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <ul className="flex flex-wrap gap-2" aria-label="Topics">
+                {entry.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-[color:var(--studio-line)] px-3 py-1 text-xs text-[color:var(--studio-muted)]"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </details>
+        {essaySections.map((section) => (
+          <details key={section.title} className="studio-disclosure">
+            <summary>
+              <span>
+                {section.title}
+                {section.artifact ? (
+                  <span className="ml-2 text-xs font-medium text-[color:var(--studio-muted)]">
+                    · Artifact
+                  </span>
+                ) : null}
+              </span>
+            </summary>
+            <article className="studio-disclosure-content space-y-8">
               <div className="mx-auto max-w-[46rem] space-y-5">
-                <h2 className="studio-display text-balance text-3xl font-medium tracking-tight text-[color:var(--color-slate)] md:text-5xl">
-                  {section.title}
-                </h2>
                 {section.blocks.map((block) =>
                   block.type === "paragraph" ? (
                     <div key={block.text}>{renderBlock(block)}</div>
@@ -422,25 +437,21 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
                   ),
                 )}
               </div>
-
               {section.artifact ? (
-                <div className="mt-10 md:mt-12">
-                  <EssayEvidenceFigure
-                    eyebrow={section.artifact.eyebrow}
-                    caption={section.artifact.caption}
-                    src={section.artifact.src}
-                    alt={section.artifact.alt}
-                    width={section.artifact.width}
-                    aspectClassName={section.artifact.aspectClassName}
-                    imageClassName={section.artifact.imageClassName}
-                    priority={section.artifact.priority}
-                  />
-                </div>
+                <EssayEvidenceFigure
+                  eyebrow={section.artifact.eyebrow}
+                  caption={section.artifact.caption}
+                  src={section.artifact.src}
+                  alt={section.artifact.alt}
+                  width={section.artifact.width}
+                  aspectClassName={section.artifact.aspectClassName}
+                  imageClassName={section.artifact.imageClassName}
+                />
               ) : null}
             </article>
-          </MotionReveal>
+          </details>
         ))}
-      </div>
+      </section>
 
       <CTASection
         title="If this point of view feels aligned, let's talk."

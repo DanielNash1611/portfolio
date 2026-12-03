@@ -1,5 +1,4 @@
 import TabletopStory from "@/components/overnight-creative/TabletopStory";
-import tabletopStyles from "@/components/overnight-creative/tabletop-story.module.css";
 import ArtifactExplorer from "@/components/overnight-creative/ArtifactExplorer";
 import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import {
@@ -71,8 +70,16 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
   return (
     <div className="overflow-clip bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
       <TabletopStory />
-      <details id="tabletop-full-detail" className={tabletopStyles.fullDetail}>
-        <summary>Full product idea, process, and design artifacts</summary>
+      <details
+        id="tabletop-full-detail"
+        className="studio-disclosure mx-auto my-7 w-[calc(100%-2.5rem)] max-w-[87.5rem] scroll-mt-24"
+        suppressHydrationWarning
+      >
+        <summary>
+          <span>
+            Open the full process, alpha evidence, and design artifacts
+          </span>
+        </summary>
         <section className="bg-[color:var(--color-background)] px-5 py-8 sm:px-6 md:px-8 md:py-10">
           <div className="mx-auto max-w-[1280px]">
             {pageContext ? (

@@ -430,7 +430,7 @@ export default function CheckoutFlagship({
               <span>Full-flow usability timing</span>
             </p>
             <a className="cf-start" href="#checkout-problem">
-              Follow the redesign <span aria-hidden="true">↓</span>
+              See the redesign decisions <span aria-hidden="true">↓</span>
             </a>
           </div>
           <figure className="cf-hero-art">
@@ -460,244 +460,12 @@ export default function CheckoutFlagship({
           </figure>
         </div>
       </header>
-      <div className="cf-toolbar">
-        <nav aria-label="Checkout story chapters">
-          {beats.map((beat, i) => (
-            <a
-              key={beat.id}
-              href={`#${beat.id}`}
-              aria-current={!quiet && current === i ? "step" : undefined}
-            >
-              <span>0{i + 1}</span>
-              {beat.short}
-            </a>
-          ))}
-        </nav>
-        <div className="cf-artifact-controls cf-toolbar-tools">
-          <label className="cf-inspector">
-            <span>Inspect</span>
-            <select
-              aria-label="Inspect checkout evidence"
-              value={manual ?? "auto"}
-              onChange={(event) =>
-                setManual(
-                  event.target.value === "auto"
-                    ? null
-                    : (event.target.value as Exclude<typeof manual, null>),
-                )
-              }
-            >
-              <option value="auto">Follow scroll</option>
-              <option value="before">Before / legacy screen</option>
-              <option value="after">After / redesigned screen</option>
-              <option value="ticket">Implementation ticket</option>
-              <option value="qa">QA scope</option>
-              <option value="full">Full checkout task</option>
-              <option value="quantity">Quantity-change task</option>
-            </select>
-          </label>
-          <a
-            href={
-              manual === "before"
-                ? before
-                : manual === "after"
-                  ? after
-                  : manual === "ticket"
-                    ? ticket
-                    : manual === "qa"
-                      ? "#checkout-source-delivery"
-                      : manual
-                        ? "#checkout-full-evidence"
-                        : beats[current].source
-            }
-          >
-            Open source ↗
-          </a>
-        </div>
-        <button
-          type="button"
-          aria-pressed={quiet}
-          onClick={() => {
-            pendingChapter.current = chapterInView(track.current, current);
-            setManual(null);
-            setReading((v) => !v);
-          }}
-          disabled={reduced}
-        >
-          {reduced
-            ? "Reduced motion on"
-            : reading
-              ? "Return to scroll story"
-              : "Read without motion"}
-        </button>
-      </div>
-      <section
-        className="cf-scroll"
-        aria-label="The checkout redesign, through its evidence"
-        id="case-motion"
-      >
-        <div className="cf-sticky">
-          <div className="cf-artifact-area">
-            <div className="cf-evidence-top">
-              <span>
-                {manual
-                  ? `Manual inspection / ${{ before: "Legacy screen", after: "Redesigned screen", ticket: "Representative implementation ticket", qa: "Focused QA scope", full: "Full checkout task", quantity: "Quantity-change task" }[manual]}`
-                  : (transitionLabel ?? beats[current].evidence)}
-              </span>
-              <span>0{current + 1} / 06</span>
-            </div>
-            <div className="cf-evidence-window" aria-hidden="true">
-              <div
-                className="cf-screen-plane cf-legacy-plane"
-                style={{
-                  opacity: legacyOpacity,
-                  transform: `translate(calc(-50% - ${(manual ? 0 : afterEnter) * 110}%), -50%) scale(${1 + focus * 0.4})`,
-                  transformOrigin: "42% 48%",
-                }}
-              >
-                <Image
-                  src={before}
-                  alt=""
-                  width={2026}
-                  height={1144}
-                  sizes="70vw"
-                />
-                <div
-                  className="cf-highlight cf-legacy-highlight"
-                  style={{ opacity: manual ? 0 : clamp(progress) }}
-                />
-              </div>
-              <div
-                className="cf-screen-plane cf-after-plane"
-                style={{
-                  opacity: afterOpacity,
-                  transform: `translate(calc(-50% + ${(manual ? 0 : 1 - afterEnter) * 110}%), -50%) scale(${1 + addressFocus * 0.2})`,
-                  transformOrigin: "40% 75%",
-                }}
-              >
-                <Image
-                  src={after}
-                  alt=""
-                  width={3022}
-                  height={1516}
-                  sizes="70vw"
-                />
-                <div className="cf-highlight cf-delivery-highlight">
-                  <b>1</b>
-                </div>
-                <div className="cf-highlight cf-contact-highlight">
-                  <b>2</b>
-                </div>
-                <div className="cf-highlight cf-summary-highlight">
-                  <b>3</b>
-                </div>
-                <div
-                  className="cf-highlight cf-address-highlight"
-                  style={{ opacity: addressFocus }}
-                />
-              </div>
-              <div
-                className="cf-screen-plane cf-ticket-plane"
-                style={{
-                  opacity: ticketOpacity,
-                  transform: `translate(-50%, calc(-50% + ${(manual ? 0 : 1 - ticketEnter) * 110}cqh)) rotate(${(manual ? 0 : 1 - ticketEnter) * -3}deg)`,
-                }}
-              >
-                <Image
-                  src={ticket}
-                  alt=""
-                  width={1025}
-                  height={559}
-                  sizes="70vw"
-                />
-                <span className="cf-ticket-mark cf-ticket-need">User need</span>
-                <span className="cf-ticket-mark cf-ticket-behavior">
-                  Expected behavior
-                </span>
-                <span className="cf-ticket-mark cf-ticket-impact">Context</span>
-              </div>
-              <div
-                className="cf-chart-plane"
-                style={{
-                  opacity: qaOpacity,
-                  transform: `translateX(${(manual ? 0 : 1 - qaEnter) * 110}%)`,
-                }}
-              >
-                <QaGraphic />
-              </div>
-              <div
-                className="cf-chart-plane"
-                style={{
-                  opacity: resultOpacity,
-                  transform: `translateX(${(manual ? 0 : 1 - resultEnter) * 110}%)`,
-                }}
-              >
-                <TimingGraphic quantity={manual === "quantity"} />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="cf-beat-track" ref={track}>
-          {beats.map((beat, i) => (
-            <article
-              key={beat.id}
-              id={beat.id}
-              className="cf-beat"
-              data-current={current === i}
-            >
-              <div className="cf-beat-copy">
-                <p className="cf-small-label">
-                  0{i + 1} / {beat.short}
-                </p>
-                <h2>{beat.title}</h2>
-                <p>{beat.body}</p>
-                {i === 2 && (
-                  <ol className="cf-screen-key">
-                    <li>Delivery choices</li>
-                    <li>Contact information</li>
-                    <li>Order summary</li>
-                  </ol>
-                )}
-                <details>
-                  <summary>Evidence &amp; qualification</summary>
-                  <p>{beat.detail}</p>
-                  <a href={beat.source}>{beat.sourceLabel} ↗</a>
-                </details>
-                {i === 5 && (
-                  <a
-                    href="#checkout-business-result"
-                    className="cf-next-evidence"
-                  >
-                    Continue to the post-launch A/B result ↓
-                  </a>
-                )}
-              </div>
-              <div className="cf-linear-art">
-                <SourceImage
-                  step={i}
-                  zoom={
-                    quiet
-                      ? 0
-                      : i === 1
-                        ? clamp((progress - 0.4) / 0.6) * 1.5
-                        : i === 2
-                          ? clamp((progress - 2.05) / 0.35) * 1
-                          : 0
-                  }
-                />
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className="cf-business-result" id="checkout-business-result">
         <p className="cf-small-label">
           A separate measurement / Post-launch A/B test
         </p>
         <h2>
-          The live experience
-          <br />
-          <em>moved the business.</em>
+          The live experience <em>moved the business.</em>
         </h2>
         <div className="cf-business-proof">
           <p>
@@ -719,26 +487,268 @@ export default function CheckoutFlagship({
         </div>
         <p className="cf-business-limit">
           The annualized figure is an estimate from the A/B result. The
-          usability tasks above measure interaction time and task success; they
-          are separate evidence.
+          usability tasks in the redesign story measure interaction time and
+          task success; they are separate evidence.
         </p>
       </section>
-      <section className="cf-full-evidence" id="checkout-full-evidence">
-        <div className="cf-evidence-heading">
-          <p className="cf-small-label">The complete record</p>
-          <h2>
-            Inspect the detail.
-            <br />
-            <em>Keep the qualifications.</em>
-          </h2>
-          <p>
-            Original narrative, measurements, artifacts, and collaborator
-            recommendations remain available below.
-          </p>
+      <details className="studio-disclosure cf-layer" suppressHydrationWarning>
+        <summary>
+          See the redesign decisions and before-and-after screens
+        </summary>
+        <div className="cf-toolbar">
+          <nav aria-label="Checkout story chapters">
+            {beats.map((beat, i) => (
+              <a
+                key={beat.id}
+                href={`#${beat.id}`}
+                aria-current={!quiet && current === i ? "step" : undefined}
+              >
+                <span>0{i + 1}</span>
+                {beat.short}
+              </a>
+            ))}
+          </nav>
+          <div className="cf-artifact-controls cf-toolbar-tools">
+            <label className="cf-inspector">
+              <span>Inspect</span>
+              <select
+                aria-label="Inspect checkout evidence"
+                value={manual ?? "auto"}
+                onChange={(event) =>
+                  setManual(
+                    event.target.value === "auto"
+                      ? null
+                      : (event.target.value as Exclude<typeof manual, null>),
+                  )
+                }
+              >
+                <option value="auto">Follow scroll</option>
+                <option value="before">Before / legacy screen</option>
+                <option value="after">After / redesigned screen</option>
+                <option value="ticket">Implementation ticket</option>
+                <option value="qa">QA scope</option>
+                <option value="full">Full checkout task</option>
+                <option value="quantity">Quantity-change task</option>
+              </select>
+            </label>
+            <a
+              href={
+                manual === "before"
+                  ? before
+                  : manual === "after"
+                    ? after
+                    : manual === "ticket"
+                      ? ticket
+                      : manual === "qa"
+                        ? "#checkout-source-delivery"
+                        : manual
+                          ? "#checkout-full-evidence"
+                          : beats[current].source
+              }
+            >
+              Open source ↗
+            </a>
+          </div>
+          <button
+            type="button"
+            aria-pressed={quiet}
+            onClick={() => {
+              pendingChapter.current = chapterInView(track.current, current);
+              setManual(null);
+              setReading((v) => !v);
+            }}
+            disabled={reduced}
+          >
+            {reduced
+              ? "Reduced motion on"
+              : reading
+                ? "Return to scroll story"
+                : "Read without motion"}
+          </button>
         </div>
-        <div className="cf-guide-entry">{guide}</div>
-        {children}
-      </section>
+        <section
+          className="cf-scroll"
+          aria-label="The checkout redesign, through its evidence"
+          id="case-motion"
+        >
+          <div className="cf-sticky">
+            <div className="cf-artifact-area">
+              <div className="cf-evidence-top">
+                <span>
+                  {manual
+                    ? `Manual inspection / ${{ before: "Legacy screen", after: "Redesigned screen", ticket: "Representative implementation ticket", qa: "Focused QA scope", full: "Full checkout task", quantity: "Quantity-change task" }[manual]}`
+                    : (transitionLabel ?? beats[current].evidence)}
+                </span>
+                <span>0{current + 1} / 06</span>
+              </div>
+              <div className="cf-evidence-window" aria-hidden="true">
+                <div
+                  className="cf-screen-plane cf-legacy-plane"
+                  style={{
+                    opacity: legacyOpacity,
+                    transform: `translate(calc(-50% - ${(manual ? 0 : afterEnter) * 110}%), -50%) scale(${1 + focus * 0.4})`,
+                    transformOrigin: "42% 48%",
+                  }}
+                >
+                  <Image
+                    src={before}
+                    alt=""
+                    width={2026}
+                    height={1144}
+                    sizes="70vw"
+                  />
+                  <div
+                    className="cf-highlight cf-legacy-highlight"
+                    style={{ opacity: manual ? 0 : clamp(progress) }}
+                  />
+                </div>
+                <div
+                  className="cf-screen-plane cf-after-plane"
+                  style={{
+                    opacity: afterOpacity,
+                    transform: `translate(calc(-50% + ${(manual ? 0 : 1 - afterEnter) * 110}%), -50%) scale(${1 + addressFocus * 0.2})`,
+                    transformOrigin: "40% 75%",
+                  }}
+                >
+                  <Image
+                    src={after}
+                    alt=""
+                    width={3022}
+                    height={1516}
+                    sizes="70vw"
+                  />
+                  <div className="cf-highlight cf-delivery-highlight">
+                    <b>1</b>
+                  </div>
+                  <div className="cf-highlight cf-contact-highlight">
+                    <b>2</b>
+                  </div>
+                  <div className="cf-highlight cf-summary-highlight">
+                    <b>3</b>
+                  </div>
+                  <div
+                    className="cf-highlight cf-address-highlight"
+                    style={{ opacity: addressFocus }}
+                  />
+                </div>
+                <div
+                  className="cf-screen-plane cf-ticket-plane"
+                  style={{
+                    opacity: ticketOpacity,
+                    transform: `translate(-50%, calc(-50% + ${(manual ? 0 : 1 - ticketEnter) * 110}cqh)) rotate(${(manual ? 0 : 1 - ticketEnter) * -3}deg)`,
+                  }}
+                >
+                  <Image
+                    src={ticket}
+                    alt=""
+                    width={1025}
+                    height={559}
+                    sizes="70vw"
+                  />
+                  <span className="cf-ticket-mark cf-ticket-need">
+                    User need
+                  </span>
+                  <span className="cf-ticket-mark cf-ticket-behavior">
+                    Expected behavior
+                  </span>
+                  <span className="cf-ticket-mark cf-ticket-impact">
+                    Context
+                  </span>
+                </div>
+                <div
+                  className="cf-chart-plane"
+                  style={{
+                    opacity: qaOpacity,
+                    transform: `translateX(${(manual ? 0 : 1 - qaEnter) * 110}%)`,
+                  }}
+                >
+                  <QaGraphic />
+                </div>
+                <div
+                  className="cf-chart-plane"
+                  style={{
+                    opacity: resultOpacity,
+                    transform: `translateX(${(manual ? 0 : 1 - resultEnter) * 110}%)`,
+                  }}
+                >
+                  <TimingGraphic quantity={manual === "quantity"} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="cf-beat-track" ref={track}>
+            {beats.map((beat, i) => (
+              <article
+                key={beat.id}
+                id={beat.id}
+                className="cf-beat"
+                data-current={current === i}
+              >
+                <div className="cf-beat-copy">
+                  <p className="cf-small-label">
+                    0{i + 1} / {beat.short}
+                  </p>
+                  <h2>{beat.title}</h2>
+                  <p>{beat.body}</p>
+                  {i === 2 && (
+                    <ol className="cf-screen-key">
+                      <li>Delivery choices</li>
+                      <li>Contact information</li>
+                      <li>Order summary</li>
+                    </ol>
+                  )}
+                  <details>
+                    <summary>Evidence &amp; qualification</summary>
+                    <p>{beat.detail}</p>
+                    <a href={beat.source}>{beat.sourceLabel} ↗</a>
+                  </details>
+                  {i === 5 && (
+                    <a
+                      href="#checkout-business-result"
+                      className="cf-next-evidence"
+                    >
+                      Continue to the post-launch A/B result ↓
+                    </a>
+                  )}
+                </div>
+                <div className="cf-linear-art">
+                  <SourceImage
+                    step={i}
+                    zoom={
+                      quiet
+                        ? 0
+                        : i === 1
+                          ? clamp((progress - 0.4) / 0.6) * 1.5
+                          : i === 2
+                            ? clamp((progress - 2.05) / 0.35) * 1
+                            : 0
+                    }
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </details>
+      <details className="studio-disclosure cf-layer" suppressHydrationWarning>
+        <summary>Inspect measurements, artifacts, and recommendations</summary>
+        <section className="cf-full-evidence" id="checkout-full-evidence">
+          <div className="cf-evidence-heading">
+            <p className="cf-small-label">The complete record</p>
+            <h2>
+              Inspect the detail.
+              <br />
+              <em>Keep the qualifications.</em>
+            </h2>
+            <p>
+              Original narrative, measurements, artifacts, and collaborator
+              recommendations remain available below.
+            </p>
+          </div>
+          <div className="cf-guide-entry">{guide}</div>
+          {children}
+        </section>
+      </details>
       <footer className="cf-close">
         <p>What this work reinforced</p>
         <h2>

@@ -1277,3 +1277,44 @@ html:has(.checkout-flagship[data-mode="reading"]) {
     box-shadow: -18px 8px 25px #173b3815;
   }
 }
+
+/* Keep the measured outcome visible without asking visitors to read the full case. */
+.cf-business-result {
+  padding: clamp(26px, 5vw, 56px) 7vw;
+  background: var(--studio-mist);
+  color: var(--studio-ink);
+}
+
+.cf-business-result h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.85rem);
+}
+
+.cf-business-result h2 em {
+  color: var(--studio-accent);
+}
+
+.cf-business-proof {
+  width: min(100%, 43rem);
+  margin-top: 1.15rem;
+  padding-block: 0.75rem;
+  gap: 1.1rem;
+  border-color: var(--studio-line);
+}
+
+.cf-business-proof p {
+  gap: 0.38rem;
+}
+
+.cf-business-proof strong {
+  font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+}
+
+.cf-business-limit {
+  margin-top: 0.65rem;
+  color: var(--studio-muted);
+}
+
+.cf-layer > summary {
+  margin-inline: max(7vw, 1rem);
+}

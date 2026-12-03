@@ -58,6 +58,7 @@ async function main() {
     const home = await (await fetch(base)).text();
     assert.match(home, /I help teams see what’s possible and make it happen/);
     assert.match(home, /data-leadership-home/);
+    assert.match(home, /data-work-glass/);
     for (const proof of ["3-year", "Higher checkout conversion", "ChatGPT Enterprise licenses"]) {
       assert.ok(home.includes(proof), `Homepage shows ${proof}`);
     }
@@ -70,7 +71,9 @@ async function main() {
     }
     const immersive = await fetch(`${base}/experience`);
     assert.equal(immersive.status, 200);
-    assert.match(await immersive.text(), /data-home-pacing="true"/);
+    const immersiveHtml = await immersive.text();
+    assert.match(immersiveHtml, /data-home-pacing="true"/);
+    assert.doesNotMatch(immersiveHtml, /data-studio-navigation=/);
     const resume = await (await fetch(`${base}/resume`)).text();
     assert.match(resume, /Senior AI Product Manager<\/strong>, Zimmer Biomet/);
     for (const entry of CASE_STUDIES) {
@@ -110,6 +113,19 @@ async function main() {
       const response = await fetch(`${base}${route}`);
       assert.equal(response.status, 200, route);
       assert.ok((await response.text()).includes("<h1"), route);
+    }
+    for (const route of [
+      "/work", "/products", "/case-studies", "/about", "/resume",
+      "/work/contact-center-roadmap", "/work/checkout-redesign",
+      "/work/chatgpt-enterprise", "/thinking/product-philosophy",
+      "/creative/tabletop-symphony", "/thinking", "/creative",
+      "/product-system", "/contact", "/recommendations",
+    ]) {
+      const response = await fetch(base + route);
+      assert.equal(response.status, 200, route);
+      const html = await response.text();
+      assert.match(html, /data-studio-navigation=/, route);
+      assert.match(html, /<details\b[^>]*studio-disclosure/, route);
     }
     for (const template of [
       "idea-intake",

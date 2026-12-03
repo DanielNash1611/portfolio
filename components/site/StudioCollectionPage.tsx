@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Container from "@/components/site/Container";
 import MediaFrame from "@/components/site/MediaFrame";
-import MotionReveal from "@/components/site/MotionReveal";
 import type { Metric } from "@/content/portfolio";
 
 export type StudioCollectionEntry = {
@@ -14,217 +13,142 @@ export type StudioCollectionEntry = {
   description: string;
   image: string;
   imageAlt: string;
-  imageClassName?: string;
   metrics: Metric[];
+  featured?: {
+    title: string;
+    takeaway: string;
+  };
 };
 
 type StudioCollectionPageProps = {
-  eyebrow: string;
   title: string;
   description: string;
-  collectionEyebrow: string;
-  collectionTitle: string;
-  proofItems: Array<{
-    label: string;
-    value: string;
-  }>;
   entries: StudioCollectionEntry[];
 };
 
+function CaseRow({ entry }: { entry: StudioCollectionEntry }) {
+  const title = entry.featured?.title ?? entry.title;
+  return (
+    <article className="border-t border-[color:var(--studio-rule)] py-5 md:py-6">
+      <h3 className="studio-display text-[clamp(1.2rem,3vw,1.6rem)] font-semibold leading-tight tracking-[-0.04em]">
+        <Link
+          href={entry.href}
+          className="flex min-h-11 items-center justify-between gap-3 hover:underline"
+        >
+          <span>{title}</span>
+          <ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
+        </Link>
+      </h3>
+      {entry.featured ? (
+        <p className="mt-1 max-w-[58ch] text-sm leading-relaxed text-[color:var(--studio-muted)] md:text-base">
+          {entry.featured.takeaway}
+        </p>
+      ) : null}
+      <details className="studio-disclosure mt-3">
+        <summary>
+          See the evidence<span className="sr-only">: {title}</span>
+        </summary>
+        <div className="studio-disclosure-content grid items-start gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(12rem,0.6fr)] md:gap-7">
+          <div>
+            <p className="text-xs font-semibold text-[color:var(--studio-accent)]">
+              {entry.eyebrow} · {entry.meta}
+            </p>
+            <p className="mt-3 max-w-prose text-sm leading-relaxed">
+              {entry.description}
+            </p>
+            {entry.metrics.length > 0 && (
+              <dl className="mt-4 grid gap-3">
+                {entry.metrics.slice(0, 2).map(({ label, value, detail }) => (
+                  <div key={label}>
+                    <dt className="text-xs font-semibold text-[color:var(--studio-muted)]">
+                      {label}
+                    </dt>
+                    <dd className="studio-display text-lg font-semibold">
+                      {value}
+                    </dd>
+                    {detail && (
+                      <dd className="text-sm text-[color:var(--studio-muted)]">
+                        {detail}
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            )}
+            <Link
+              href={entry.href}
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+            >
+              Read the full case <span className="sr-only">: {title}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+          <MediaFrame
+            src={entry.image}
+            alt={entry.imageAlt}
+            fallbackTitle={entry.title}
+            sizes="(min-width: 768px) 30vw, 100vw"
+            className="aspect-[16/10] rounded-xl border border-[color:var(--studio-rule)] bg-white"
+            imageClassName="object-cover"
+          />
+        </div>
+      </details>
+    </article>
+  );
+}
+
 export default function StudioCollectionPage({
-  eyebrow,
   title,
   description,
-  collectionEyebrow,
-  collectionTitle,
-  proofItems,
   entries,
 }: StudioCollectionPageProps): React.JSX.Element {
-  const leadEntry = entries[0];
-
+  const featured = entries.filter((entry) => entry.featured);
+  const remaining = entries.filter((entry) => !entry.featured);
   return (
-    <div className="overflow-hidden pb-20 md:pb-28">
-      <Container className="py-12 md:py-20 lg:py-24">
-        <section className="grid items-end gap-10 lg:grid-cols-[minmax(0,0.76fr)_minmax(440px,1.24fr)] lg:gap-16">
-          <MotionReveal>
-            <div className="pb-1">
-              <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--color-orange)]">
-                <span className="h-px w-10 bg-current" aria-hidden="true" />
-                {eyebrow}
-              </div>
-              <h1 className="mt-7 max-w-[9ch] text-balance studio-display text-[clamp(3.6rem,7.4vw,7.2rem)] font-medium leading-[0.86] tracking-[-0.06em] text-[color:var(--color-slate)]">
-                {title}
-              </h1>
-              <p className="mt-7 max-w-[34rem] text-pretty text-base leading-8 text-[color:var(--color-slate)]/66 md:text-lg">
-                {description}
-              </p>
-              <a
-                href="#selected"
-                className="group mt-8 inline-flex items-center gap-3 border-b border-[color:var(--color-teal)] pb-1.5 text-sm font-bold text-[color:var(--color-teal)] transition hover:border-[color:var(--color-orange)] hover:text-[color:var(--color-orange)]"
-              >
-                Browse the collection
-                <ArrowRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          </MotionReveal>
-
-          {leadEntry ? (
-            <MotionReveal delay={0.1}>
-              <Link
-                href={leadEntry.href}
-                aria-label={`View ${leadEntry.title}`}
-                className="group block"
-              >
-                <div className="relative pb-6 pl-5 sm:pl-8">
-                  <div
-                    className="absolute bottom-0 left-0 top-8 w-[42%] rounded-lg bg-[color:var(--studio-mist)]"
-                    aria-hidden="true"
-                  />
-                  <MediaFrame
-                    src={leadEntry.image}
-                    alt={leadEntry.imageAlt}
-                    fallbackTitle={leadEntry.title}
-                    sizes="(min-width: 1024px) 56vw, 100vw"
-                    priority
-                    className="aspect-[16/11] rounded-lg border border-[color:var(--color-slate)]/12 bg-white"
-                    imageClassName={leadEntry.imageClassName}
-                  />
-                </div>
-                <div className="ml-5 flex items-start justify-between gap-5 border-t border-[color:var(--color-slate)]/16 pt-4 sm:ml-8">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[color:var(--color-orange)]">
-                      Featured
-                    </p>
-                    <p className="mt-2 studio-display text-xl leading-tight tracking-[-0.025em] text-[color:var(--color-slate)] md:text-2xl">
-                      {leadEntry.title}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    className="mt-1 h-5 w-5 shrink-0 text-[color:var(--color-teal)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
-            </MotionReveal>
-          ) : null}
-        </section>
-      </Container>
-
-      <section className="bg-[color:var(--color-slate)] text-[color:var(--color-cream)]">
-        <Container>
-          <dl className="grid md:grid-cols-3">
-            {proofItems.map((item, index) => (
-              <MotionReveal
-                key={item.label}
-                delay={index * 0.05}
-                className="border-b border-white/12 py-7 last:border-b-0 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
-              >
-                <dt className="text-[10px] font-bold uppercase tracking-[0.24em] text-[color:var(--color-tan)]/70">
-                  {item.label}
-                </dt>
-                <dd className="mt-3 studio-display text-2xl tracking-[-0.025em] text-[color:var(--color-cream)]">
-                  {item.value}
-                </dd>
-              </MotionReveal>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      <Container id="selected" className="scroll-mt-24 pt-20 md:pt-28">
-        <MotionReveal className="grid gap-8 border-b border-[color:var(--color-slate)]/16 pb-12 lg:grid-cols-[minmax(240px,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[color:var(--color-orange)]">
-              {collectionEyebrow}
-            </p>
-            <h2 className="mt-5 max-w-[10ch] text-balance studio-display text-4xl font-medium leading-[0.96] tracking-[-0.045em] text-[color:var(--color-slate)] md:text-6xl">
-              {collectionTitle}
-            </h2>
-          </div>
-          <p className="max-w-2xl self-end text-pretty text-lg leading-8 text-[color:var(--color-slate)]/64 md:text-xl md:leading-9">
-            Each project is presented as a working system: the choice that
-            mattered, the evidence behind it, and what changed as a result.
+    <div className="pb-16 md:pb-24">
+      <header className="border-b border-[color:var(--studio-rule)] bg-[image:var(--studio-glass-surface)]">
+        <Container className="py-10 md:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[color:var(--studio-accent)]">
+            Selected case studies
           </p>
-        </MotionReveal>
-
-        <div>
-          {entries.map((entry, index) => (
-            <MotionReveal key={entry.slug} delay={index * 0.04}>
-              <article className="group grid gap-6 border-b border-[color:var(--color-slate)]/16 py-10 md:py-14 lg:grid-cols-[52px_minmax(280px,0.88fr)_minmax(0,1.12fr)] lg:gap-10">
-                <p className="font-mono text-xs text-[color:var(--color-orange)]">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-
-                <Link
-                  href={entry.href}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="relative block self-start overflow-hidden bg-white"
-                >
-                  <MediaFrame
-                    src={entry.image}
-                    alt=""
-                    fallbackTitle={entry.title}
-                    sizes="(min-width: 1024px) 34vw, 100vw"
-                    className="aspect-[16/10] border border-[color:var(--color-slate)]/12"
-                    imageClassName={`transition-transform duration-700 group-hover:scale-[1.025] ${
-                      entry.imageClassName ?? ""
-                    }`}
-                  />
-                </Link>
-
-                <div className="flex h-full flex-col">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[color:var(--color-teal)]/68">
-                      {entry.eyebrow}
-                    </p>
-                    <span
-                      className="hidden h-1 w-1 rounded-full bg-[color:var(--color-orange)] sm:block"
-                      aria-hidden="true"
-                    />
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[color:var(--color-slate)]/46">
-                      {entry.meta}
-                    </p>
-                  </div>
-
-                  <h3 className="mt-5 max-w-[15ch] text-balance studio-display text-3xl font-medium leading-[1] tracking-[-0.04em] text-[color:var(--color-slate)] md:text-4xl">
-                    {entry.title}
-                  </h3>
-                  <p className="mt-5 max-w-xl text-base leading-7 text-[color:var(--color-slate)]/66">
-                    {entry.description}
-                  </p>
-
-                  <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-[color:var(--color-slate)]/12 pt-5">
-                    {entry.metrics.slice(0, 2).map((metric) => (
-                      <div key={metric.label}>
-                        <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[color:var(--color-slate)]/44">
-                          {metric.label}
-                        </dt>
-                        <dd className="mt-2 studio-display text-xl tracking-[-0.025em] text-[color:var(--color-slate)]">
-                          {metric.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <Link
-                    href={entry.href}
-                    className="mt-8 inline-flex w-fit items-center gap-2 border-b border-[color:var(--color-teal)] pb-1 text-sm font-bold text-[color:var(--color-teal)] transition hover:border-[color:var(--color-orange)] hover:text-[color:var(--color-orange)]"
-                  >
-                    View project
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </article>
-            </MotionReveal>
-          ))}
-        </div>
+          <h1 className="studio-display mt-3 text-balance text-[clamp(2.65rem,6.8vw,5.75rem)] font-medium leading-[0.99] tracking-[-0.06em]">
+            {title}
+          </h1>
+          <p className="mt-4 max-w-[43ch] text-pretty text-base leading-relaxed text-[color:var(--studio-muted)] md:text-lg">
+            {description}
+          </p>
+          <a
+            href="#selected"
+            className="studio-button mt-5 inline-flex items-center gap-2 bg-[color:var(--studio-ink)] px-4 text-sm font-semibold text-[color:var(--studio-paper)]"
+          >
+            Browse selected cases <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </Container>
+      </header>
+      <Container id="selected" className="scroll-mt-24 pt-9 md:pt-12">
+        <h2 className="studio-display mb-4 text-2xl font-medium tracking-[-0.04em] md:text-3xl">
+          Start with these
+        </h2>
+        {featured.map((entry) => (
+          <CaseRow key={entry.slug} entry={entry} />
+        ))}
+        {remaining.length > 0 && (
+          <details className="studio-disclosure my-4">
+            <summary>Browse the other cases ({remaining.length})</summary>
+            <div className="studio-disclosure-content">
+              {remaining.map((entry) => (
+                <CaseRow key={entry.slug} entry={entry} />
+              ))}
+            </div>
+          </details>
+        )}
+        <Link
+          href="/case-studies"
+          className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+        >
+          Browse the case study bookshelf{" "}
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </Container>
     </div>
   );

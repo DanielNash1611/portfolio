@@ -65,6 +65,7 @@ function width(index: number, p: number) {
 
 export default function TabletopStory() {
   const root = useRef<HTMLElement>(null);
+  const walkthrough = useRef<HTMLDetailsElement>(null);
   const [ready, setReady] = useState(false),
     [reduced, setReduced] = useState(false),
     [short, setShort] = useState(false),
@@ -132,19 +133,23 @@ export default function TabletopStory() {
   useEffect(() => {
     let frame = 0;
     const reveal = () => {
-      const detail = document.getElementById("tabletop-full-detail"),
-        target = document.getElementById(location.hash.slice(1));
-      if (
-        detail instanceof HTMLDetailsElement &&
-        target &&
-        detail.contains(target)
-      ) {
-        detail.open = true;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() =>
-          target.scrollIntoView({ block: "start", behavior: "instant" }),
-        );
-      }
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      const details = [
+        walkthrough.current,
+        document.getElementById("tabletop-full-detail"),
+      ];
+      const detail = details.find(
+        (item): item is HTMLDetailsElement =>
+          item instanceof HTMLDetailsElement &&
+          (item === target || item.contains(target)),
+      );
+      if (!detail) return;
+      detail.open = true;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() =>
+        target.scrollIntoView({ block: "start", behavior: "instant" }),
+      );
     };
     reveal();
     addEventListener("hashchange", reveal);
@@ -219,7 +224,13 @@ export default function TabletopStory() {
               Product thesis, interaction model, visual language and working
               alpha · Daniel Nash
             </p>
-            <a className={styles.heroCta} href="#tabletop-story">
+            <a
+              className={styles.heroCta}
+              href="#tabletop-story"
+              onClick={() => {
+                if (walkthrough.current) walkthrough.current.open = true;
+              }}
+            >
               Follow the product idea ↓
             </a>
           </div>
@@ -239,228 +250,239 @@ export default function TabletopStory() {
         </div>
         <p className={styles.heroArtLabel}>Background: scene concept artwork</p>
       </header>
-      <section
-        ref={root}
-        id="tabletop-story"
-        className={styles.story}
-        data-enhanced={motionLayout}
-        data-phase={active}
-        data-mode={
-          !ready
-            ? "initializing"
-            : reduced
-              ? "reduced-motion"
-              : short
-                ? "short-viewport"
-                : reading
-                  ? "requested-reading"
-                  : "scroll"
-        }
-        aria-label="From emotional vocabulary to GM control"
+      <details
+        ref={walkthrough}
+        className="studio-disclosure mx-auto my-7 w-[calc(100%-2.5rem)] max-w-[87.5rem]"
       >
-        <noscript>
-          <style>{`#tabletop-story{height:auto!important}#tabletop-story .${styles.animated}{display:none!important}#tabletop-story .${styles.reading}{display:block!important}#tabletop-story .${styles.toolbar} button{display:none!important}`}</style>
-        </noscript>
-        <header className={styles.toolbar}>
-          <span>The room / the score / the storyteller</span>
-          <div>
-            {enhanced && (
-              <button
-                type="button"
-                aria-pressed={paused}
-                onClick={() => setPaused(!paused)}
-              >
-                {paused ? "Resume visual motion" : "Pause visual motion"}
-              </button>
-            )}
-            <button
-              data-mode-control
-              type="button"
-              disabled={reduced || short}
-              onClick={() => {
-                changeMode.current = true;
-                setReading(!reading);
-              }}
-            >
-              {reduced
-                ? "Reduced-motion reading view"
+        <summary>
+          <span>Walk through the scenes and GM controls</span>
+        </summary>
+        <p className="studio-disclosure-content text-sm leading-6 text-[color:var(--studio-muted)]">
+          Explore the story in motion, or switch to the reading view.
+        </p>
+        <section
+          ref={root}
+          id="tabletop-story"
+          className={styles.story}
+          data-enhanced={motionLayout}
+          data-phase={active}
+          data-mode={
+            !ready
+              ? "initializing"
+              : reduced
+                ? "reduced-motion"
                 : short
-                  ? "Reading view · short viewport"
+                  ? "short-viewport"
                   : reading
-                    ? "Return to visual story"
-                    : "Read without motion"}
-            </button>
-          </div>
-        </header>
-        <div className={styles.animated} aria-hidden={!motionLayout}>
-          <div className={styles.stage}>
-            <motion.div
-              className={styles.triptych}
-              style={{ opacity: artOpacity, scale: artScale }}
-            >
-              {art.map((scene, index) => (
-                <motion.figure
-                  key={scene.title}
-                  style={{ width: [calm, dramatic, intense][index] }}
-                >
-                  <Image
-                    src={scene.src}
-                    alt=""
-                    fill
-                    sizes="65vw"
-                    className="object-cover"
-                  />
-                  <figcaption>
-                    <span>{scene.title}</span>
-                    <small>{scene.detail}</small>
-                  </figcaption>
-                </motion.figure>
-              ))}
-            </motion.div>
-            <motion.div
-              className={styles.appRegion}
-              style={{ opacity: uiOpacity, x: uiX }}
-            >
-              <div className={styles.screenViewport}>
-                <div className={styles.center}>
-                  <motion.div
-                    className={styles.screen}
-                    style={{ y: screenY, scale: narrow ? 1.65 : 1.3 }}
-                  >
-                    <Image
-                      src="/images/tabletop-symphony/app-tablet.webp"
-                      alt=""
-                      fill
-                      sizes="150vw"
-                      className="object-contain"
-                    />
-                    <motion.div
-                      className={styles.focus}
-                      style={{
-                        left: "23.5%",
-                        width: "53.5%",
-                        top: highlightTop,
-                        height: highlightHeight,
-                      }}
-                    />
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
-            <div className={styles.shade} />
-            <div className={styles.kind}>
-              {mixing
-                ? "Scene concepts → recorded alpha capture"
-                : active < 3
-                  ? "Scene concept artwork · visual direction"
-                  : "Actual private-alpha capture · music paused"}
-            </div>
-            <div className={styles.caption}>
-              <p className={styles.eyebrow}>
-                {active < 3
-                  ? `${art[active].title} / ${art[active].detail}`
-                  : active === 3
-                    ? "Readiness / captured state"
-                    : "GM controls / captured state"}
-              </p>
-              <h2>{copy[active].title}</h2>
-              <p>{copy[active].body}</p>
-              <a href={source} target="_blank" rel="noopener noreferrer">
-                {active < 3
-                  ? "Open original scene artwork"
-                  : "Open full alpha capture"}{" "}
-                ↗
-              </a>
-            </div>
-            <nav
-              className={styles.nav}
-              aria-label="Choose Tabletop Symphony story detail"
-            >
-              {[
-                "Calm artwork",
-                "Dramatic artwork",
-                "Intense artwork",
-                "Readiness capture",
-                "GM controls capture",
-              ].map((label, index) => (
+                    ? "requested-reading"
+                    : "scroll"
+          }
+          aria-label="From emotional vocabulary to GM control"
+        >
+          <noscript>
+            <style>{`#tabletop-story{height:auto!important}#tabletop-story .${styles.animated}{display:none!important}#tabletop-story .${styles.reading}{display:block!important}#tabletop-story .${styles.toolbar} button{display:none!important}`}</style>
+          </noscript>
+          <header className={styles.toolbar}>
+            <span>The room / the score / the storyteller</span>
+            <div>
+              {enhanced && (
                 <button
                   type="button"
-                  key={label}
-                  aria-label={`Inspect ${label}`}
-                  aria-pressed={active === index}
-                  onClick={() => jump(index)}
+                  aria-pressed={paused}
+                  onClick={() => setPaused(!paused)}
                 >
-                  <span>0{index + 1}</span>
-                  <span>
-                    {
-                      [
-                        "Calm",
-                        "Dramatic",
-                        "Intense",
-                        "Readiness",
-                        "GM control",
-                      ][index]
-                    }
-                  </span>
+                  {paused ? "Resume visual motion" : "Pause visual motion"}
                 </button>
-              ))}
-            </nav>
-            <div className={styles.progress}>
-              <motion.div style={{ width: progress }} />
+              )}
+              <button
+                data-mode-control
+                type="button"
+                disabled={reduced || short}
+                onClick={() => {
+                  changeMode.current = true;
+                  setReading(!reading);
+                }}
+              >
+                {reduced
+                  ? "Reduced-motion reading view"
+                  : short
+                    ? "Reading view · short viewport"
+                    : reading
+                      ? "Return to visual story"
+                      : "Read without motion"}
+              </button>
+            </div>
+          </header>
+          <div className={styles.animated} aria-hidden={!motionLayout}>
+            <div className={styles.stage}>
+              <motion.div
+                className={styles.triptych}
+                style={{ opacity: artOpacity, scale: artScale }}
+              >
+                {art.map((scene, index) => (
+                  <motion.figure
+                    key={scene.title}
+                    style={{ width: [calm, dramatic, intense][index] }}
+                  >
+                    <Image
+                      src={scene.src}
+                      alt=""
+                      fill
+                      sizes="65vw"
+                      className="object-cover"
+                    />
+                    <figcaption>
+                      <span>{scene.title}</span>
+                      <small>{scene.detail}</small>
+                    </figcaption>
+                  </motion.figure>
+                ))}
+              </motion.div>
+              <motion.div
+                className={styles.appRegion}
+                style={{ opacity: uiOpacity, x: uiX }}
+              >
+                <div className={styles.screenViewport}>
+                  <div className={styles.center}>
+                    <motion.div
+                      className={styles.screen}
+                      style={{ y: screenY, scale: narrow ? 1.65 : 1.3 }}
+                    >
+                      <Image
+                        src="/images/tabletop-symphony/app-tablet.webp"
+                        alt=""
+                        fill
+                        sizes="150vw"
+                        className="object-contain"
+                      />
+                      <motion.div
+                        className={styles.focus}
+                        style={{
+                          left: "23.5%",
+                          width: "53.5%",
+                          top: highlightTop,
+                          height: highlightHeight,
+                        }}
+                      />
+                    </motion.div>
+                  </div>
+                </div>
+              </motion.div>
+              <div className={styles.shade} />
+              <div className={styles.kind}>
+                {mixing
+                  ? "Scene concepts → recorded alpha capture"
+                  : active < 3
+                    ? "Scene concept artwork · visual direction"
+                    : "Actual private-alpha capture · music paused"}
+              </div>
+              <div className={styles.caption}>
+                <p className={styles.eyebrow}>
+                  {active < 3
+                    ? `${art[active].title} / ${art[active].detail}`
+                    : active === 3
+                      ? "Readiness / captured state"
+                      : "GM controls / captured state"}
+                </p>
+                <h2>{copy[active].title}</h2>
+                <p>{copy[active].body}</p>
+                <a href={source} target="_blank" rel="noopener noreferrer">
+                  {active < 3
+                    ? "Open original scene artwork"
+                    : "Open full alpha capture"}{" "}
+                  ↗
+                </a>
+              </div>
+              <nav
+                className={styles.nav}
+                aria-label="Choose Tabletop Symphony story detail"
+              >
+                {[
+                  "Calm artwork",
+                  "Dramatic artwork",
+                  "Intense artwork",
+                  "Readiness capture",
+                  "GM controls capture",
+                ].map((label, index) => (
+                  <button
+                    type="button"
+                    key={label}
+                    aria-label={`Inspect ${label}`}
+                    aria-pressed={active === index}
+                    onClick={() => jump(index)}
+                  >
+                    <span>0{index + 1}</span>
+                    <span>
+                      {
+                        [
+                          "Calm",
+                          "Dramatic",
+                          "Intense",
+                          "Readiness",
+                          "GM control",
+                        ][index]
+                      }
+                    </span>
+                  </button>
+                ))}
+              </nav>
+              <div className={styles.progress}>
+                <motion.div style={{ width: progress }} />
+              </div>
             </div>
           </div>
-        </div>
-        <div className={styles.reading}>
-          {art.map((scene, index) => (
-            <article key={scene.title}>
-              <div className={styles.readingArt}>
+          <div className={styles.reading}>
+            {art.map((scene, index) => (
+              <article key={scene.title}>
+                <div className={styles.readingArt}>
+                  <Image
+                    src={scene.src}
+                    alt={`${scene.title} scene concept artwork: ${scene.detail}.`}
+                    fill
+                    sizes="(min-width:900px) 50vw,100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div>
+                  <p className={styles.eyebrow}>Scene concept artwork</p>
+                  <h2>{scene.title}</h2>
+                  <p>{copy[index].body}</p>
+                  <a href={scene.src} target="_blank" rel="noopener noreferrer">
+                    Open original artwork ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+            <article>
+              <div className={styles.readingUI}>
                 <Image
-                  src={scene.src}
-                  alt={`${scene.title} scene concept artwork: ${scene.detail}.`}
+                  src="/images/tabletop-symphony/app-tablet.webp"
+                  alt="Actual alpha capture with Microphone Unavailable, Score Pack music paused, GM Control Ready, and Manual, Assist, Auto, Lock, Undo, Mute and intensity controls."
                   fill
-                  sizes="(min-width:900px) 50vw,100vw"
-                  className="object-cover"
+                  sizes="(min-width:900px) 55vw,100vw"
+                  className="object-contain"
                 />
               </div>
               <div>
-                <p className={styles.eyebrow}>Scene concept artwork</p>
-                <h2>{scene.title}</h2>
-                <p>{copy[index].body}</p>
-                <a href={scene.src} target="_blank" rel="noopener noreferrer">
-                  Open original artwork ↗
+                <p className={styles.eyebrow}>
+                  Actual private-alpha capture · paused
+                </p>
+                <h2>{copy[3].title}</h2>
+                <p>{copy[3].body}</p>
+                <h3>{copy[4].title}</h3>
+                <p>{copy[4].body}</p>
+                <a
+                  href="/images/tabletop-symphony/app-tablet.webp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open full alpha capture ↗
                 </a>
               </div>
             </article>
-          ))}
-          <article>
-            <div className={styles.readingUI}>
-              <Image
-                src="/images/tabletop-symphony/app-tablet.webp"
-                alt="Actual alpha capture with Microphone Unavailable, Score Pack music paused, GM Control Ready, and Manual, Assist, Auto, Lock, Undo, Mute and intensity controls."
-                fill
-                sizes="(min-width:900px) 55vw,100vw"
-                className="object-contain"
-              />
-            </div>
-            <div>
-              <p className={styles.eyebrow}>
-                Actual private-alpha capture · paused
-              </p>
-              <h2>{copy[3].title}</h2>
-              <p>{copy[3].body}</p>
-              <h3>{copy[4].title}</h3>
-              <p>{copy[4].body}</p>
-              <a
-                href="/images/tabletop-symphony/app-tablet.webp"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open full alpha capture ↗
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
+          </div>
+        </section>
+      </details>
       <section className={styles.boundary}>
         <p className={styles.eyebrow}>The public boundary</p>
         <h2>

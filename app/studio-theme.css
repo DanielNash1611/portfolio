@@ -37,3 +37,63 @@
   min-height: 44px;
   border-radius: var(--studio-control);
 }
+
+/* Start with a concrete takeaway; use these rows when a visitor can opt into the supporting detail. */
+.studio-disclosure {
+  min-width: 0;
+  border-block-end: 1px solid var(--studio-rule);
+}
+
+.studio-disclosure > summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--studio-ink);
+  font-weight: 700;
+}
+
+.studio-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.studio-disclosure > summary::after {
+  content: "+";
+  content: "+" / "";
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--studio-rule);
+  border-radius: var(--studio-pill);
+  color: var(--studio-accent);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.studio-disclosure[open] > summary::after {
+  content: "−";
+  content: "−" / "";
+}
+
+.studio-disclosure > summary:focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 3px;
+}
+
+.studio-disclosure-content {
+  min-width: 0;
+  padding-block-end: clamp(0.85rem, 3vw, 1.75rem);
+}
+
+@media (hover: hover) {
+  .studio-disclosure > summary:hover::after {
+    background: var(--studio-mist);
+  }
+}

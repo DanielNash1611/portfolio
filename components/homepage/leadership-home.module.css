@@ -16,17 +16,22 @@
   margin-inline: auto;
 }
 
-.hero {
+.sunlightScene {
   position: relative;
   isolation: isolate;
   --hero-depth: clamp(30rem, 63svh, 42rem);
   background: #f4f2ef;
 }
 
+.hero {
+  position: relative;
+}
+
 .heroArt {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 0 auto;
+  height: calc(var(--hero-depth) + 16rem);
   pointer-events: none;
   background:
     linear-gradient(
@@ -36,7 +41,6 @@
       #f8f7f352 58%,
       transparent 80%
     ),
-    linear-gradient(0deg, #f8f7f3 0%, transparent 16%),
     url("/images/experience/clarity-break.svg") center 51% / cover no-repeat;
 }
 
@@ -124,6 +128,16 @@
 .actions svg,
 .textLink svg {
   flex: none;
+}
+
+.workSurface {
+  border-top: 1px solid rgb(var(--studio-paper-rgb) / 0.78);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--studio-paper-rgb) / 0.64),
+    rgb(var(--studio-paper-rgb) / 0.79) 74%,
+    var(--studio-paper)
+  );
 }
 
 .work {
@@ -251,7 +265,7 @@
 }
 
 @media (max-width: 680px) {
-  .hero {
+  .sunlightScene {
     --hero-depth: clamp(30rem, 72svh, 37rem);
   }
   .inset {
@@ -265,8 +279,7 @@
         #f8f7f3 1%,
         #f8f7f3c2 22%,
         #f8f7f32b 50%,
-        transparent 71%,
-        #f8f7f3 100%
+        transparent 82%
       ),
       url("/images/experience/clarity-break.svg") 84% center / cover no-repeat;
   }
@@ -309,25 +322,27 @@
    background-attachment quirks. The moving hero clips the artwork. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (clip-path: inset(0)) {
-    .hero {
+    .sunlightScene {
       clip-path: inset(0);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: auto 0 0;
-      height: clamp(2.3rem, 8svh, 5rem);
-      background: linear-gradient(transparent, var(--studio-paper));
-      pointer-events: none;
     }
 
     .heroArt {
       position: fixed;
-      inset: var(--studio-home-header-height) 0 auto;
-      height: var(--hero-depth);
+      inset: var(--studio-home-header-height) 0 0;
+      height: auto;
     }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .workSurface {
+    background: var(--studio-paper);
+  }
+}
+
+@media (forced-colors: active) {
+  .workSurface {
+    border-color: CanvasText;
   }
 }
 

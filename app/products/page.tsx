@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Container from "@/components/site/Container";
+import DisclosureHashScope from "@/components/site/DisclosureHashScope";
 import { getBookPages } from "@/content/book-pages";
 import LibraryNav from "@/components/products/LibraryNav";
 import ProjectBook from "@/components/products/ProjectBook";
@@ -58,42 +59,54 @@ export default function ProductsPage() {
         </Container>
       </header>
       <Container>
-        <nav
-          id="browse"
-          aria-label="Product collections"
-          className={styles.nav}
-        >
-          {directorySections.map((section) => (
-            <a href={`#${section.id}`} key={section.id}>
-              {section.title}
-            </a>
-          ))}
-        </nav>
-        <div className={styles.bays}>
-          {directorySections.map((section, sectionIndex) => (
-            <section
-              key={section.id}
-              id={section.id}
-              className={styles.section}
-              aria-labelledby={section.id + "-heading"}
-            >
-              <h2 id={section.id + "-heading"}>{section.title}</h2>
-              <div className={styles.shelf}>
-                {section.items.map((item, index) => (
-                  <ProjectBook
-                    item={item}
-                    pages={getBookPages(item)}
-                    worked=""
-                    featured={faceOut.has(item.href)}
-                    showQuestion={questionCards.has(item.href)}
-                    edition={sectionIndex + index}
-                    key={item.href}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <DisclosureHashScope>
+          <nav
+            id="browse"
+            aria-label="Product collections"
+            className={styles.nav}
+          >
+            {directorySections.map((section) => (
+              <a href={`#${section.id}`} key={section.id}>
+                {section.title}
+              </a>
+            ))}
+          </nav>
+          <div className={styles.disclosureBays}>
+            {directorySections.map((section, sectionIndex) => (
+              <details
+                key={section.id}
+                className="studio-disclosure"
+                suppressHydrationWarning
+              >
+                <summary>
+                  <span>{section.title}</span>
+                  <span className={styles.shelfCount}>
+                    {section.items.length}{" "}
+                    {section.items.length === 1 ? "study" : "studies"}
+                  </span>
+                </summary>
+                <div
+                  id={section.id}
+                  className={`studio-disclosure-content ${styles.section}`}
+                >
+                  <div className={styles.shelf}>
+                    {section.items.map((item, index) => (
+                      <ProjectBook
+                        item={item}
+                        pages={getBookPages(item)}
+                        worked=""
+                        featured={faceOut.has(item.href)}
+                        showQuestion={questionCards.has(item.href)}
+                        edition={sectionIndex + index}
+                        key={item.href}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </DisclosureHashScope>
         <nav
           aria-label="Related collections"
           className={styles.relatedCollections}

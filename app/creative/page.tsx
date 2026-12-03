@@ -3,9 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/site/Container";
-import MotionReveal from "@/components/site/MotionReveal";
 import PageHero from "@/components/site/PageHero";
-import { creativeEntries } from "@/content/portfolio";
+import { creativeEntries, type CreativeEntry } from "@/content/portfolio";
 
 export const metadata: Metadata = {
   title: "Creative",
@@ -13,57 +12,96 @@ export const metadata: Metadata = {
     "Creative technology and music work that deepen Daniel Nash's product portfolio.",
 };
 
+const lead = creativeEntries.find(({ slug }) => slug === "tabletop-symphony")!;
+const moreProjects = creativeEntries.filter(({ slug }) => slug !== lead.slug);
+
+function CreativeProject({ entry }: { entry: CreativeEntry }) {
+  return (
+    <article className="border-t border-[color:var(--studio-line)] py-5">
+      {entry.heroImage && (
+        <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg border border-[color:var(--studio-line)] bg-[color:var(--studio-mist)]">
+          <Image
+            src={entry.heroImage}
+            alt={entry.heroImageAlt ?? entry.title}
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+          />
+        </div>
+      )}
+      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[color:var(--studio-accent)]">
+        {entry.eyebrow}
+      </p>
+      <h3 className="studio-display mt-2 text-2xl font-medium tracking-tight">
+        {entry.title}
+      </h3>
+      <p className="mt-3 max-w-xl text-sm leading-6 text-[color:var(--studio-muted)]">
+        {entry.description}
+      </p>
+      <Link
+        href={entry.href}
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[color:var(--studio-accent)] underline underline-offset-4"
+      >
+        Explore {entry.title} <ArrowUpRight size={15} aria-hidden="true" />
+      </Link>
+    </article>
+  );
+}
+
 export default function CreativePage(): React.JSX.Element {
   return (
-    <Container className="space-y-12 pb-20 pt-8 md:pb-28">
+    <Container className="space-y-9 pb-20 pt-8 md:space-y-12 md:pb-28">
       <PageHero
         eyebrow="Creative"
-        title="Creative practice that sharpens product judgment"
-        description="This section is intentionally secondary to the work portfolio, but it matters. It shows the systems-thinking, experimentation, and narrative craft that feed how I build products."
-        metrics={[
-          { label: "Role", value: "Differentiator" },
-          { label: "Themes", value: "Music + creative tech" },
-          { label: "Usefulness", value: "Taste, pattern, pacing" },
-        ]}
+        title="I make music people can step into"
+        description="Original compositions and creative technology. This is where I experiment with how sound, interaction, and storytelling shape an experience."
       />
 
-      <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
-        {creativeEntries.map((entry, index) => (
-          <MotionReveal key={entry.slug} delay={index * 0.05}>
-            <article className="group flex h-full flex-col border-t border-[color:var(--color-slate)]/20 pt-5">
-              {entry.heroImage ? (
-                <div className="relative aspect-[16/10] overflow-hidden border border-[color:var(--color-slate)]/16 bg-[color:var(--color-background-soft)]">
-                  <Image
-                    src={entry.heroImage}
-                    alt={entry.heroImageAlt ?? entry.title}
-                    fill
-                    className="object-cover transition duration-500 group-hover:scale-[1.025]"
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                  />
-                </div>
-              ) : null}
-              <div className="flex flex-1 flex-col py-5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--color-orange)]">
-                  {entry.eyebrow}
-                </p>
-                <h2 className="mt-4 max-w-[17ch] studio-display text-3xl font-medium leading-[1.04] tracking-[-0.035em] text-[color:var(--color-slate)] md:text-4xl">
-                  {entry.title}
-                </h2>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[color:var(--color-slate)]/68">
-                  {entry.description}
-                </p>
-                <Link
-                  href={entry.href}
-                  className="mt-auto inline-flex w-fit items-center gap-2 border-b border-[color:var(--color-teal)] pb-1 pt-7 text-sm font-bold text-[color:var(--color-teal)] transition hover:border-[color:var(--color-orange)] hover:text-[color:var(--color-orange)]"
-                >
-                  Explore page
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          </MotionReveal>
-        ))}
-      </div>
+      <section
+        aria-labelledby="creative-start"
+        className="grid items-center gap-6 border-b border-[color:var(--studio-line)] pb-8 md:grid-cols-2 md:gap-12"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--studio-accent)]">
+            Start here · {lead.eyebrow}
+          </p>
+          <h2
+            id="creative-start"
+            className="studio-display mt-2 text-3xl font-medium tracking-tight md:text-4xl"
+          >
+            {lead.title}
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-7 text-[color:var(--studio-muted)] md:text-base">
+            {lead.summary}
+          </p>
+          <Link
+            href={lead.href}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[color:var(--studio-accent)] underline underline-offset-4"
+          >
+            See how it works <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+        {lead.heroImage && (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[color:var(--studio-line)] bg-[color:var(--studio-mist)]">
+            <Image
+              src={lead.heroImage}
+              alt={lead.heroImageAlt ?? lead.title}
+              fill
+              className="object-cover"
+              sizes="(min-width: 768px) 45vw, 100vw"
+            />
+          </div>
+        )}
+      </section>
+
+      <details className="studio-disclosure">
+        <summary>More creative projects and compositions</summary>
+        <div className="studio-disclosure-content grid gap-x-10 lg:grid-cols-2">
+          {moreProjects.map((entry) => (
+            <CreativeProject key={entry.slug} entry={entry} />
+          ))}
+        </div>
+      </details>
     </Container>
   );
 }

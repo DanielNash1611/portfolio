@@ -170,12 +170,22 @@
 }
 
 .recommendation {
-  border-top: 1px solid var(--color-line);
-  padding-block: clamp(1.75rem, 4vw, 3rem);
+  padding-block: 0.8rem 1.65rem;
 }
 
 .recommendations {
-  border-bottom: 1px solid var(--color-line);
+  min-width: 0;
+}
+
+.summaryText {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.summaryByline {
+  color: var(--studio-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 @media (min-width: 56rem) {
