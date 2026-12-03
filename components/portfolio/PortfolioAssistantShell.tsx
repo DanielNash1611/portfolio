@@ -24,6 +24,7 @@ import {
 } from "@/lib/portfolio-agent/capabilities";
 import { guideStarters } from "@/lib/portfolio-agent/preview-guide";
 import { ROLE_INTENT_QUICK_SELECTS } from "@/lib/portfolio-guide/intent";
+import { formatGuideAnswer } from "@/lib/portfolio-guide/answer-format";
 import type { GuideConversationMessage } from "@/lib/portfolio-guide/types";
 import "./portfolio-assistant.css";
 
@@ -46,6 +47,28 @@ function ResponseTimer({ startedAt }: { startedAt: number }) {
     return () => clearInterval(interval);
   }, [startedAt]);
   return <span className="assistant-response-timer" aria-hidden="true">{Math.max(0, Math.floor((now - startedAt) / 1000))}s</span>;
+}
+
+function AnswerText({ text }: { text: string }) {
+  const blocks = useMemo(() => formatGuideAnswer(text), [text]);
+  return (
+    <div className="assistant-answer assistant-answer--formatted">
+      {blocks.map((block, index) => {
+        if (block.kind === "list") {
+          const List = block.start === undefined ? "ul" : "ol";
+          return (
+            <List key={index} start={block.start}>
+              {block.items.map((item, itemIndex) => (
+                <li key={itemIndex}>{item}</li>
+              ))}
+            </List>
+          );
+        }
+        if (block.kind === "heading") return <h3 key={index}>{block.text}</h3>;
+        return <p key={index}>{block.text}</p>;
+      })}
+    </div>
+  );
 }
 
 function Turn({
@@ -84,7 +107,11 @@ function Turn({
           )}
         </p>
       )}
-      <p className="assistant-answer">{message.content}</p>
+      {message.role === "assistant" ? (
+        <AnswerText text={message.content} />
+      ) : (
+        <p className="assistant-answer">{message.content}</p>
+      )}
       {message.role === "assistant" && (
         <>
           <PortfolioEvidenceVisuals

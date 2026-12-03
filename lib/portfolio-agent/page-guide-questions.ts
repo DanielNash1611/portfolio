@@ -58,7 +58,7 @@ export const pageGuideQuestions: Record<string, readonly PageGuideQuestion[]> =
         "What did the checkout redesign achieve?",
         "Checkout redesign",
         "/work/checkout-redesign",
-        "It made checkout roughly 30% faster in usability testing. A separate post-launch A/B test found a conversion lift.",
+        "Checkout got faster and converted better. The two results came from separate tests.\n\n- Speed: Usability testing measured a drop from 3:00 to 2:03, roughly 30% faster.\n- Conversion: A separate post-launch A/B test found about a 3% lift.",
       ),
     ],
     "/products": [
