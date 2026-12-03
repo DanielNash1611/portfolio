@@ -729,11 +729,6 @@
   font-size: 14px;
 }
 
-/* The redesigned homepage gives the same guide its own in-page entry. */
-body:has([data-home-guide]) .assistant-launcher {
-  display: none;
-}
-
 .assistant-response-timer {
   flex: none;
   font-variant-numeric: tabular-nums;
