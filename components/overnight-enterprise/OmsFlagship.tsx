@@ -103,12 +103,10 @@ function StaticSequence({ screens }: { screens: readonly Screen[] }) {
 export default function OmsFlagship({
   screens,
   prototypeHref,
-  assistant,
   children,
 }: {
   screens: readonly Screen[];
   prototypeHref: string;
-  assistant?: ReactNode;
   children: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
@@ -452,7 +450,6 @@ export default function OmsFlagship({
         </div>
         <div className="oms-detail-body">{children}</div>
       </section>
-      <div className="oms-assistant-entry">{assistant}</div>
       <footer className="oms-flagship-close">
         <p className="oms-kicker">Keep exploring</p>
         <h2>

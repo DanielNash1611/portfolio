@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import clsx from "clsx";
 import { notFound } from "next/navigation";
-import HomePortfolioGuide from "@/components/homepage/HomePortfolioGuide";
 import CTASection from "@/components/site/CTASection";
 import Container from "@/components/site/Container";
 import EssayEvidenceFigure from "@/components/site/EssayEvidenceFigure";
@@ -463,11 +462,6 @@ export default function ProductPhilosophyPage(): React.JSX.Element {
           href: "/work",
           label: "See the work",
         }}
-      />
-
-      <HomePortfolioGuide
-        isPreview={process.env.VERCEL_ENV === "preview"}
-        variant="product-philosophy"
       />
     </Container>
   );

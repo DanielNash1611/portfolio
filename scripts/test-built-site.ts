@@ -6,6 +6,8 @@ import { crestaCoaching } from "../content/projects/cresta-coaching";
 import { launchMuseScope } from "../content/projects/launchmuse-scope";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { systemChapters, systemHref } from "../content/product-system";
+import { getPublicSurfaceCatalog } from "../lib/portfolio-agent/catalog";
+import { resolvePageEndGuide } from "../lib/portfolio-agent/page-end-guide";
 import { resumeVariants, workEntries } from "../content/portfolio";
 
 async function main() {
@@ -96,13 +98,31 @@ async function main() {
       assert.doesNotMatch(catalog, /<a\b[^>]*aria-haspopup="dialog"/);
     }
     const checkout = await (await fetch(`${base}/work/checkout-redesign`)).text();
-    assert.match(checkout, /aria-label="Enlarge Before checkout screen"/);
-    assert.match(checkout, /aria-label="Enlarge After checkout screen"/);
+    assert.match(checkout, /aria-label="Show before checkout screen"/);
+    assert.doesNotMatch(checkout, /cf-hero-dialog/);
     const practice = await (await fetch(`${base}/thinking/product-philosophy`)).text();
     const guideMarker = 'id="portfolio-guide"';
     assert.equal((practice.match(/<section\b[^>]*id="portfolio-guide"/g) ?? []).length, 1);
     const essayEnd = practice.indexOf("If this point of view feels aligned");
     assert.ok(essayEnd >= 0 && practice.indexOf(guideMarker) > essayEnd);
+    assert.equal((home.match(/<section\b[^>]*id="portfolio-guide"/g) ?? []).length, 1);
+    assert.ok(home.indexOf(guideMarker) > home.indexOf("I build outside of work, too."));
+    assert.doesNotMatch(immersiveHtml, /data-guide-page=/);
+    const catalog = getPublicSurfaceCatalog();
+    for (const page of catalog.filter(({ href }) => href !== "/")) {
+      const guide = resolvePageEndGuide(page.href, catalog);
+      assert.ok(guide && guide.questions.length >= 2, page.href);
+      const response = await fetch(base + page.href);
+      assert.equal(response.status, 200, page.href);
+      const html = await response.text();
+      assert.equal((html.match(/<section\b[^>]*id="portfolio-guide"/g) ?? []).length, 1, page.href);
+      assert.ok(html.includes(`data-guide-page="${page.slug}"`), page.href);
+      assert.ok(html.indexOf(guideMarker) < html.lastIndexOf("</main>"), page.href);
+    }
+    const missing = await fetch(base + "/not-a-real-portfolio-route");
+    assert.equal(missing.status, 404);
+    assert.doesNotMatch(await missing.text(), /<section\b[^>]*id="portfolio-guide"/);
+
     for (const study of [crestaCoaching, launchMuseScope]) {
       assert.ok(
         shelfHtml.includes(`href="${study.item.href}"`),

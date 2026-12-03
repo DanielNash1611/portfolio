@@ -1,10 +1,5 @@
 import TabletopStory from "@/components/overnight-creative/TabletopStory";
 import ArtifactExplorer from "@/components/overnight-creative/ArtifactExplorer";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 import {
   tabletopPublicBoundary,
   tabletopProcessSteps,
@@ -65,8 +60,6 @@ export const metadata: Metadata = {
 };
 
 export default function TabletopSymphonyPage(): React.JSX.Element {
-  const pageContext = getPageContextByPath("/creative/tabletop-symphony");
-  const portfolioContext = getPortfolioContext();
   return (
     <div className="overflow-clip bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
       <TabletopStory />
@@ -80,16 +73,6 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
             Open the full process, alpha evidence, and design artifacts
           </span>
         </summary>
-        <section className="bg-[color:var(--color-background)] px-5 py-8 sm:px-6 md:px-8 md:py-10">
-          <div className="mx-auto max-w-[1280px]">
-            {pageContext ? (
-              <PortfolioGuide
-                pageContext={pageContext}
-                portfolioContext={portfolioContext}
-              />
-            ) : null}
-          </div>
-        </section>
 
         <section className="bg-[color:var(--studio-paper)] text-[color:var(--studio-ink)]">
           <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-6 md:px-8 md:py-28 lg:grid-cols-[minmax(280px,0.66fr)_minmax(0,1.34fr)] lg:gap-24">

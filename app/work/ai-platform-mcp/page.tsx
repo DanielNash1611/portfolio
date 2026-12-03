@@ -1,7 +1,6 @@
 import PlatformFlagship from "@/components/overnight-cases/PlatformFlagship";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import Container from "@/components/site/Container";
 import MediaFrame from "@/components/site/MediaFrame";
 import MotionReveal from "@/components/site/MotionReveal";
@@ -10,10 +9,6 @@ import { SoundSeekerWidget } from "@/components/sound-seeker/SoundSeekerWidget";
 import TestimonialsSection from "@/components/site/TestimonialsSection";
 import { getSelectedRecommendation } from "@/content/recommendations";
 import { getTestimonialsByIds } from "@/data/testimonials";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 export const metadata: Metadata = {
   title: "From AI experiments to platform foundations",
@@ -74,8 +69,6 @@ const relatedTestimonials = [
   ...getTestimonialsByIds(["sean-richardson"]),
   daniel.testimonial,
 ];
-const pageContext = getPageContextByPath("/work/ai-platform-mcp");
-const portfolioContext = getPortfolioContext();
 
 function SectionLead({
   eyebrow,
@@ -163,14 +156,6 @@ function StoryImage({
 export default function AiPlatformMcpPage(): React.JSX.Element {
   return (
     <PlatformFlagship
-      guide={
-        pageContext ? (
-          <PortfolioGuide
-            pageContext={pageContext}
-            portfolioContext={portfolioContext}
-          />
-        ) : null
-      }
       demo={
         <section
           id="sound-seeker-live-demo"

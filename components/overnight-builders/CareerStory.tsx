@@ -7,17 +7,9 @@ import EvidenceBridge from "@/components/ai-career-system/EvidenceBridge";
 import EvalEvidence from "@/components/ai-career-system/EvalEvidence";
 import ImplementedNext from "@/components/ai-career-system/ImplementedNext";
 import WhatThisProves from "@/components/ai-career-system/WhatThisProves";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import PortfolioAssistantTrigger from "@/components/portfolio/PortfolioAssistantTrigger";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 import "./career-story.css";
 
-const pageContext = getPageContextByPath(
-  "/products/ai-career-operating-system",
-);
 export default function CareerStory() {
   return (
     <div className="career-story">
@@ -323,14 +315,6 @@ export default function CareerStory() {
           <WhatThisProves />
         </details>
       </section>
-      <div className="career-guide">
-        {pageContext && (
-          <PortfolioGuide
-            pageContext={pageContext}
-            portfolioContext={getPortfolioContext()}
-          />
-        )}
-      </div>
       <footer className="career-closing">
         <p className="career-kicker">Explore the evidence. Then act.</p>
         <h2>

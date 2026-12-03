@@ -1,4 +1,3 @@
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import Container from "@/components/site/Container";
 import ContentSection from "@/components/site/ContentSection";
 import CTASection from "@/components/site/CTASection";
@@ -9,10 +8,6 @@ import TestimonialsSection from "@/components/site/TestimonialsSection";
 import VisualPlaceholder from "@/components/site/VisualPlaceholder";
 import { siteConfig, type WorkEntry } from "@/content/portfolio";
 import { getTestimonialsByIds } from "@/data/testimonials";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 type CaseStudyTemplateProps = {
   entry: WorkEntry;
@@ -24,8 +19,6 @@ export default function CaseStudyTemplate({
   hideHero = false,
 }: CaseStudyTemplateProps): React.JSX.Element {
   const relatedTestimonials = getTestimonialsByIds(entry.testimonialIds);
-  const pageContext = getPageContextByPath(entry.href);
-  const portfolioContext = getPortfolioContext();
   const heroMetrics =
     entry.heroMetricsPlacement === "hero" || entry.heroMetricsPlacement == null
       ? entry.featuredMetrics
@@ -64,12 +57,6 @@ export default function CaseStudyTemplate({
         className="scroll-mt-24 bg-[color:var(--color-background)] py-14 md:py-20"
       >
         <Container className="space-y-12 md:space-y-16">
-          {pageContext ? (
-            <PortfolioGuide
-              pageContext={pageContext}
-              portfolioContext={portfolioContext}
-            />
-          ) : null}
 
           {entry.heroDetails?.length || entry.heroQuestions?.length ? (
             <MotionReveal>

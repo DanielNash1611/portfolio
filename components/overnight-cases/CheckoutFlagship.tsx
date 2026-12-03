@@ -1,7 +1,7 @@
 "use client";
 import useCaseHashDetails from "./useCaseHashDetails";
 
-import { Expand, X } from "lucide-react";
+import { ArrowLeftRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
@@ -93,7 +93,6 @@ type Props = {
   company: string;
   timeframe: string;
   children: ReactNode;
-  guide: ReactNode;
 };
 
 function TimingGraphicBody({ quantity = false }: { quantity?: boolean }) {
@@ -272,61 +271,51 @@ const heroScreens = [
 ] as const;
 
 function CheckoutHeroScreens() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const [selected, setSelected] = useState<0 | 1>(1);
-  const screen = heroScreens[selected];
+  const [hasSwapped, setHasSwapped] = useState(false);
+  const nextSwapAt = useRef(0);
+  const alternate = selected === 0 ? 1 : 0;
 
-  function expand(index: 0 | 1, button: HTMLButtonElement) {
-    const modal = dialog.current;
-    if (!modal || modal.open) return;
-    trigger.current = button;
-    setSelected(index);
-    modal.showModal();
+  function swap() {
+    const now = performance.now();
+    if (now < nextSwapAt.current) return;
+    nextSwapAt.current = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? now
+      : now + 580;
+    setSelected((current) => (current === 0 ? 1 : 0));
+    setHasSwapped(true);
   }
 
   return (
-    <>
-      <figure className="cf-hero-art">
-        <div className="cf-hero-stack">
-          {heroScreens.map(({ label, src, width, height }, index) => (
-            <button
-              type="button"
-              className={index === 0 ? "cf-hero-sheet cf-hero-sheet-back" : "cf-hero-sheet"}
-              key={label}
-              aria-haspopup="dialog"
-              aria-label={`Enlarge ${label} checkout screen`}
-              onClick={(event) => expand(index === 0 ? 0 : 1, event.currentTarget)}
-            >
-              <Image src={src} alt="" width={width} height={height} sizes="(min-width: 900px) 60vw, 92vw" priority />
-              <span className="cf-hero-enlarge" aria-hidden="true">
-                {label} <Expand size={14} />
-              </span>
-            </button>
-          ))}
-        </div>
-        <figcaption>Original product screen / Redesigned delivery step</figcaption>
-      </figure>
-      <dialog
-        ref={dialog}
-        className="cf-hero-dialog"
-        aria-labelledby="cf-hero-dialog-title"
-        onClose={() => trigger.current?.focus({ preventScroll: true })}
-        onClick={(event) => {
-          if (event.currentTarget === event.target) dialog.current?.close();
-        }}
+    <figure className="cf-hero-art">
+      <button
+        type="button"
+        className="cf-hero-swap"
+        aria-label={`Show ${heroScreens[alternate].label.toLowerCase()} checkout screen`}
+        aria-describedby="cf-hero-view"
+        onClick={swap}
       >
-        <div className="cf-hero-dialog-body">
-          <div className="cf-hero-dialog-top">
-            <h2 id="cf-hero-dialog-title">{screen.label} · Checkout screen</h2>
-            <button type="button" autoFocus aria-label="Close expanded checkout screen" onClick={() => dialog.current?.close()}>
-              <X size={21} aria-hidden="true" />
-            </button>
-          </div>
-          <Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} sizes="100vw" loading="lazy" />
-        </div>
-      </dialog>
-    </>
+        <span className="cf-hero-stack" data-swapped={hasSwapped || undefined}>
+          {heroScreens.map(({ label, src, alt, width, height }, index) => (
+            <span
+              key={label}
+              className="cf-hero-sheet"
+              data-front={selected === index}
+              aria-hidden={selected !== index}
+            >
+              <Image src={src} alt={alt} width={width} height={height} sizes="(min-width: 900px) 52vw, 84vw" priority />
+            </span>
+          ))}
+        </span>
+        <span className="cf-hero-swap-label" aria-hidden="true">
+          <ArrowLeftRight size={15} /> Show {heroScreens[alternate].label.toLowerCase()}
+        </span>
+      </button>
+      <figcaption>
+        <strong id="cf-hero-view" aria-live="polite">{heroScreens[selected].label}</strong>
+        <span>Original product screen / Redesigned delivery step</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -334,7 +323,6 @@ export default function CheckoutFlagship({
   role,
   company,
   timeframe,
-  guide,
   children,
 }: Props) {
   const caseRoot = useCaseHashDetails();
@@ -786,7 +774,6 @@ export default function CheckoutFlagship({
               recommendations remain available below.
             </p>
           </div>
-          <div className="cf-guide-entry">{guide}</div>
           {children}
         </section>
       </details>

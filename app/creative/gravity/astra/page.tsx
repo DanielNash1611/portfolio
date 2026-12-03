@@ -1,10 +1,5 @@
 import AstraInteractionStory from "@/components/overnight-creative/AstraInteractionStory";
 import interactionStyles from "@/components/overnight-creative/astra-interaction.module.css";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 import {
   gravityAuthorship,
   gravityCapabilities,
@@ -52,8 +47,6 @@ export const metadata: Metadata = {
 };
 
 export default function GravityAstraPage(): React.JSX.Element {
-  const pageContext = getPageContextByPath("/creative/gravity/astra");
-  const portfolioContext = getPortfolioContext();
   return (
     <div className="overflow-clip bg-[#030708] text-[#eef7f4]">
       <section className="relative min-h-[calc(100svh-5rem)] overflow-hidden border-b border-white/10">
@@ -146,16 +139,6 @@ export default function GravityAstraPage(): React.JSX.Element {
       <AstraInteractionStory />
       <details id="astra-full-detail" className={interactionStyles.fullDetail}>
         <summary>Full build, interaction decisions, and evidence</summary>
-        <section className="bg-[color:var(--color-background)] px-5 py-8 sm:px-6 md:px-8 md:py-10">
-          <div className="mx-auto max-w-[1280px]">
-            {pageContext ? (
-              <PortfolioGuide
-                pageContext={pageContext}
-                portfolioContext={portfolioContext}
-              />
-            ) : null}
-          </div>
-        </section>
 
         <section className="bg-[#e9ece5] text-[#0b1516]">
           <Container className="py-20 md:py-28 lg:py-32">

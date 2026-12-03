@@ -109,8 +109,6 @@ export default function LeadershipHome() {
         </div>
       </div>
 
-      <HomePortfolioGuide isPreview={process.env.VERCEL_ENV === "preview"} />
-
       <section className={styles.studio} aria-labelledby="studio-title">
         <figure className={styles.portraitFrame}>
           <Image
@@ -151,6 +149,8 @@ export default function LeadershipHome() {
           </Link>
         </div>
       </section>
+
+      <HomePortfolioGuide />
     </div>
   );
 }

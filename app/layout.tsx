@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import "./studio-theme.css";
 import MainContainer from "@/components/MainContainer";
+import PageEndPortfolioGuide from "@/components/homepage/PageEndPortfolioGuide";
 import SEOReviews from "@/components/SEOReviews";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -100,7 +101,10 @@ export default function RootLayout({
         >
           <div id="portfolio-site-content">
             <SiteHeader />
-            <MainContainer>{children}</MainContainer>
+            <MainContainer>
+              {children}
+              <PageEndPortfolioGuide />
+            </MainContainer>
             <SiteFooter />
             <FeedbackButton />
           </div>

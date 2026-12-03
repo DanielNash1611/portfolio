@@ -1,16 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ProductEntry } from "@/content/portfolio";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 import LaunchCampaignSpread from "./LaunchCampaignSpread";
 import "./launch-story.css";
 
 export default function LaunchMuseStory({ entry }: { entry: ProductEntry }) {
-  const context = getPageContextByPath(entry.href);
   return (
     <div className="launch-story">
       <header className="launch-opening">
@@ -269,14 +263,6 @@ export default function LaunchMuseStory({ entry }: { entry: ProductEntry }) {
           </details>
         </div>
       </section>
-      {context && (
-        <div className="launch-guide">
-          <PortfolioGuide
-            pageContext={context}
-            portfolioContext={getPortfolioContext()}
-          />
-        </div>
-      )}
       <footer className="launch-closing">
         <p className="launch-kicker">Explore the product</p>
         <h2>

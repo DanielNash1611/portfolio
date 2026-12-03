@@ -7,6 +7,8 @@ import { usePortfolioAssistant } from "@/components/portfolio/PortfolioAssistant
 import PortfolioRoleAnalysis from "@/components/portfolio/PortfolioRoleAnalysis";
 import PortfolioRoleBrief from "@/components/portfolio/PortfolioRoleBrief";
 import { findRelevantWork } from "@/lib/portfolio-agent/capabilities";
+import type { PageGuideQuestion } from "@/lib/portfolio-agent/page-guide-questions";
+import type { PublicSurface } from "@/lib/portfolio-agent/types";
 import styles from "./leadership-home.module.css";
 
 const homeQuestions = [
@@ -33,48 +35,22 @@ const homeQuestions = [
   },
 ] as const;
 
-const philosophyQuestions = [
-  {
-    text: "How did Daniel standardize prioritization?",
-    title: "See the RICE worksheet",
-    href: "#prioritization",
-    answer:
-      "Daniel helped teams compare very different proposals using one lightweight RICE scoring model and quick estimates grounded in available data.",
-  },
-  {
-    text: "How did he make roadmaps clearer?",
-    title: "See the roadmap framework",
-    href: "#roadmap-horizons",
-    answer:
-      "The Now / Next / Later framework separated delivery commitments from ideas still being explored and made uncertainty explicit.",
-  },
-  {
-    text: "Where did AI help the process?",
-    title: "Read the AI workflow section",
-    href: "#ai-workflows",
-    answer:
-      "Custom GPTs helped teams frame opportunities, estimate ROI, and draft requirements, so they could spend less time formatting and more time evaluating the work.",
-  },
-] as const;
-
 type PreviewResult = {
   answer: string;
   links: { title: string; href: string }[];
 };
 
 export default function HomePortfolioGuide({
-  isPreview,
-  variant = "home",
+  page,
+  questions = homeQuestions,
 }: {
-  isPreview: boolean;
-  variant?: "home" | "product-philosophy";
-}) {
-  const article = variant === "product-philosophy";
-  const questions = article ? philosophyQuestions : homeQuestions;
-  const scope = article ? "page" : "portfolio";
+  page?: PublicSurface;
+  questions?: readonly PageGuideQuestion[];
+} = {}) {
+  const scope = page ? "page" : "portfolio";
   const assistant = usePortfolioAssistant();
   const enabled = assistant?.enabled ?? false;
-  const preview = isPreview && !enabled;
+  const preview = !enabled && Boolean(assistant);
   const ready = enabled ? !assistant?.busy && !assistant?.hydrating : preview;
   const [question, setQuestion] = useState("");
   const [sample, setSample] = useState<PreviewResult | null>(null);
@@ -94,14 +70,17 @@ export default function HomePortfolioGuide({
       if (example) {
         setSample({ answer: example.answer, links: [example] });
       } else {
-        const links = findRelevantWork(
+        const results = findRelevantWork(
           assistant.catalog,
           text.slice(0, 1000),
+        );
+        const links = (
+          page ? results.filter(({ slug }) => slug === page.slug) : results
         ).slice(0, 2);
         setSample({
           answer: links.length
-            ? "Related work from the portfolio:"
-            : "No close match in this preview.",
+            ? "Explore the related published work:"
+            : "No sample answer for that question. Try one of the examples.",
           links,
         });
       }
@@ -118,18 +97,23 @@ export default function HomePortfolioGuide({
     <section
       id="portfolio-guide"
       data-home-guide
+      data-guide-page={page?.slug ?? "site-home"}
       aria-labelledby="home-guide-title"
-      className={article ? `${styles.guide} ${styles.articleGuide}` : styles.guide}
+      className={page ? `${styles.guide} ${styles.articleGuide}` : styles.guide}
     >
       <p className={styles.guideKicker}>
         <Compass size={16} aria-hidden="true" /> Portfolio Guide · AI
       </p>
-      <h2 id="home-guide-title">{article ? "Ask about this essay." : "Ask about my work."}</h2>
+      <h2 id="home-guide-title">
+        {page ? "Ask about this page." : "Ask about my work."}
+      </h2>
       {enabled || preview ? (
         <>
           <form className={styles.guideForm} onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor="home-guide-question">
-              {article ? "Ask a question about this essay" : "Ask a question about Daniel’s work"}
+              {page
+                ? `Ask about ${page.title}`
+                : "Ask a question about Daniel’s work"}
             </label>
             <input
               id="home-guide-question"
@@ -164,16 +148,22 @@ export default function HomePortfolioGuide({
           {preview && (
             <>
               <p className={styles.guideNotice}>
-                Preview: examples and local suggestions.{" "}
-                <Link href="https://www.danielnash.co/work">Try live AI</Link>
+                Examples and local suggestions only.{" "}
+                <Link href="https://www.danielnash.co/work">
+                  Try the live Portfolio Guide
+                </Link>
               </p>
               {sample && (
                 <div className={styles.guideSample} role="status">
                   <p>{sample.answer}</p>
                   {sample.links.map(({ title, href }) => {
-                    const SampleLink = href.startsWith("#") ? "a" : Link;
+                    const destination =
+                      page && href.startsWith(`${page.href}#`)
+                        ? href.slice(page.href.length)
+                        : href;
+                    const SampleLink = destination.startsWith("#") ? "a" : Link;
                     return (
-                      <SampleLink key={href} href={href}>
+                      <SampleLink key={href} href={destination}>
                         {title} <ArrowRight aria-hidden="true" size={14} />
                       </SampleLink>
                     );

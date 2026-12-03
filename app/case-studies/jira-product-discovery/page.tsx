@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
 import JpdFlagship from "@/components/overnight-cases/JpdFlagship";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import MediaFrame from "@/components/site/MediaFrame";
 import TestimonialsSection from "@/components/site/TestimonialsSection";
 import { getSelectedRecommendation } from "@/content/recommendations";
 import { getCaseMdx } from "@/lib/mdx";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 const slug = "jira-product-discovery";
 const colin = getSelectedRecommendation("colin-greene");
-const pageContext = getPageContextByPath(
-  "/case-studies/jira-product-discovery",
-);
-const portfolioContext = getPortfolioContext();
 export async function generateMetadata(): Promise<Metadata> {
   const { frontmatter } = await getCaseMdx(slug);
   return {
@@ -29,15 +20,6 @@ export default async function JiraProductDiscoveryPage(): Promise<React.JSX.Elem
   const { content } = await getCaseMdx(slug);
   return (
     <JpdFlagship
-      guide={
-        pageContext ? (
-          <PortfolioGuide
-            pageContext={pageContext}
-            portfolioContext={portfolioContext}
-            tone="legacy"
-          />
-        ) : null
-      }
     >
       {/* Native heading fragments may open this uncontrolled detail before hydration. */}
       <details className="jpf-record" suppressHydrationWarning>

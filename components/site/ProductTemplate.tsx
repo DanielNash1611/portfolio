@@ -2,7 +2,6 @@ import Link from "next/link";
 import clsx from "clsx";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ExampleCampaignOutputSection from "@/components/launchmuse/ExampleCampaignOutputSection";
-import PortfolioGuide from "@/components/portfolio/PortfolioGuide";
 import Container from "@/components/site/Container";
 import MediaFrame from "@/components/site/MediaFrame";
 import MotionReveal from "@/components/site/MotionReveal";
@@ -11,10 +10,6 @@ import {
   type ActionLink,
   type ProductEntry,
 } from "@/content/portfolio";
-import {
-  getPageContextByPath,
-  getPortfolioContext,
-} from "@/lib/portfolio-guide/context";
 
 type ProductTemplateProps = {
   entry: ProductEntry;
@@ -76,8 +71,6 @@ function ProductAction({
 export default function ProductTemplate({
   entry,
 }: ProductTemplateProps): React.JSX.Element {
-  const pageContext = getPageContextByPath(entry.href);
-  const portfolioContext = getPortfolioContext();
   const isLaunchMuse = entry.slug === "launchmuse";
   const palette = isLaunchMuse
     ? {
@@ -226,16 +219,6 @@ export default function ProductTemplate({
         </div>
       </section>
 
-      <section className="bg-[color:var(--color-background)] py-10 md:py-14">
-        <Container>
-          {pageContext ? (
-            <PortfolioGuide
-              pageContext={pageContext}
-              portfolioContext={portfolioContext}
-            />
-          ) : null}
-        </Container>
-      </section>
 
       <section className={clsx("py-16 md:py-24", palette.framing)}>
         <Container>

@@ -124,11 +124,9 @@ const Spread = memo(SpreadBody);
 export default function PlatformFlagship({
   children,
   demo,
-  guide,
 }: {
   children: ReactNode;
   demo: ReactNode;
-  guide: ReactNode;
 }) {
   const caseRoot = useCaseHashDetails();
   const track = useRef<HTMLDivElement>(null),
@@ -392,7 +390,6 @@ export default function PlatformFlagship({
           <br />
           <em>Read the learning.</em>
         </h2>
-        <div className="pff-guide">{guide}</div>
         {children}
       </section>
       <footer className="pff-close">
