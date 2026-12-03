@@ -35,7 +35,7 @@
   pointer-events: none;
   background:
     linear-gradient(90deg, rgb(var(--studio-paper-rgb) / 0.3), transparent 62%),
-    url("/images/home/sunlight.png") center 51% / cover no-repeat;
+    url("/images/home/sunlight.webp") center 51% / cover no-repeat;
 }
 
 .inset {
@@ -275,7 +275,7 @@
         #f8f7f32b 50%,
         transparent 82%
       ),
-      url("/images/home/sunlight.png") 88% center / cover no-repeat;
+      url("/images/home/sunlight.webp") 88% center / cover no-repeat;
   }
   .intro h1 {
     font-size: clamp(2.55rem, 10vw, 4.2rem);
