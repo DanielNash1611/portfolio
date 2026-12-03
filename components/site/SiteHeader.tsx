@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/content/portfolio";
 import Container from "@/components/site/Container";
+import homeNav from "./home-nav.module.css";
 
 export default function SiteHeader(): React.JSX.Element {
   const pathname = usePathname();
@@ -29,39 +30,28 @@ export default function SiteHeader(): React.JSX.Element {
     return (
       <header
         data-site-header="true"
-        className="fixed inset-x-0 top-0 z-50 bg-[#f8f7f3]/85 backdrop-blur-md"
+        className={homeNav.header}
+        data-scrolled={scrolled ? "true" : "false"}
       >
         <div className="mx-auto flex h-16 w-[calc(100%-2rem)] max-w-[73rem] items-center justify-between gap-2 sm:w-[calc(100%-3rem)] sm:gap-4">
           <a href="#main" className="skip-link">
             Skip to content
           </a>
-          <Link
-            href="/"
-            aria-current="page"
-            className="flex min-h-11 items-center whitespace-nowrap text-[15px] font-semibold tracking-[-0.045em] text-[#212429] sm:text-lg"
-          >
+          <Link href="/" aria-current="page" className={homeNav.brand}>
             Daniel Nash
           </Link>
           <nav
             aria-label="Primary navigation"
-            className="flex items-center rounded-full border border-white bg-white/75 px-1 text-[12px] font-semibold text-[#282c34] shadow-sm sm:text-[13px]"
+            className={homeNav.lens}
+            data-home-glass
           >
-            <Link
-              href="/work"
-              className="inline-flex min-h-11 items-center rounded-full px-2.5 hover:bg-[#e9edef] sm:px-4"
-            >
+            <Link href="/work" className={homeNav.item}>
               Work
             </Link>
-            <Link
-              href="/about"
-              className="inline-flex min-h-11 items-center rounded-full px-2.5 hover:bg-[#e9edef] sm:px-4"
-            >
+            <Link href="/about" className={homeNav.item}>
               About
             </Link>
-            <Link
-              href="/resume"
-              className="inline-flex min-h-11 items-center rounded-full px-2.5 hover:bg-[#e9edef] sm:px-4"
-            >
+            <Link href="/resume" className={homeNav.item}>
               Résumé
             </Link>
           </nav>
