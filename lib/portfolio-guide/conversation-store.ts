@@ -84,6 +84,7 @@ type SnapshotRow = {
   related_pages: GuideConversationMessage["relatedPages"] | null;
   citations?: GuideConversationMessage["citations"] | null;
   used_evidence_ids?: string[] | null;
+  evidence_follow_up?: CopilotResponse["evidenceFollowUp"] | null;
 };
 
 function rows<T>(result: unknown): T[] {
@@ -224,7 +225,8 @@ export function createPortfolioGuideConversationStore(options?: {
             response_payload->'suggestedFollowUps' AS suggested_follow_ups,
             response_payload->'relatedPages' AS related_pages,
             response_payload->'citations' AS citations,
-            response_payload->'usedEvidenceIds' AS used_evidence_ids
+            response_payload->'usedEvidenceIds' AS used_evidence_ids,
+            response_payload->'evidenceFollowUp' AS evidence_follow_up
           FROM portfolio_guide_interactions
           WHERE conversation_id = $1
             AND response_status = 'answered'
@@ -257,6 +259,17 @@ export function createPortfolioGuideConversationStore(options?: {
           citations: row.citations ?? undefined,
           usedEvidenceIds: row.used_evidence_ids ?? undefined,
         },
+        ...(row.evidence_follow_up?.answer ? [{
+          id: `${row.id}:assistant:evidence`,
+          turnId: row.id,
+          role: "assistant" as const,
+          content: row.evidence_follow_up.answer,
+          createdAt: row.completed_at ?? row.created_at,
+          pageSlug: row.page_slug,
+          pageTitle: row.page_title ?? undefined,
+          citations: row.evidence_follow_up.citations,
+          evidenceFollowUp: true as const,
+        }] : []),
       ]);
     },
 

@@ -33,6 +33,7 @@ import {
   getNavigationTarget,
 } from "@/lib/portfolio-agent/capabilities";
 import { resolveAssistantSurface } from "@/lib/portfolio-agent/route-policy";
+import { GUIDE_STREAM_TYPE, readGuideTurn, type GuideTurnResult } from "@/lib/portfolio-guide/progressive-transport";
 import { previewGuideAnswer } from "@/lib/portfolio-agent/preview-guide";
 import type {
   GuideEntryPoint,
@@ -82,6 +83,8 @@ type AssistantContext = {
   busy: boolean;
   answering: boolean;
   pendingQuestion: string | null;
+  checkingEvidence: boolean;
+  startedAt: number | null;
   hydrating: boolean;
   error: string | null;
   warning: string | null;
@@ -159,6 +162,8 @@ export default function PortfolioAssistantProvider({
   const [busy, setBusy] = useState(false);
   const [answering, setAnswering] = useState(false);
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
+  const [interimMessages, setInterimMessages] = useState<GuideConversationMessage[]>([]);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
   const [hydrating, setHydrating] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
@@ -290,6 +295,7 @@ export default function PortfolioAssistantProvider({
     operation.current = true;
     const controller = new AbortController();
     active.current = controller;
+    setStartedAt(performance.now());
     setAnswering(true);
     setPendingQuestion(snapshot.request.message);
     setDraft((current) =>
@@ -299,19 +305,44 @@ export default function PortfolioAssistantProvider({
     setOpen(true);
     setBusy(true);
     setError(null);
+    let first: GuideTurnResult | undefined;
+    const messagesFor = (result: GuideTurnResult, turnId: string) => [
+      message("user", snapshot.request.message, snapshot.page, turnId),
+      message("assistant", result.answer!, snapshot.page, turnId, {
+        citations: result.citations,
+        relatedPages: result.relatedPages?.slice(0, 2),
+        suggestedFollowUps: result.suggestedFollowUps,
+      }),
+      ...(result.evidenceFollowUp ? [
+        message("assistant", result.evidenceFollowUp.answer, snapshot.page, turnId, {
+          id: `${turnId}:assistant:evidence`,
+          citations: result.evidenceFollowUp.citations,
+          evidenceFollowUp: true,
+        }),
+      ] : []),
+    ];
+    const save = (result: GuideTurnResult, turnId: string) => {
+      const latest = stateRef.current;
+      const existing = getSiteWideConversation(latest);
+      if (!existing.some((entry) => entry.turnId === turnId))
+        commit(appendSiteWideConversationMessages(latest, messagesFor(result, turnId)));
+    };
     try {
       const response = await fetch("/api/portfolio-copilot", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(snapshot.request.entryPoint !== "webmcp" ? { Accept: GUIDE_STREAM_TYPE } : {}),
+        },
         signal: controller.signal,
         body: JSON.stringify(snapshot.request),
       });
-      const result = (await response.json()) as CopilotResponse & {
-        error?: string;
-        turnId?: string;
-        persistenceStatus?: GuidePersistenceStatus;
-        persistenceWarning?: string;
-      };
+      const result = await readGuideTurn(response, (initial) => {
+        if (!initial.answer?.trim() || controller.signal.aborted) return;
+        first = initial;
+        setInterimMessages(messagesFor(initial, initial.turnId ?? snapshot.request.clientTurnId));
+        setPendingQuestion(null);
+      });
       if (!response.ok || !result.answer?.trim())
         throw new Error(
           result.error ?? "The assistant could not answer right now.",
@@ -319,19 +350,7 @@ export default function PortfolioAssistantProvider({
       if (controller.signal.aborted) return { error: "Request cancelled." };
       const turnId = result.turnId ?? snapshot.request.clientTurnId;
       // Merge into the latest state: browsing or lens state must never roll back to request time.
-      const existing = getSiteWideConversation(stateRef.current);
-      if (!existing.some((entry) => entry.turnId === turnId)) {
-        commit(
-          appendSiteWideConversationMessages(stateRef.current, [
-            message("user", snapshot.request.message, snapshot.page, turnId),
-            message("assistant", result.answer, snapshot.page, turnId, {
-              citations: result.citations,
-              relatedPages: result.relatedPages?.slice(0, 2),
-              suggestedFollowUps: result.suggestedFollowUps,
-            }),
-          ]),
-        );
-      }
+      save(result, turnId);
       setPersistence(result.persistenceStatus ?? "disabled");
       setWarning(result.persistenceWarning ?? null);
       if (
@@ -357,6 +376,14 @@ export default function PortfolioAssistantProvider({
         action: result.action,
       };
     } catch (cause) {
+      if (first?.answer) {
+        save(first, first.turnId ?? snapshot.request.clientTurnId);
+        setPersistence("degraded");
+        setWarning(controller.signal.aborted
+          ? "Search stopped. The first answer stays in this browser."
+          : "The deeper search could not finish. The first answer stays in this browser.");
+        return { answer: first.answer, citations: first.citations };
+      }
       const detail = controller.signal.aborted
         ? "Request stopped. You can retry the same question."
         : cause instanceof Error
@@ -371,6 +398,8 @@ export default function PortfolioAssistantProvider({
       operation.current = false;
       active.current = null;
       setAnswering(false);
+      setStartedAt(null);
+      setInterimMessages([]);
       setPendingQuestion(null);
       setBusy(false);
     }
@@ -543,7 +572,13 @@ export default function PortfolioAssistantProvider({
         lensOpen,
         setLensOpen,
         state,
-        messages: getSiteWideConversation(state),
+        messages: [
+          ...getSiteWideConversation(state),
+          ...interimMessages.filter((entry) =>
+            !getSiteWideConversation(state).some((stored) => stored.id === entry.id)),
+        ],
+        checkingEvidence: interimMessages.length > 0,
+        startedAt,
         busy,
         answering,
         pendingQuestion,

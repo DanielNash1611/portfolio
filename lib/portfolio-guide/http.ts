@@ -59,6 +59,7 @@ export type PortfolioGuideRouteDependencies = {
   getDecisionsEnabled?: () => boolean;
   getHybridSearchEnabled?: () => boolean;
   signal?: AbortSignal;
+  onFirstAnswer?: (answer: CopilotResponse) => void;
 };
 
 function isStringArray(input: unknown): input is string[] {
@@ -347,6 +348,7 @@ export async function handlePortfolioGuideRequest(
       apiKey: apiKey!,
       model,
       signal: dependencies.signal,
+      onFirstAnswer: dependencies.onFirstAnswer,
       evidenceConfig,
       evidenceMock,
       hybridSearch: dependencies.getHybridSearchEnabled?.() ?? false,
