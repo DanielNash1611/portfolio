@@ -50,7 +50,7 @@ function SourceCrop({ index }: { index: number }) {
             <dd>Give teams reusable learning and a way to share experience.</dd>
           </div>
         </dl>
-        <p className="org-status-mark">AI Center of Excellence / Groundwork</p>
+        <p className="org-status-mark">ChatGPT Center of Excellence</p>
       </div>
     );
   const [x, y, w, h] = chapter.crop;

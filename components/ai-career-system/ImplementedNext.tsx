@@ -9,6 +9,7 @@ const deploymentStory = productEntries
 
 const implemented = [
   "Authenticated API boundary",
+  "Page-aware Guide with reviewed answers and deeper evidence lookup",
   "Site-wide assistant with authenticated career hybrid retrieval",
   "Decisions routing for eligible broader questions",
   "Recorded-output replay and source-cited Codex review packets",
@@ -129,6 +130,14 @@ export default function ImplementedNext(): React.JSX.Element {
         Decisions. The ownership repair shipped without a new generated-answer or
         hosted cold-start check. These checks establish no universal answer quality,
         citation success, measured cost savings or real-user adoption.
+      </p>
+
+      <p className="max-w-3xl text-sm leading-6 text-[color:var(--color-slate)]/70">
+        The December 2026 Guide release uses the page a visitor is on, can show
+        a reviewed answer immediately, and keeps looking for stronger evidence
+        in the background when useful. It launched with 12 reviewed answers
+        and topic collection off. The 12 answers are a feature count, not a
+        measured speed or quality gain.
       </p>
 
       {deploymentStory ? (

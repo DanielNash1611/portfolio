@@ -24,7 +24,8 @@ test("organization scope is not added to the pilot or contact-center cohort", ()
   assert.match(page, /1,000 licensed users/);
   assert.match(page, /800 active users/);
   assert.match(page, /scopes should not be added together/);
-  assert.match(page, /COE groundwork/);
+  assert.match(page, /ChatGPT Center of Excellence as a grassroots effort/);
+  assert.match(page, /Leadership later backed it, and I continued running it throughout/);
   assert.match(page, /not present-day adoption/);
 });
 test("OMS preserves public simulation, internal milestones, and the boundary on business impact", () => {
