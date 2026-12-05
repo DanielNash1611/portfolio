@@ -75,8 +75,9 @@ const approachThemes = [
     ],
   },
   {
-    title: "AI COE groundwork",
+    title: "From grassroots effort to leadership backing",
     body: [
+      "I started Guitar Center’s ChatGPT Center of Excellence as a grassroots effort. Leadership later backed it, and I continued running it throughout.",
       "Partnered with Product, Data, Security, and Operations leaders to define ownership across platform, use case intake, and enablement layers.",
       "Outlined governance processes so AI efforts tied back to company goals instead of scattered experiments.",
       "Established a common language for risk, value, and maturity to guide future investment decisions.",
@@ -174,7 +175,7 @@ export default function EnterpriseOrgChapter(): React.JSX.Element {
           </div>
         </details>
         <details>
-          <summary>Expansion, enablement, and COE groundwork</summary>
+          <summary>Expansion, enablement, and the ChatGPT COE</summary>
           <div>
             {approachThemes.map((theme) => (
               <section key={theme.title}>
@@ -252,8 +253,8 @@ export default function EnterpriseOrgChapter(): React.JSX.Element {
               ))}
             </ul>
             <p>
-              These are proposed next steps. COE groundwork does not mean a
-              fully established COE or implemented agentic workflow.
+              These are proposed next steps, not evidence that each workflow
+              or process shipped.
             </p>
           </div>
         </details>

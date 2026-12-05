@@ -64,7 +64,7 @@ export const independentShelves: readonly IndependentShelf[] = [
         question:
           "Can I read the original paragraphs and still find a familiar verse?",
         summary:
-          "I built a reader that preserves your place when you switch between historical paragraphs and modern verse references.",
+          "I built a private reader that preserves your place across paragraph and verse layouts and lets you study the exact words you highlight.",
         sections: [
           {
             title:
@@ -77,15 +77,15 @@ export const independentShelves: readonly IndependentShelf[] = [
           },
         ],
         example: {
-          title: "Read the same passage two ways",
+          title: "Study words in context",
           steps: [
-            "Open the paragraph view.",
-            "Jump to a verse reference.",
-            "Filter the edition notes.",
+            "Select the exact words you want to study.",
+            "Ask about an interpretation.",
+            "Reopen the analysis from the saved highlight.",
           ],
         },
         boundary:
-          "A private build. This study does not establish complete edition coverage, licensing, official affiliation, or learning outcomes.",
+          "The standalone study feature is private; the ChatGPT reader extension is a separate private test. No public availability, complete edition coverage, official affiliation, or measured learning outcome is claimed.",
       },
       {
         slug: "form-12",
@@ -230,7 +230,7 @@ export const independentShelves: readonly IndependentShelf[] = [
         slug: "lds-exegesis-evaluation",
         title: "LDS Exegesis Evaluation Assistant",
         field: "Scripture study",
-        status: "ChatGPT plugin & MCP service",
+        status: "MCP service, ChatGPT plugin & private reader integration",
         question:
           "How well does the context of a scripture support my interpretation?",
         summary:
@@ -243,6 +243,10 @@ export const independentShelves: readonly IndependentShelf[] = [
           {
             title: "Give the service a bounded job",
             body: "The service retrieves text and sources and checks the structure of an evaluation. Separating those steps makes it easier to see what comes from a source and what remains a judgment.",
+          },
+          {
+            title: "Study a passage in the private reader",
+            body: "The private standalone Original Reader lets a reader select exact words, ask Exegesis about an interpretation, and revisit the analysis from the saved highlight. The ChatGPT reader extension is a separate private test.",
           },
         ],
         example: {

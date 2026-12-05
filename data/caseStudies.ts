@@ -85,7 +85,7 @@ The six-month pilot supported the expansion decision. Both test and adjusted-con
     slug: "chatgpt-org-scale",
     title: "Scaling ChatGPT across the organization",
     summary:
-      "Expanded ChatGPT Enterprise access, launched ChatGPT Champions, and contributed to AI COE groundwork.",
+      "Expanded ChatGPT Enterprise access, launched ChatGPT Champions, and started and ran the ChatGPT Center of Excellence.",
     headlineMetrics: [
       { label: "licensed users", value: "~1,000" },
       { label: "active users · window unspecified", value: "~800" },

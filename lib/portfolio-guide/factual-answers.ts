@@ -107,6 +107,11 @@ const SPECS: Record<string, BlockSpec[]> = {
   "ai-strategy": [],
   "ai-career-operating-system": [
     {
+      key: "page-aware-guide-release",
+      claims: ["evidenceHighlights.7.detail"],
+      qualifications: [],
+    },
+    {
       key: "private-local-profile",
       claims: ["evidenceHighlights.6.detail", bounds("directOwnership.3")],
       qualifications: [bounds("implementation.3"), bounds("explicitUnknowns.7")],

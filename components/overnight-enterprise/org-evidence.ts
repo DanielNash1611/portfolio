@@ -34,11 +34,11 @@ export const orgChapters = [
     label: "Sustain",
     title: "Make responsibility part of scale.",
     detail:
-      "I partnered with leaders on platform ownership, use-case intake, and enablement responsibilities for an AI Center of Excellence.",
+      "I started Guitar Center’s ChatGPT Center of Excellence as a grassroots effort. Leadership later backed it, and I continued running it throughout.",
     source: "Authored governance brief / Case account",
     crop: null,
-    takeaway: "COE groundwork",
-    note: "This is groundwork and proposed next steps, not a claim that every process or agentic workflow was implemented.",
+    takeaway: "Grassroots effort, then leadership backing",
+    note: "The governance brief documents early groundwork and proposed next steps. It does not show that each proposed workflow or process shipped.",
   },
 ] as const;
 export function orgChapterAt(progress: number) {
