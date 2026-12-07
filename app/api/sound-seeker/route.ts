@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
+import { getSoundSeekerModel } from "@/lib/sound-seeker/model";
 
 const systemPrompt = `Name: Sound Seeker
 Role: Expert audio gear consultant and sound designer
@@ -59,8 +60,7 @@ export async function POST(req: Request) {
     }
 
     const apiKey = process.env.OPENAI_API_KEY;
-    const configuredModel = process.env.OPENAI_MODEL;
-    const model = configuredModel || "gpt-5";
+    const model = getSoundSeekerModel();
 
     if (!apiKey) {
       console.error("Sound Seeker API missing configuration values.");
