@@ -14,7 +14,8 @@ test("organization snapshots preserve licenses and active users without a daily 
   });
   const page = readFileSync("app/products/chatgpt-org-scale/page.tsx", "utf8");
   assert.doesNotMatch(page, /daily active users|800 DAU/);
-  assert.match(page, /COE groundwork/);
+  assert.match(page, /ChatGPT Center of Excellence as a grassroots effort/);
+  assert.match(page, /Leadership later backed it, and I continued running it throughout/);
   assert.match(page, /scopes should not be added together/);
 });
 test("chapter selection remains bounded at native-scroll transitions", () => {

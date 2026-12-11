@@ -122,6 +122,12 @@ export function runFrozenSearchSuite(suite: "adaptive" | "native") {
     );
     assert.equal(digest(historicalPortfolioSource), "0b92b7d463f491226693af3183ef82b00ae282336fa39b270939f8c746cdc99d");
     writeFileSync(resolve(portfolio, "content/portfolio.ts"), historicalPortfolioSource);
+    // Keep the historical project source pinned when current Guide evidence changes.
+    const historicalCreativeGuide = readFileSync(
+      resolve(fixtureRoot, "frozen-search-20261017-creative-guide.ts.txt"),
+    );
+    assert.equal(digest(historicalCreativeGuide), "062fcb68ec3d90c34f84798dbf7ec807a2bd52c80116fa39eef71f9fd32c408d");
+    writeFileSync(resolve(portfolio, "content/projects/creative-guide.ts"), historicalCreativeGuide);
     const modules = realpathSync(resolve(repo, "node_modules"));
     for (const checkout of [portfolio, career]) {
       symlinkSync(modules, resolve(checkout, "node_modules"), "dir");

@@ -88,9 +88,9 @@ export const cases: Case[] = [
     kpis: [
       { label: "Licensed Users", value: "~1,000" },
       { label: "Active Users · Window Unspecified", value: "~800" },
-      { label: "Program", value: "Champions + COE groundwork" },
+      { label: "Program", value: "Champions + ChatGPT COE" },
     ],
-    chips: ["~1,000 licensed users", "~800 active users", "AI COE groundwork"],
+    chips: ["~1,000 licensed users", "~800 active users", "Started and ran the ChatGPT COE"],
     href: "/products/chatgpt-org-scale",
   },
   {

@@ -166,7 +166,7 @@
     "id": "chatgpt-enterprise:ownership",
     "kind": "ownership",
     "claims": [
-      "Daniel led pilot framing, rollout, enablement, and the champions model, and defined governance with Legal, Security, Engineering, and Operations."
+      "Daniel led pilot framing, rollout, enablement, and the champions model, and defined governance with Legal, Security, Engineering, and Operations; he started Guitar Center’s grassroots ChatGPT Center of Excellence and continued running it after leadership backed it."
     ],
     "qualifications": [
       "This supports workflow and rollout ownership, not sole implementation of every workflow or an exact team-by-team ownership split."
@@ -174,10 +174,11 @@
     "sourceRefs": [
       "claimBoundaries.directOwnership.0",
       "claimBoundaries.directOwnership.1",
+      "claimBoundaries.directOwnership.2",
       "claimBoundaries.implementation.0",
       "claimBoundaries.explicitUnknowns.0"
     ],
-    "sourceSha256": "e5f55bb30150043fd1e0b1c766599418b6fddb72d9a034eb00460125824b2232",
-    "boundariesSha256": "029b68fb4815248fb9ab548fb8caaddde9ca89855c92af36e426b4ada3f08cb4"
+    "sourceSha256": "e7c52e60cfd61c6f1cc7013157f97a99bc1b51111be6e0cd9a360a28ce518680",
+    "boundariesSha256": "eb3e29614750e574d48812c86707eb98f086db7bd33c6abdb043d630b46c8313"
   }
 ]

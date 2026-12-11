@@ -138,6 +138,7 @@ export const portfolioGuideMetadata: Record<string, GuideOverlay> = {
     ],
     outcomes: [
       "Created an inspectable workflow spanning portfolio discovery, evidence retrieval, resume generation, evaluation, and PDF delivery.",
+      "Released a page-aware Guide that can show a reviewed answer immediately and keep looking for stronger evidence in the background when useful.",
       "Stored historical acceptable-response counts of 5/12 and 11/12 on the same 12 authored cases after grounding and source-separation changes, with gpt-5 answers and gpt-5-mini judging.",
       "Made current limits visible, including process-local queueing, incomplete funnel instrumentation, and advisory final-judge rejection.",
     ],
@@ -204,6 +205,12 @@ export const portfolioGuideMetadata: Record<string, GuideOverlay> = {
         label: "Private local application profile",
         detail:
           "Added a private local application profile with reviewed facts, source references, confirmation dates, and employer-specific answers. Implemented locally in ResumeCustomizer on October 8, 2026; Daniel directed requirements and reviewed facts, with Codex assisting implementation. This remains a private local workflow.",
+        type: "workflow",
+      },
+      {
+        label: "Page-aware Guide release",
+        detail:
+          "The December 2026 release added 12 reviewed answers, page-aware scope, and optional background evidence retrieval after an initial answer. Twelve is the size of the answer set, not a measured speed or quality improvement. Topic collection was off at launch.",
         type: "workflow",
       },
     ],
@@ -450,9 +457,9 @@ export const portfolioGuideMetadata: Record<string, GuideOverlay> = {
         type: "metric",
       },
       {
-        label: "Original learning plan and COE boundary",
+        label: "Original learning plan and governance brief",
         detail:
-          "Roadmap slide 23 describes blended online learning, in-person practice, and ChatGPT Champions sharing knowledge, feedback, and innovation. It is a learning design, not a completion or performance report. The separate authored governance brief describes AI Center of Excellence groundwork and proposed next steps, not a fully implemented COE.",
+          "Roadmap slide 23 describes blended online learning, in-person practice, and ChatGPT Champions sharing knowledge, feedback, and innovation. It is a learning design, not a completion or performance report. The separate authored governance brief records early groundwork and proposed next steps, not proof that each proposal shipped.",
         type: "artifact",
       },
       {
@@ -461,10 +468,17 @@ export const portfolioGuideMetadata: Record<string, GuideOverlay> = {
           "The page includes sanitized operating-model and champions-program diagrams, not just summary copy.",
         type: "artifact",
       },
+      {
+        label: "ChatGPT Center of Excellence ownership",
+        detail:
+          "Daniel started Guitar Center’s ChatGPT Center of Excellence as a grassroots effort, gained leadership backing, and continued running it throughout. The 40+ figure refers to the separate ChatGPT Champions program, not COE headcount.",
+        type: "ownership",
+      },
     ],
     claimBoundaries: {
       directOwnership: [
         "Led the pilot framing, rollout approach, enablement system, and champions model described on the page.",
+        "Started and ran Guitar Center’s grassroots ChatGPT Center of Excellence before and after leadership backed it.",
         "Defined practical governance in partnership with Legal, Security, Engineering, and Operations.",
       ],
       influence: [
@@ -518,7 +532,7 @@ export const portfolioGuideMetadata: Record<string, GuideOverlay> = {
         label: "Original training plan slide 23",
         type: "image",
         description:
-          "Blended online learning, in-person practice, and cross-department ChatGPT Champions collaboration. The original plan demonstrates a learning design, not completion rates, measured performance improvement, or a fully established AI Center of Excellence.",
+          "Blended online learning, in-person practice, and cross-department ChatGPT Champions collaboration. The original plan demonstrates a learning design, not completion rates, measured performance improvement, or whether every proposed governance workflow shipped.",
       },
       {
         label: "Enterprise AI operating model",

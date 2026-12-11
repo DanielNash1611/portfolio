@@ -886,7 +886,7 @@
       "id": "lds-exegesis-fixture-mcp",
       "projectId": "lds-exegesis-evaluation-assistant",
       "title": "LDS Exegesis Evaluation Assistant",
-      "claim": "Started the LDS Exegesis Evaluation Assistant as a custom GPT, sought feedback from a scripture educator, and continued developing it as an MCP service and ChatGPT plugin. It supplies scripture text and sources and checks structured evaluations.",
+      "claim": "Started the LDS Exegesis Evaluation Assistant as a custom GPT, sought feedback from a scripture educator, and continued developing it as an MCP service and ChatGPT plugin. It supplies scripture text and sources and checks structured evaluations. The private standalone Original Reader lets a reader select exact words, ask Exegesis about an interpretation, and revisit the analysis from the saved highlight. The ChatGPT reader extension is a separate private test.",
       "boundaries": [
         "Feedback is not an endorsement. No doctrinal authority, measured accuracy, broad coverage, or adoption claimed."
       ],
@@ -1006,9 +1006,9 @@
       "id": "original-reader-edition-navigation-public-description",
       "projectId": "original-reader",
       "title": "Book of Mormon Original Reader",
-      "claim": "Built a scripture reader that preserves passage position when switching between paragraph and verse views and lets readers filter which edition differences appear in notes.",
+      "claim": "Built a scripture reader that preserves passage position when switching between paragraph and verse views and lets readers filter which edition differences appear in notes. The private standalone reader also lets them select exact words, ask about an interpretation, and reopen the analysis from a saved highlight.",
       "boundaries": [
-        "Private build; no complete corpus, licensing claim, official affiliation, or measured learning outcome."
+        "Private standalone reader; the reader extension is a separate private test. No public availability, complete corpus, licensing claim, official affiliation, or measured learning outcome."
       ],
       "contextHref": "/products/original-reader"
     },

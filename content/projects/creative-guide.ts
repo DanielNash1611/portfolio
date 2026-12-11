@@ -91,6 +91,12 @@ export const creativeGuideMetadata = {
         type: "workflow",
       },
       {
+        label: "Table consent",
+        detail:
+          "The private Android alpha asks the table’s permission before adaptive listening starts; Manual mode plays without the microphone.",
+        type: "workflow",
+      },
+      {
         label: "Product process",
         detail:
           "The public process starts with the GM's limited attention, a readable emotional language, replayable scenes, and live conversation.",

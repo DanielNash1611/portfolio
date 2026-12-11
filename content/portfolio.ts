@@ -463,7 +463,7 @@ export const workEntries: WorkEntry[] = [
     scaledBeyondPilot: [
       "The most important outcome was not just the pilot result. It was the operating model that came out of it.",
       "The rollout became scalable because usage patterns and governance were designed together. What emerged was a reusable system for enterprise AI adoption: workflow discovery, governance, measured pilots, enablement, feedback loops, and clear boundaries for use.",
-      "What scaled beyond the pilot was not just usage, but the system around it. Alongside workflows and governance, I helped build the human adoption layer through a grassroots ChatGPT Champions model that surfaced strong use cases, spread practical best practices, and created momentum across teams. Over time, that effort gained broader cross-functional structure, partnership with OpenAI GTMs, and C-suite sponsorship, helping turn early momentum into a broader enterprise capability.",
+      "What scaled beyond the pilot was not just usage, but the system around it. Alongside workflows and governance, I started Guitar Center’s ChatGPT Center of Excellence as a grassroots effort. Leadership later backed it, and I continued running it throughout. The separate 40+ member ChatGPT Champions program surfaced strong use cases, spread practical examples, and created momentum across teams. Over time, that effort gained broader cross-functional structure, partnership with OpenAI GTMs, and C-suite sponsorship, helping turn early momentum into a broader enterprise capability.",
     ],
     reflection: [
       "This case reinforced a pattern I believe in strongly: enterprise AI does not scale because access is available. It scales because one operating environment becomes measurably better first.",
@@ -812,7 +812,7 @@ export const productEntries: ProductEntry[] = [
       {
         title: "Explore authored proof",
         description:
-          "Visitors evaluate current-page evidence and explicit ownership boundaries through the Portfolio Guide.",
+          "The Portfolio Guide starts with the page a visitor is on. It can show a reviewed answer immediately and keep looking for stronger evidence in the background when useful.",
       },
       {
         title: "Retrieve source-audited evidence",
@@ -837,6 +837,7 @@ export const productEntries: ProductEntry[] = [
     ],
     buildStory: [
       "The system uses a real personal operating context to demonstrate transferable product decisions: source governance, service boundaries, asynchronous jobs, eval design, privacy, and human accountability.",
+      "The December 2026 Guide release introduced 12 reviewed answers and a staged response when deeper evidence is useful. Twelve is the size of the answer set, not a measured latency or quality improvement. Topic collection was off at launch.",
       // Daniel approved this addition on 2026-10-09 (Sentinel_702e0ce56d7c8191b47ef2e0af9b2086).
       // Local implementation verified in child01a11e60-9ce8-7047-9a2a-0b11c3bac016;
       // ResumeCustomizer docs/application-profile.md describes the capability, without private values.
