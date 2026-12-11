@@ -114,7 +114,7 @@ test("release-status source contracts retain both authored blocks after boundary
 
 test("historical fixture preserves compatible texts after the approved page refresh", () => {
   const documents = getPortfolioSearchDocuments().filter((doc) => !["contact-center-roadmap", "digitalfusion"].includes(doc.projectId));
-  assert.equal(documents.length, 75);
+  assert.equal(documents.length, 76);
   const old = fixture.originalPortfolioDocumentHashes as Record<string, string>;
   const changed = documents
     .filter((d) => old[d.id] !== hashText(d.text))
@@ -146,13 +146,15 @@ test("historical fixture preserves compatible texts after the approved page refr
   "oms-chatgpt-app:evidence-2",
   "oms-chatgpt-app:ownership",
   "oms-chatgpt-app:perspective",
+  "tabletop-symphony:evidence-2",
+  "tabletop-symphony:evidence-3",
   "zimmer-ai-prototypes:evidence-0",
   "zimmer-ai-prototypes:evidence-1",
   "zimmer-ai-prototypes:evidence-2",
   "zimmer-ai-prototypes:evidence-3",
   "zimmer-ai-prototypes:ownership"
 ]);
-  assert.equal(documents.length - changed.length, 45);
+  assert.equal(documents.length - changed.length, 44);
 });
 
 test("reconciled corpus replaces every stale text and preserves every compatible cached vector", async (t) => {
@@ -197,6 +199,8 @@ test("reconciled corpus replaces every stale text and preserves every compatible
   "oms-chatgpt-app:evidence-2",
   "oms-chatgpt-app:ownership",
   "oms-chatgpt-app:perspective",
+  "tabletop-symphony:evidence-2",
+  "tabletop-symphony:evidence-3",
   "zimmer-ai-prototypes:evidence-0",
   "zimmer-ai-prototypes:evidence-1",
   "zimmer-ai-prototypes:evidence-2",
@@ -205,14 +209,14 @@ test("reconciled corpus replaces every stale text and preserves every compatible
 ]);
   assert.equal(
     missing.reduce((sum, d) => sum + Buffer.byteLength(d.text), 0),
-    28376,
+    29800,
   );
   const reusable = previous.records.filter((record) =>
     docs.some((doc) => doc.id === record.id && record.hash === hashText(doc.text)),
   );
   const stale = previous.records.filter((record) => !reusable.includes(record));
-  assert.equal(reusable.length, 46);
-  assert.deepEqual(stale.map((record) => record.id), ["chatgpt-enterprise:evidence-0", "chatgpt-enterprise:evidence-1", "chatgpt-enterprise:evidence-2", "chatgpt-enterprise:perspective", "chatgpt-enterprise:ownership", "ai-career-operating-system:evaluation", "immunology-scout:evidence-0", "immunology-scout:evidence-1", "immunology-scout:ownership", "immunology-scout:perspective", "oms-chatgpt-app:evidence-0", "oms-chatgpt-app:evidence-1", "oms-chatgpt-app:evidence-2", "oms-chatgpt-app:ownership", "oms-chatgpt-app:perspective"]);
+  assert.equal(reusable.length, 45);
+  assert.deepEqual(stale.map((record) => record.id), ["tabletop-symphony:evidence-2", "chatgpt-enterprise:evidence-0", "chatgpt-enterprise:evidence-1", "chatgpt-enterprise:evidence-2", "chatgpt-enterprise:perspective", "chatgpt-enterprise:ownership", "ai-career-operating-system:evaluation", "immunology-scout:evidence-0", "immunology-scout:evidence-1", "immunology-scout:ownership", "immunology-scout:perspective", "oms-chatgpt-app:evidence-0", "oms-chatgpt-app:evidence-1", "oms-chatgpt-app:evidence-2", "oms-chatgpt-app:ownership", "oms-chatgpt-app:perspective"]);
   let attempts = 0;
   t.mock.method(
     globalThis,

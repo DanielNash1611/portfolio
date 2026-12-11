@@ -168,12 +168,19 @@ export default function TabletopSymphonyPage(): React.JSX.Element {
                   Built for the edge of the table.
                 </h2>
               </div>
-              <p className="max-w-2xl self-end text-base leading-8 text-[#111827]/62 md:text-lg">
-                The current GM-facing surface runs across phone, tablet, and
-                browser. The mechanics behind it remain private; the experience
-                principle is visible: readiness is clear, the score state is
-                readable, and guidance is always close at hand.
-              </p>
+              <div className="max-w-2xl self-end space-y-3 text-base leading-8 text-[#111827]/62 md:text-lg">
+                <p>
+                  The current GM-facing surface runs across phone, tablet, and
+                  browser. The mechanics behind it remain private; the experience
+                  principle is visible: readiness is clear, the score state is
+                  readable, and guidance is always close at hand.
+                </p>
+                <p>
+                  The private Android alpha asks the table’s permission before
+                  adaptive listening starts; Manual mode plays without the
+                  microphone.
+                </p>
+              </div>
             </MotionReveal>
 
             <div className="mt-14 grid items-end gap-6 lg:grid-cols-[0.74fr_1.26fr] lg:gap-10">
